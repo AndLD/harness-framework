@@ -24,11 +24,11 @@ is updated in the change that starts or finishes it.
 <!-- plan-summary:end -->
 
 <!-- plan-issues:start -->
-**Issue queue** (not a phase; its size is not in the totals above): [5 open](./issues/README.md), 6 SP; 41 archived.
+**Issue queue** (not a phase; its size is not in the totals above): [12 open](./issues/README.md), 21 SP; 41 archived.
 <!-- plan-issues:end -->
 
 <!-- plan-backlog:start -->
-**Backlog** (proposals the owner has not approved; not a phase, and not in the totals above): [6 proposed](./backlog/README.md); 4 promoted.
+**Backlog** (proposals the owner has not approved; not a phase, and not in the totals above): [14 proposed](./backlog/README.md); 4 promoted.
 <!-- plan-backlog:end -->
 
 **Releases** (the order of the releases and of their tasks is the file [releases](./releases.md), not a section of this index; the line below is written by `harness plan summary`)
