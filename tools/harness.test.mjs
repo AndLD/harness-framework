@@ -101,6 +101,20 @@ test('profile get prints a value and a list one item per line, and an unknown ro
   assert.equal(harness('profile', 'get').code, 2)
 })
 
+test('profile get prints a setting of the project in `custom`, an object as JSON', () => {
+  const before = readFileSync(join(root, 'harness-profile.json'), 'utf8')
+  writeFileSync(
+    join(root, 'harness-profile.json'),
+    JSON.stringify({ custom: { team: 'platform', limits: { retries: 3 }, regions: ['eu', 'us'], on: false } })
+  )
+  assert.equal(harness('profile', 'get', 'custom.team').out, 'platform\n')
+  assert.equal(harness('profile', 'get', 'custom.limits').out, '{"retries":3}\n')
+  assert.equal(harness('profile', 'get', 'custom.regions').out, 'eu\nus\n')
+  assert.equal(harness('profile', 'get', 'custom.on').out, 'false\n')
+  assert.match(harness('profile', 'get', 'custom.nothing').err, /no value "custom\.nothing"/)
+  writeFileSync(join(root, 'harness-profile.json'), before) // the next test reads the file as the one before left it
+})
+
 test('check profile fails on a profile file the schema refuses and passes on a valid one', () => {
   const failed = harness('check', 'profile')
   assert.equal(failed.code, 1)
