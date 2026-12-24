@@ -94,3 +94,17 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-24 17:39 — step 4 started
 - **Executor:** session, reused from step 3 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** warm
 - **Usage before:** 5-hour 38% (resets 2026-12-24T17:50:00Z) · weekly 6% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-24 17:51 — step 4 ended: done
+- **Usage after:** 5-hour 41% (resets 2026-12-24T17:50:00Z) · weekly 6% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +3%, weekly +0%; estimated 5-hour 5.4%, weekly 0.8% · **Pull requests merged:** #306 (I-51) · **Ids done:** I-51 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8, context 32% after the step
+- **Report:** no decision and no deviation. The Model cell of a step takes `by marker` or a list of markers; the estimate is the sum over the models and `flow check` refuses another form. Not tried on a live mixed step: this flow has none. #306 had no commit of the bot.
+
+### 2026-12-24 17:51 — decision D1: step 5 goes to the same worker
+- **Options:** as at step 4: a fresh session, which the app starts only on the owner's word; a worker on the command line; the same worker.
+- **Own analysis:** the same worker, for the reasons of step 4. Its context is at 32%, so this is its last step: the next one would pass the limit of 40%.
+- **Worker's recommendation:** none (no worker is involved).
+- **Choice:** the same worker, two steps over `reuseLimits.steps` · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 17:51 — step 5 started
+- **Executor:** session, reused from step 4 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** warm
+- **Usage before:** 5-hour 41% (resets 2026-12-24T17:50:00Z) · weekly 6% (resets 2026-12-27T21:00:00Z)
