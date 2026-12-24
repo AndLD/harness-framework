@@ -4,7 +4,7 @@
 
 **Releases:** `0.7.0-dev.1`, `0.7.0` · **Needs:** flow 5 · **Log:** [`flow-6-parallel-steps-release.log.md`](./flow-6-parallel-steps-release.log.md)
 
-What the triage of 2026-12-23 found, and the features the owner chose from it on 2026-12-24, in the release `0.7.0`. The defects come first, because two of them lose work or records without a word (steps 1 and 5) and three of them would happen more often with several workers (steps 2, 4 and 5). Steps 1 and 2 follow each other because they change the same tool, `harness branch update`. Then the small features: the project's own settings (step 6) and the three additions to the testing section of the method (step 7, one worker, since they change one section). A development version with all of that is proven on the consumer (steps 8 to 10) before the parallel steps are built on it (steps 11 to 13) and tried with two and three workers. The flow itself runs one step at a time. It needs flow 5, whose I-42 (a branch updated by the workflow has no checks) parallel pull requests would meet all the time. Steps 7 and 11 stop for the owner's review, because they change the method and the rules of a flow. Every step has one model, since a step with two is estimated as the first alone until I-51 is fixed. The owner set the mode to seamless on 2026-12-24, as for flow 5, whose repositories and permissions it shares.
+What the triage of 2026-12-23 found, and the features the owner chose from it on 2026-12-24, in the release `0.7.0`. The defects come first, because two of them lose work or records without a word (steps 1 and 5) and three of them would happen more often with several workers (steps 2, 4 and 5). Steps 1 and 2 follow each other because they change the same tool, `harness branch update`. Then the small features: the project's own settings (step 6) and the three additions to the testing section of the method (step 7, one worker, since they change one section). Then the parallel steps (steps 11 to 13), tried with two and three workers. The development version that the procedure `release` asks for before a final tag comes after them, with its migration note (step 13a); the owner reviews the note and the trial (step 14), then the final cut (step 15). The flow ends there: no step takes the version anywhere. A project updates later, on its own, by the migration notes, so the note has to say everything such a project must do. The numbers 8 to 10 are not used: those steps were taken out on 2026-12-24, before the flow started (the log says why). The flow itself runs one step at a time. It needs flow 5, whose I-42 (a branch updated by the workflow has no checks) parallel pull requests would meet all the time. Steps 7 and 11 stop for the owner's review, because they change the method and the rules of a flow. Every step has one model, since a step with two is estimated as the first alone until I-51 is fixed. The owner set the mode to seamless on 2026-12-24, as for flow 5, whose permissions it shares.
 
 ## Settings
 
@@ -12,9 +12,6 @@ What the triage of 2026-12-23 found, and the features the owner chose from it on
 {
   "mode": "seamless",
   "askAt": "D2",
-  "repos": {
-    "consumer": { "remote": "AndLD/bot-rts", "role": "consumer", "kinds": ["consumer-take"] }
-  },
   "permissions": { "mode": "auto", "allow": ["Bash(git *)", "Bash(gh *)", "Bash(npm *)", "Bash(node *)", "Bash(sed *)", "Bash(ls *)"] }
 }
 ```
@@ -30,14 +27,11 @@ What the triage of 2026-12-23 found, and the features the owner chose from it on
 | 5 | tasks | home | I-52, I-49 | 4 | — | 4 | 1% | C2 | ⬜ |
 | 6 | tasks | home | 4.9 | 5 | — | 1 | 0.3% | C2 | ⬜ |
 | 7 | tasks | home | 8.1, 8.2, 8.3 | 6 | owner review | 6 | 1.5% | C2 | ⬜ |
-| 8 | cut | home | `0.7.0-dev.1` | 7 | — | 1 | 0.7% | C2 | ⬜ |
-| 9 | consumer-take | consumer | `0.7.0-dev.1` | 8 | — | 2 | 0.5% | C2 | ⬜ |
-| 10 | decision | home | what the take of `0.7.0-dev.1` found: fix steps to insert after this one, or go on to the parallel steps | 9 | — | 1 | 0.3% | — | ⬜ |
-| 11 | tasks | home | 7.1 | 10 | owner review | 3 | 1.8% | C3 | ⬜ |
+| 11 | tasks | home | 7.1 | 7 | owner review | 3 | 1.8% | C3 | ⬜ |
 | 12 | tasks | home | 7.2 | 11 | — | 3 | 0.8% | C2 | ⬜ |
 | 13 | tasks | home | 7.3 | 12 | — | 2 | 0.5% | C2 | ⬜ |
-| 14 | decision | home | the final cut of `0.7.0`, or a `0.7.0-dev.2` first, after the trial of 7.3 | 13 | owner review | 1 | 0.3% | — | ⬜ |
+| 13a | cut | home | `0.7.0-dev.1` | 13 | — | 1 | 0.7% | C2 | ⬜ |
+| 14 | decision | home | the final cut of `0.7.0`, after the trial of 7.3 and a reading of the note of `0.7.0-dev.1` as a project that has only the note | 13a | owner review | 1 | 0.3% | — | ⬜ |
 | 15 | cut | home | `0.7.0` | 14 | — | 1 | 0.7% | C2 | ⬜ |
-| 16 | consumer-take | consumer | `0.7.0` | 15 | — | 2 | 0.5% | C2 | ⬜ |
 
 State: ⬜ not started · 🟡 running · ⏸ waits for the owner · ⛔ blocked · ✅ done. The State column is a cache of the repository's state; the log is the record.
