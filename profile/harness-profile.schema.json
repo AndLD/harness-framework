@@ -1049,6 +1049,10 @@
         }
       }
     },
+    "custom": {
+      "type": "object",
+      "description": "Settings that the project defines itself. The framework never reads, changes or checks the content of this object (any keys, any values), a sync and a migration leave it as it is, and `harness profile get custom.<name>` prints a value of it (an object as JSON). A value that a later version of the framework adopts is moved by the migration of that version. A framework older than the version that has this key refuses a profile that uses it, so a rollback takes the key out first."
+    },
     "productKnowledge": {
       "type": "object",
       "additionalProperties": false,

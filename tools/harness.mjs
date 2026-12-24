@@ -316,7 +316,9 @@ export async function run(argv, { out = console.log, err = console.error, input 
       out(
         Array.isArray(value)
           ? value.map((item) => (typeof item === 'string' ? item : JSON.stringify(item))).join('\n')
-          : value
+          : value !== null && typeof value === 'object'
+            ? JSON.stringify(value)
+            : value
       )
       return 0
     }
