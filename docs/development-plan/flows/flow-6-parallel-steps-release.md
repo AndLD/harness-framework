@@ -22,8 +22,8 @@ What the triage of 2026-12-23 found, and the features the owner chose from it on
 | - | ---- | ---- | ----- | ----- | --------- | -- | ---------- | ----- | ----- |
 | 1 | tasks | home | I-54, I-50 | — | — | 4 | 1% | C2 | ✅ |
 | 2 | tasks | home | I-53 | 1 | — | 3 | 0.8% | C2 | ✅ |
-| 3 | tasks | home | I-55, I-56, I-57 | 2 | — | 4 | 1% | C2 | 🟡 |
-| 4 | tasks | home | I-51 | 3 | — | 3 | 0.8% | C2 | ⬜ |
+| 3 | tasks | home | I-55, I-56, I-57 | 2 | — | 4 | 1% | C2 | ✅ |
+| 4 | tasks | home | I-51 | 3 | — | 3 | 0.8% | C2 | 🟡 |
 | 5 | tasks | home | I-52, I-49 | 4 | — | 4 | 1% | C2 | ⬜ |
 | 6 | tasks | home | 4.9 | 5 | — | 1 | 0.3% | C2 | ⬜ |
 | 7 | tasks | home | 8.1, 8.2, 8.3 | 6 | owner review | 6 | 1.5% | C2 | ⬜ |
