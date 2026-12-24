@@ -80,29 +80,33 @@ const RELEASE_BRANCH = /^(?:release|hotfix)\//
 
 /**
  * The message that refuses turning on auto-merge, or null when it is allowed: only on a pull request into the integration branch that is not a
- * release or a hotfix (those, and everything into the production branch, wait for the owner), and only where `enabled` (`host.autoMerge`). A pull
- * request whose base cannot be read is refused: the guard does not guess.
+ * release or a hotfix (those, and everything into the production branch, wait for the owner), only where `enabled` (`host.autoMerge`), and only
+ * when the pull request changes a file: an empty one (a claim, or a push that failed) would merge with nothing in it. A pull request whose base or
+ * changed files cannot be read is refused: the guard does not guess.
  */
 export function checkAutoMerge({ words, cwd, branches, enabled = true, cli = (args) => runGh(args, undefined, cwd) }) {
   if (!enabled) {
     return 'Auto-merge is off for this repository (`host.autoMerge` is false in the profile file): merge as the Git rules of the entry file say, and ask before you merge what they do not cover.'
   }
   const target = mergeTarget(words)
-  const answer = cli(['pr', 'view', ...(target ? [target] : []), '--json', 'baseRefName,headRefName'])
+  const answer = cli(['pr', 'view', ...(target ? [target] : []), '--json', 'baseRefName,headRefName,changedFiles'])
   let pull = null
   try {
     pull = JSON.parse(answer.stdout || 'null')
   } catch {
     pull = null
   }
-  if (answer.status !== 0 || !pull?.baseRefName) {
-    return `Cannot read the base of ${target ?? 'this pull request'}, so auto-merge is not enabled: only a pull request into ${branches.integration} that is not a release or a hotfix gets it.`
+  if (answer.status !== 0 || !pull?.baseRefName || !Number.isInteger(pull.changedFiles)) {
+    return `Cannot read the base and the changed files of ${target ?? 'this pull request'}, so auto-merge is not enabled: only a pull request into ${branches.integration} that is not a release or a hotfix, and that changes a file, gets it.`
   }
   if (pull.baseRefName !== branches.integration) {
     return `Auto-merge only on a pull request into ${branches.integration}; this one is into ${pull.baseRefName}${pull.baseRefName === branches.production ? ', the production branch, which waits for the owner' : '; a pull request stacked on a task branch is retargeted to ' + branches.integration + ' once the one under it is merged'}.`
   }
   if (RELEASE_BRANCH.test(pull.headRefName ?? '')) {
     return `Auto-merge never on a release or hotfix branch (${pull.headRefName}): it waits for the owner.`
+  }
+  if (pull.changedFiles === 0) {
+    return `Auto-merge never on a pull request with no changed files (${target ?? 'this one'}): it would merge an empty commit. Push the work first, check that the push went through, then turn it on.`
   }
   return null
 }
