@@ -54,3 +54,23 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-24 16:50 — step 2 started
 - **Executor:** session, reused from step 1 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** warm
 - **Usage before:** 5-hour 29% (resets 2026-12-24T17:50:00Z) · weekly 5% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-24 16:59 — step 2 ended: done
+- **Usage after:** 5-hour 32% (resets 2026-12-24T17:50:00Z) · weekly 5% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +3%, weekly +0%; estimated 5-hour 5.4%, weekly 0.8% · **Pull requests merged:** #299 (I-53) · **Ids done:** I-53 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8, context 18% after the step
+- **Report:** no deviation. `branch update` takes the generated blocks as output and runs the plan summary before it commits the merge; the worker used it on #299 itself.
+
+### 2026-12-24 16:59 — decision D3: a queue index without markers is neither written nor compared
+- **Options:** (a) accept the rule and write it in the plan method; (b) leave it in the changelog only; (c) refuse it, since an index that lost its markers goes stale without a word.
+- **Own analysis** (the report shows its recommendations on the same page, so they had been seen): (a). The owner scheduled I-53 with this in its "done when", so it is approved; the method says the index is generated and names no exception, so a reader would not know.
+- **Worker's recommendation:** treat it as a contract change; no core document states it.
+- **Choice:** (a): one sentence in `core/plan/README.md`, by the worker, before step 3 · **Decided by:** the orchestrator (seamless mode), on the issue the owner scheduled.
+
+### 2026-12-24 16:59 — decision D1: the orchestrator goes on over its context limit
+- **Options:** (a) a handoff at 53% of the window (the limit is 50%); (b) go on here.
+- **Own analysis:** (b). The owner was offered a session of its own for this flow and chose this one; the app compacts the context by itself, and the log holds the state.
+- **Worker's recommendation:** none (no worker is involved).
+- **Choice:** (b) · **Decided by:** the orchestrator, on the owner's word ("Do this task here").
+
+### 2026-12-24 16:59 — step 3 started
+- **Executor:** session, reused from step 2 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** warm
+- **Usage before:** 5-hour 32% (resets 2026-12-24T17:50:00Z) · weekly 5% (resets 2026-12-27T21:00:00Z)

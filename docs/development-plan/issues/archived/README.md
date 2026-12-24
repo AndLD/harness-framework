@@ -56,5 +56,6 @@ It is read to find out whether a new report is a problem that was fixed already.
 | [I-53](./I-53.md) | The generated pages of the plan conflict, or merge into a wrong count, when two pull requests change the plan | plan format | 3 | [#277](https://github.com/AndLD/harness-framework/issues/277) |
 | [I-54](./I-54.md) | `harness branch update --previous origin/<branch>` reports a conflict that does not exist | Git rules | 1 | [#274](https://github.com/AndLD/harness-framework/issues/274) |
 | [I-55](./I-55.md) | The framework's own plan records count as code, so a flow's record runs the whole CI | checks | 2 | [#280](https://github.com/AndLD/harness-framework/issues/280) |
+| [I-56](./I-56.md) | An old development version is named the current release after its final version is released | checks | 1 | [#276](https://github.com/AndLD/harness-framework/issues/276) |
 <!-- issue-queue:end -->
 | [I-38](./I-38.md) | The session start carries the text of users' reports, and no test plants a payload | procedures | 2 | the [first security review](../../../quality-reviews/security/2026-11-08.md), findings S-20261108-01 and S-20261108-02 |

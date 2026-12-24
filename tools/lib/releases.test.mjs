@@ -454,3 +454,15 @@ test('the migration takes ids only from the part of a cell that lists tasks, and
   assert.doesNotMatch(file, /contains:/)
   assert.deepEqual(readReleases(file).problems, [])
 })
+
+test('a development version cut that a released row follows is history, and every other state stays as it was', () => {
+  const rows = (...statuses) => statuses.map((status, index) => ({ release: `\`${index}\``, status }))
+  const name = (...statuses) => currentAndNext(rows(...statuses)).current?.release
+  assert.equal(name('🏷', '✅', '⬜'), undefined, 'the 🏷 row before a ✅ row is history')
+  assert.equal(currentAndNext(rows('🏷', '✅', '⬜')).next?.release, '`2`')
+  assert.equal(name('✅', '🏷', '⬜'), '`1`', 'the development version of the release being developed')
+  assert.equal(name('🏷', '🟡', '⬜'), '`0`', 'the first row that is 🟡 or 🏷, as before')
+  assert.equal(name('🏷', '🏷', '⬜'), '`0`')
+  assert.equal(name('🏷', '⬜', '✅'), undefined, 'a ✅ row anywhere after it makes it history')
+  assert.equal(name('🟡', '✅'), '`0`', 'a row being developed is current whatever follows')
+})
