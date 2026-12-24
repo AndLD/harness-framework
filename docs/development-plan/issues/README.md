@@ -26,4 +26,5 @@ A request for something new, which is not a defect, is an item of the [backlog](
 | [I-54](./I-54.md) | `harness branch update --previous origin/<branch>` reports a conflict that does not exist | Git rules | C2 | 1 | ⬜ | [#274](https://github.com/AndLD/harness-framework/issues/274) |
 | [I-55](./I-55.md) | The framework's own plan records count as code, so a flow's record runs the whole CI | checks | C2 | 2 | ⬜ | [#280](https://github.com/AndLD/harness-framework/issues/280) |
 | [I-56](./I-56.md) | An old development version is named the current release after its final version is released | checks | C1 | 1 | ⬜ | [#276](https://github.com/AndLD/harness-framework/issues/276) |
+| [I-57](./I-57.md) | `harness check links` crashes when a tracked file was moved or deleted and the change is not staged | checks | C1 | 1 | ⬜ | — |
 <!-- issue-queue:end -->
