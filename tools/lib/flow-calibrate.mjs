@@ -1,5 +1,6 @@
 // `harness flow calibrate` (task 5.7): the measurements of `usage.jsonl` turned into proposed coefficients for the runtime adapter's table (task 5.6), and a verdict
 // on whether a warm start pays off. Pure functions on the samples and on the table; nothing is written, a proposal is accepted by a pull request that changes the table.
+import { MIXED } from './flow-models.mjs'
 import { coefficientFor, deltaBetween, modelFamily, timeOf, WINDOWS } from './flow-usage.mjs'
 
 /** The fewest measured steps behind a coefficient, when `--min` is not given. */
@@ -94,7 +95,7 @@ const groupKey = (step) => `${step.subscription}\u0000${step.model}\u0000${step.
 function groups(steps) {
   const map = new Map()
   for (const step of steps) {
-    if (!step.subscription || !step.model || !step.kind) continue
+    if (!step.subscription || !step.model || !step.kind || step.model === MIXED) continue
     map.set(groupKey(step), [...(map.get(groupKey(step)) ?? []), step])
   }
   return map
@@ -240,8 +241,9 @@ export function calibrationReport({
   const steps = subscription ? measured.steps.filter((step) => step.subscription === subscription) : measured.steps
   const unpaired = measured.unpaired
   const cut = steps.filter((step) => step.delta.cut.length).length
+  const mixed = steps.filter((step) => step.model === MIXED).length
   const lines = [
-    `Calibration from ${file}: ${samples.length} sample(s), ${steps.length} measured step(s)${unpaired ? `, ${unpaired} sample(s) without their pair` : ''}${cut ? `, ${cut} with a window that a reset cut` : ''}.`,
+    `Calibration from ${file}: ${samples.length} sample(s), ${steps.length} measured step(s)${unpaired ? `, ${unpaired} sample(s) without their pair` : ''}${cut ? `, ${cut} with a window that a reset cut` : ''}${mixed ? `, ${mixed} of mixed models, left out of every group (no one model owns them)` : ''}.`,
     ...problems.map((problem) => `  ! ${file}: ${problem}`)
   ]
   if (!steps.length) {

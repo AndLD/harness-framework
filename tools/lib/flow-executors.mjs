@@ -12,6 +12,7 @@ import {
   stepById
 } from './flow-steps.mjs'
 import { ENTRY_HEADING, entryBody, entryField, logHeadings } from './flow-check.mjs'
+import { dearest, modelCell, modelShares } from './flow-models.mjs'
 import { releaseIds } from './flow-status.mjs'
 
 /** The slot an adapter's means carry where the prompt goes; `renderMeans` replaces it with the command that prints the prompt. */
@@ -76,6 +77,18 @@ export function stepModel(step, profile) {
   const cell = (step.model ?? '').trim()
   if (NONE.test(cell)) return { text: null, marker: null }
   const models = profile?.plan?.complexity?.models ?? {}
+  const read = modelCell(cell, profile)
+  if (['by-marker', 'markers', 'unreadable'].includes(read.kind)) {
+    // Several models: the step is as dear as the dearest of them (the estimate and the sample read the shares apart)
+    const markers = step.parts?.length ? step.parts.map((part) => part.marker) : (read.markers ?? read.named ?? [])
+    const top = dearest(markers, profile)
+    const shares = modelShares(step, profile)
+    return {
+      text: top ? models[top] : null,
+      marker: top,
+      mixed: new Set((shares ?? markers.map((marker) => ({ marker }))).map((share) => share.marker)).size > 1
+    }
+  }
   return models[cell] ? { text: models[cell], marker: cell } : { text: cell, marker: null }
 }
 

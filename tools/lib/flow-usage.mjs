@@ -2,6 +2,7 @@
 // key), whether the next step may start now given the use the account reports, and the samples a flow appends to `usage.jsonl` so the estimate can be measured
 // (task 5.7 calibrates it from them). Pure functions on texts and numbers; the runtime adapter's table, the clock and the file are parameters.
 import { stepModel } from './flow-executors.mjs'
+import { modelShares } from './flow-models.mjs'
 
 export const USAGE_FILE = 'usage.jsonl'
 /** What the gate multiplies an estimate by when the flow's `usage.safetyFactor` is left out: an estimate is a guess, and a step that runs over its estimate must still fit. */
@@ -132,15 +133,26 @@ export function estimateStep({ step, profile, usage, subscription }) {
     return { known: false, why: 'no subscription is known (set usage.subscription in harness-profile.local.json)' }
   const table = usage.subscriptions?.[subscription]
   if (!table) return { known: false, why: `the runtime's table has no subscription "${subscription}"` }
-  const model = modelFamily(stepModel(step, profile).text) ?? usage.defaultModel
-  const coefficient = model ? coefficientFor(table, model, step.kind) : null
-  if (!coefficient)
-    return { known: false, why: `the table of "${subscription}" has no coefficient for the model "${model ?? '—'}"` }
+  // A step built by marker is the sum over its models; any other step is one model for all of its SP
+  const shares = modelShares(step, profile) ?? [{ text: stepModel(step, profile).text, sp: step.sp }]
+  const priced = shares.map((share) => {
+    const model = modelFamily(share.text) ?? usage.defaultModel
+    return { model, sp: share.sp, coefficient: model ? coefficientFor(table, model, step.kind) : null }
+  })
+  const missing = priced.find((share) => !share.coefficient)
+  if (missing)
+    return {
+      known: false,
+      why: `the table of "${subscription}" has no coefficient for the model "${missing.model ?? '—'}"`
+    }
   if (!(step.sp > 0)) return { known: false, why: 'the step has no SP' }
-  const base = { known: true, unit: table.unit, model, source: coefficient.source }
+  const sum = (field) => priced.reduce((total, share) => total + share.sp * share.coefficient[field], 0)
+  const model = [...new Set(priced.map((share) => share.model))].join(' + ')
+  const source = priced.every((share) => share.coefficient.source === 'calibrated') ? 'calibrated' : 'default'
+  const base = { known: true, unit: table.unit, model, source }
   return table.unit === 'usd'
-    ? { ...base, usd: Math.round(step.sp * coefficient.usd * 100) / 100 }
-    : { ...base, fiveHour: round(step.sp * coefficient.fiveHour), weekly: round(step.sp * coefficient.weekly) }
+    ? { ...base, usd: Math.round(sum('usd') * 100) / 100 }
+    : { ...base, fiveHour: round(sum('fiveHour')), weekly: round(sum('weekly')) }
 }
 
 /** The estimate as a line: `5-hour 24%, weekly 3.2%` or `$4.50`. */

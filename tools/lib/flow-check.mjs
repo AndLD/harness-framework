@@ -14,6 +14,7 @@ import {
   readExecutorField,
   stepById
 } from './flow-steps.mjs'
+import { modelProblems, stepParts } from './flow-models.mjs'
 import { readFlowsOf, withFlowsTable } from './flows.mjs'
 import { readReleases } from './releases.mjs'
 import { planPhases, readBacklogOf, readQueueOf } from './plan.mjs'
@@ -215,6 +216,7 @@ function stepsProblems(flow, facts) {
       }
     }
     problems.push(...scopeProblems(step, flow, facts))
+    if (facts.profile) problems.push(...modelProblems(step, facts.profile, stepParts(step, facts)))
     if (step.kind === 'custom' && !new RegExp(`^## Step ${step.id}\\b`, 'm').test(flow.text)) {
       problems.push(
         `step ${step.id} is a custom step, but the flow has no section "## Step ${step.id}" with its prompt`
@@ -351,7 +353,7 @@ export function checkFlows({ root, profile }) {
   return {
     problems: [
       ...permissionsProblems(profile.flows?.permissions, 'the profile role flows.permissions'),
-      ...flowProblems(read, planFacts({ root, profile }), logs)
+      ...flowProblems(read, { ...planFacts({ root, profile }), profile }, logs)
     ],
     message: `Checked ${read.flows.length} flow(s): their parts, their steps, what they need and their logs.`
   }

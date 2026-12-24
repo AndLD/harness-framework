@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { calibrationReport, MIN_SAMPLES } from './flow-calibrate.mjs'
 import { stepModel, renderMeans } from './flow-executors.mjs'
 import { readFlowsOf } from './flows.mjs'
+import { MIXED } from './flow-models.mjs'
 import { stepById } from './flow-steps.mjs'
 import { localProfile } from './flow-usage-check.mjs'
 import {
@@ -57,7 +58,8 @@ function estimateLines({ flow, profile, here }) {
   const result = flowEstimate({ flow, profile, usage: here.usage, subscription: here.subscription.id })
   const lines = [`Flow ${flow.number} — ${flow.title}: ${where(here)}.`]
   for (const { step, estimate } of result.steps) {
-    const model = stepModel(step, profile).text ?? '—'
+    const chosen = stepModel(step, profile)
+    const model = chosen.mixed && estimate.known ? `by marker: ${estimate.model}` : (chosen.text ?? '—')
     lines.push(
       `  step ${step.id} [${step.kind}] ${step.sp || '—'} SP, ${model}: ${estimateText(estimate)}${step.usage && step.usage !== '—' ? ` (the Est. usage column says ${step.usage})` : ''}`
     )
@@ -119,7 +121,7 @@ function sampleLines({ flow, step, event, profile, here, flags, now, path }) {
     step,
     reading,
     tokens,
-    model: flags.model ?? (step ? stepModel(step, profile).text : null),
+    model: flags.model ?? (step ? (stepModel(step, profile).mixed ? MIXED : stepModel(step, profile).text) : null),
     start: flags.start ?? null,
     subscription: here.subscription.id
   })

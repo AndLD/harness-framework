@@ -10,7 +10,7 @@ import { dispatchStep, orchestratorContext, runtimeExecutors } from './flow-exec
 import { readPromptTemplate, renderPrompt } from './flow-prompt.mjs'
 import { flowTruth, gatherFacts, logEntries } from './flow-status.mjs'
 import { HOME_REPO, stepById } from './flow-steps.mjs'
-import { readFlowsOf } from './flows.mjs'
+import { readFlowsWithParts as readFlowsOf } from './flow-parts.mjs'
 import { auditCommand } from './flow-audit.mjs'
 import { reportCheckCommand } from './step-report.mjs'
 import { calibrateCommand, dispatchUsageLines, usageCommand } from './flow-usage-command.mjs'
