@@ -5,6 +5,19 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-24
+
+Migration note: [migrations/0.6.1.md](migrations/0.6.1.md)
+
+### Changed
+
+- the workflow that brings the integration branch into the pull requests waiting on auto-merge (`update-branches.yml` of the GitHub host adapter) says how a project gets the required checks on an updated branch with no person's push: set the secret `AUTO_MERGE_TOKEN` (a token of your own), with which the host starts the `pull_request` run itself; with the default token that run can end `action_required` and the pull request is refused its merge until a person approves the run or pushes. The workflow now warns in its log, for each pull request it updates with the default token, that the run may wait. The sync brings only the template (`harness/adapters/host/github/templates/update-branches.yml`), not the project's own `.github/workflows/update-branches.yml`, which is the project's once scaffolded: a project copies the change from the template by hand (the note of the version says how). Required of a project: nothing, but set the secret to get the checks with no person.
+
+### Fixed
+
+- the template repository asks for the permissions of the flows' workers, as `harness init` does: `BOOTSTRAP.md` (the prompt of an agent) asks for the default permission mode and the tools when a selected runtime lists `permissionModes`, and writes them as `flows.permissions.mode` and `flows.permissions.allow`; the README of the template says so. The profile file of a template stays free of them, since they depend on the runtime the project selects. Required of a project: nothing.
+- the shell guard of auto-merge of the GitHub host adapter (`checkAutoMerge`) refuses `gh pr merge --auto` on a pull request with no changed files, and says why; a pull request whose changed files it cannot read is refused too. Until now a chained command that went on after a failed push could turn auto-merge on for a claim that merged empty. Required of a project: nothing.
+
 ## [0.6.0] - 2026-11-08
 
 Migration note: [migrations/0.6.0.md](migrations/0.6.0.md)
@@ -303,7 +316,8 @@ Migration note: [migrations/0.1.1.md](migrations/0.1.1.md)
 - three defects the proof found. (1) A project with two stacks got a CI workflow with the same job ids twice (`static`, and each coverage package): each stack now names its static job after itself, runs its own commands, runs the documentation check only in the first, and keeps the coverage jobs of its own packages (`ciJobs(profile, context)` in the stack contract). (2) The document map of the profile document dropped a row when any role in it had no value, which hid the releases guide, the changelog and the plan method from every new project: each document has a row of its own now, and the starter profile names the changelog. (3) An orphan: the documents the map dropped were not reachable from the entry file; with the map fixed, a new project has none.
 - `harness release` could not release from a development version such as `0.1.0-dev.1` (it did not parse it); a development version is now below its own release, so `0.1.0` and `patch` both give `0.1.0`. Found cutting `0.1.0`.
 
-[Unreleased]: https://github.com/AndLD/harness-framework/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/AndLD/harness-framework/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/AndLD/harness-framework/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/AndLD/harness-framework/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/AndLD/harness-framework/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/AndLD/harness-framework/compare/v0.3.0...v0.4.0

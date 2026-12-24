@@ -1,1 +1,0 @@
-Fixed: the shell guard of auto-merge of the GitHub host adapter (`checkAutoMerge`) refuses `gh pr merge --auto` on a pull request with no changed files, and says why; a pull request whose changed files it cannot read is refused too. Until now a chained command that went on after a failed push could turn auto-merge on for a claim that merged empty. Required of a project: nothing.
