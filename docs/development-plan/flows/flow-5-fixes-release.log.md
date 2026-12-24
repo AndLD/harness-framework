@@ -88,3 +88,13 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-24 16:05 — step 2 started
 - **Executor:** session, reused from step 1a · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, weekly 0.7% · **Start:** warm
 - **Usage before:** 5-hour 16% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-24 16:08 — step 2 ended: done
+- **Usage after:** 5-hour 18% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +2% with the orchestrator's own work, weekly +0%; estimated 5-hour 3.4%, weekly 0.7% · **Pull requests:** #293, retitled for the final version, at `9d72fcf` · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b
+- **Report:** the versions, the changelog and the complete note; no deviation. The merge and the tag are the orchestrator's (the decision below).
+
+### 2026-12-24 16:08 — decision D3: the final cut of `0.6.1`
+- **Options:** (a) merge #293 into `main` by merge commit and tag `v0.6.1` once its checks are green; (b) send the note back.
+- **Own analysis:** (a). The note, read in full, has the three points of the orchestrator's own list (the entry of 15:57), the correction of the `0.6.0` note and the right places of the pinned lines. A project made from `v0.6.0` took the tree of the release branch: it migrates to `0.6.1`, `check all` passes and `check security` is clean.
+- **Worker's recommendation:** the tag goes on the merge commit before the merge back into `develop`, as the releasing guide says.
+- **Choice:** (a) · **Decided by:** the orchestrator (seamless mode).
