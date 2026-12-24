@@ -257,16 +257,12 @@ export function queueProblems(queue, { areas = null, scale = [], exists }) {
     }
   }
   const expectedOpen = withQueueBlock(queue.readme, openTable(queue.open, { marked: scale.length > 0, kind }), kind)
-  if (expectedOpen === null) problems.push(`${where}: the ${noun} table must sit between ${kind.start} and ${kind.end}`)
-  else if (expectedOpen !== queue.readme)
+  // An index without the markers is the project's own page: it is neither written nor compared
+  if (expectedOpen !== null && expectedOpen !== queue.readme)
     problems.push(`${where}: the ${noun} table disagrees with the ${noun} files; run \`harness plan summary\``)
   if (queue.archiveReadme !== null) {
     const expected = withQueueBlock(queue.archiveReadme, archiveTable(queue.archived, kind), kind)
-    if (expected === null)
-      problems.push(
-        `${queue.dir}/${ARCHIVE_FOLDER}/README.md: the table must sit between ${kind.start} and ${kind.end}`
-      )
-    else if (expected !== queue.archiveReadme)
+    if (expected !== null && expected !== queue.archiveReadme)
       problems.push(
         `${queue.dir}/${ARCHIVE_FOLDER}/README.md: the table disagrees with the archived ${noun}s; run \`harness plan summary\``
       )
