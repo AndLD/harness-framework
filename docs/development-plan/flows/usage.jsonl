@@ -133,3 +133,5 @@
 {"v":1,"at":"2026-12-24T14:05:26.753Z","flow":5,"event":"step-start","step":"2","kind":"cut","sp":1,"model":"Sonnet 5.5 at high effort","start":"warm","fiveHour":{"percent":16,"resetsAt":"2026-12-24T17:50:00Z"},"weekly":{"percent":3,"resetsAt":"2026-12-27T21:00:00Z"}}
 {"v":1,"at":"2026-12-24T14:08:00.380Z","flow":5,"event":"step-end","step":"2","kind":"cut","sp":1,"model":"Sonnet 5.5 at high effort","fiveHour":{"percent":18,"resetsAt":"2026-12-24T17:50:00Z"},"weekly":{"percent":3,"resetsAt":"2026-12-27T21:00:00Z"}}
 {"v":1,"at":"2026-12-24T14:12:14.899Z","flow":5,"event":"flow-end","fiveHour":{"percent":19,"resetsAt":"2026-12-24T17:50:00Z"},"weekly":{"percent":3,"resetsAt":"2026-12-27T21:00:00Z"}}
+{"v":1,"at":"2026-12-24T14:36:25.471Z","flow":6,"event":"flow-start","fiveHour":{"percent":26,"resetsAt":"2026-12-24T17:50:00Z"},"weekly":{"percent":4,"resetsAt":"2026-12-27T21:00:00Z"}}
+{"v":1,"at":"2026-12-24T14:36:25.666Z","flow":6,"event":"step-start","step":"1","kind":"tasks","sp":4,"model":"Sonnet 5.5 at high effort","start":"cold","fiveHour":{"percent":26,"resetsAt":"2026-12-24T17:50:00Z"},"weekly":{"percent":4,"resetsAt":"2026-12-27T21:00:00Z"}}

@@ -16,5 +16,5 @@ The table is written from the flow files by `harness plan summary`; edit a flow 
 | [3 — The context optimization release](./flow-3-context-release.md) | `0.5.0-dev.1`, `0.5.0` | seamless | 41 SP | 45.9% | ✅ |
 | [4 — The security release](./flow-4-security-release.md) | `0.6.0-dev.1`, `0.6.0-dev.2`, `0.6.0` | seamless | 48 SP | 69.1% | ✅ |
 | [5 — The fixes after the security release](./flow-5-fixes-release.md) | `0.6.1-dev.1`, `0.6.1` | seamless | 6 SP | 2.4% | ✅ |
-| [6 — Fixes from consumers, testing rules and parallel steps](./flow-6-parallel-steps-release.md) | `0.7.0-dev.1`, `0.7.0` | seamless | 36 SP | 11.2% | ⬜ |
+| [6 — Fixes from consumers, testing rules and parallel steps](./flow-6-parallel-steps-release.md) | `0.7.0-dev.1`, `0.7.0` | seamless | 36 SP | 11.2% | 🟡 |
 <!-- flows-index:end -->

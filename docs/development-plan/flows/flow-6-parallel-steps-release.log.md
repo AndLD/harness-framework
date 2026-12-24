@@ -32,3 +32,17 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Own analysis** (written by the session that planned the flow): (b). It is 1 SP, it is in the checks like I-55 and I-56, and the flow's own workers meet the crash when they archive an issue before they stage it.
 - **Worker's recommendation:** none (no worker is involved).
 - **Choice:** (b) · **Decided by:** the owner ("Add and merge").
+
+### 2026-12-24 16:36 — running
+- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account nil10035@gmail.com, which also ran flow 5 · **Mode:** seamless · **Steps:** 1 to 15, with the stops for the owner at 7, 11 and 14
+- **Usage:** 5-hour 26% (resets 2026-12-24T17:50:00Z) · weekly 4% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-24 16:36 — decision D1: the orchestrator is not restarted between flows 5 and 6
+- **Options:** (a) a new orchestrator session, as the procedure `run-flow` says; (b) go on in the session of flow 5.
+- **Own analysis:** (a) was proposed to the owner as a card, since the app starts a session only on the owner's message. The session's context is at 48%, near the limit of 50%, so its output stays short and a handoff may come at a later stop.
+- **Worker's recommendation:** none (no worker is involved).
+- **Choice:** (b) · **Decided by:** the owner ("Do this task here").
+
+### 2026-12-24 16:36 — step 1 started
+- **Executor:** session · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** cold
+- **Usage before:** 5-hour 26% (resets 2026-12-24T17:50:00Z) · weekly 4% (resets 2026-12-27T21:00:00Z)
