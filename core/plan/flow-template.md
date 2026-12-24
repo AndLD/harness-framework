@@ -41,7 +41,7 @@ The orchestrator reads this block (the procedure `run-flow`); a setting left out
 
 | # | Kind | Scope | Needs | Stops for | SP | Est. usage | Model | State |
 | - | ---- | ----- | ----- | --------- | -- | ---------- | ----- | ----- |
-| 1 | tasks | <a release (`<version>`: its tasks in the order of the releases file), or task and issue ids> | — | — | <SP> | <% of the weekly window (`harness flow estimate <n>` prints it), or —> | <from the markers, or a model> | ⬜ |
+| 1 | tasks | <a release (`<version>`: its tasks in the order of the releases file), or task and issue ids> | — | — | <SP> | <% of the weekly window (`harness flow estimate <n>` prints it), or —> | <a marker, a model, `by marker` (each id at the model of its own marker) or a list of markers, or —> | ⬜ |
 | 2 | cut | `<version>` | 1 | — | 1 | — | — | ⬜ |
 
 State: ⬜ not started · 🟡 running · ⏸ waits for the owner · ⛔ blocked · ✅ done. The State column is a cache of the repository's state; the log is the record.
