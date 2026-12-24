@@ -34,7 +34,8 @@ function hostRemote(profile) {
     const module = hostModule(profile, 'remote-state')
     return {
       readFile: (request) => module.remoteFile(request),
-      pullRequests: (request) => module.remotePullRequests(request)
+      pullRequests: (request) => module.remotePullRequests(request),
+      openPullRequests: module.openPullRequests ? (request) => module.openPullRequests(request) : undefined
     }
   } catch {
     return null
@@ -65,6 +66,19 @@ function remoteFacts({ root, profile, flow, remote }) {
       return row && api ? api.pullRequests({ slug: row.remote, text }) : undefined
     }
   }
+}
+
+// The open pull requests that record a step of the flow, and why each does not merge (the host's reading, `openPullRequests`); nothing when the host cannot read them
+function recordLines({ flow, profile, remote }) {
+  const api = remote?.openPullRequests ? remote : hostRemote(profile)
+  const found = api?.openPullRequests?.({ flow: flow.number })
+  if (!found) return []
+  if (found.error) return [`The open record pull requests of the flow could not be read: ${found.error}`]
+  if (!found.pullRequests.length) return ['No record pull request of the flow is open.']
+  return [
+    'Open record pull requests of the flow (one record is opened only after the previous one has merged):',
+    ...found.pullRequests.map((pr) => `  #${pr.number} ${pr.title}: ${pr.text}`)
+  ]
 }
 
 const logTextOf = (root, dir, flow) => {
@@ -185,7 +199,10 @@ export function flowCommand({ words, flags = {}, root, profile, git, lockOf, tem
   if (action === 'status') {
     const { executors } = runtimeExecutors(profile, runtimes)
     const own = orchestratorContext({ flow, context: orchestrator, executor: executors.session })
-    return { lines: [...statusLines(flow, truth, blocked), ...own.lines], code: 0 }
+    return {
+      lines: [...statusLines(flow, truth, blocked), ...recordLines({ flow, profile, remote }), ...own.lines],
+      code: 0
+    }
   }
   if (action === 'dispatch') {
     const target = stepById(flow.steps, step)
