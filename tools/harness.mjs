@@ -50,7 +50,7 @@
 // `--root <dir>` runs on another project (default: the Git top level of the working directory).
 import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ciChanges } from './lib/changes.mjs'
 import { release, releaseNotes } from './lib/changelog.mjs'
@@ -454,12 +454,18 @@ export async function run(argv, { out = console.log, err = console.error, input 
       return code
     }
     if (command === 'branch update') {
-      const { branches } = loadProfile(root)
+      const profile = loadProfile(root)
+      const { branches } = profile
       const { code, messages, problems } = updateBranch({
         root,
         integration: branches.integration,
         production: branches.production,
-        previous: flags.previous
+        previous: flags.previous,
+        // The pages that the plan summary writes are output of the merge: a conflict in them is not for a person, and they are written again before the commit
+        regenerate:
+          profile.paths.planIndex && existsSync(join(root, profile.paths.planIndex))
+            ? () => planSummary({ root, profile })
+            : undefined
       })
       messages.forEach((line) => out(line))
       problems.forEach((line) => err(line))

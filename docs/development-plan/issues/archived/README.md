@@ -53,6 +53,7 @@ It is read to find out whether a new report is a problem that was fixed already.
 | [I-46](./I-46.md) | A project with a layer map fails `check layers` on the `SECURITY.md` that 0.6.0 asks for | checks | 1 | — |
 | [I-47](./I-47.md) | `check security` reports S2-001 on each workspace that the root lock file covers | checks | 1 | — |
 | [I-50](./I-50.md) | `harness branch update` brings back a file that the stacked branch deleted or moved | Git rules | 3 | [#273](https://github.com/AndLD/harness-framework/issues/273) |
+| [I-53](./I-53.md) | The generated pages of the plan conflict, or merge into a wrong count, when two pull requests change the plan | plan format | 3 | [#277](https://github.com/AndLD/harness-framework/issues/277) |
 | [I-54](./I-54.md) | `harness branch update --previous origin/<branch>` reports a conflict that does not exist | Git rules | 1 | [#274](https://github.com/AndLD/harness-framework/issues/274) |
 <!-- issue-queue:end -->
 | [I-38](./I-38.md) | The session start carries the text of users' reports, and no test plants a payload | procedures | 2 | the [first security review](../../../quality-reviews/security/2026-11-08.md), findings S-20261108-01 and S-20261108-02 |
