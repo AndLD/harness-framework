@@ -19,5 +19,4 @@ A request for something new, which is not a defect, is an item of the [backlog](
 | [I-51](./I-51.md) | A flow step with two models is estimated, calibrated and dispatched as the first one alone | checks | C2 | 3 | ⬜ | [#275](https://github.com/AndLD/harness-framework/issues/275) |
 | [I-52](./I-52.md) | A flow step's record pull request can stay unmerged, and `harness flow status` does not say so | checks | C2 | 3 | ⬜ | [#271](https://github.com/AndLD/harness-framework/issues/271) |
 | [I-55](./I-55.md) | The framework's own plan records count as code, so a flow's record runs the whole CI | checks | C2 | 2 | ⬜ | [#280](https://github.com/AndLD/harness-framework/issues/280) |
-| [I-57](./I-57.md) | `harness check links` crashes when a tracked file was moved or deleted and the change is not staged | checks | C1 | 1 | ⬜ | — |
 <!-- issue-queue:end -->
