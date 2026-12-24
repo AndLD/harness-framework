@@ -128,3 +128,15 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-24 18:05 — step 6 started
 - **Executor:** session, reused from step 5 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, weekly 0.3% · **Start:** warm
 - **Usage before:** 5-hour 45% (resets 2026-12-24T17:50:00Z) · weekly 7% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-24 18:13 — step 6 ended: done
+- **Usage after:** 5-hour 48% (resets 2026-12-24T17:50:00Z) · weekly 7% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +3%, weekly +0%; estimated weekly 0.3% · **Pull requests merged:** #312 (4.9) · **Ids done:** 4.9 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8, context 39% after the step
+- **Report:** no decision and no deviation. The profile has an optional object `custom`, and `profile get` prints an object as JSON. For the note of `0.7.0-dev.1` (step 13a): an older framework refuses a profile that uses `custom`, so a rollback takes it out first; the profile page does not name the object yet.
+
+### 2026-12-24 18:13 — stop: waits for the owner
+- **Digest:** done: steps 1 to 6 (I-54, I-50, I-53, I-55, I-56, I-57, I-51, I-52, I-49 and 4.9), each merged into `develop` on green checks.
+- **Why it stops:** step 7 (6 SP) needs a fresh worker: the last one ran six steps and its context is at 39% of a limit of 40%. The app starts a session only on the owner's message, and a worker on the command line would go around that.
+- **Decided alone, for review later:** D3: a queue index without markers is optional. D2: a pull request held after the bot's update waits for the owner (I-58, filed and not scheduled); `openPullRequests` is a minor addition to the host contract. D1: one worker for six steps, and the orchestrator over its context limit.
+- **For the owner:** the hold of I-58: the ruleset's `require_extra_approval_for_unattributed_changes` stays on or goes off, or the secret `AUTO_MERGE_TOKEN` is set, best before the parallel steps 11 to 13; a worker cleared that hold once, on #302, with an empty commit. Whether the runtime contract asks every adapter for guards that refuse on an error (I-49).
+- **Usage:** since the start of the flow 5-hour +22%, weekly +3%; now 5-hour 48% (resets 2026-12-24T17:50:00Z) · weekly 7% (resets 2026-12-27T21:00:00Z).
+- **Next:** step 7 (8.1, 8.2, 8.3), on the owner's word (`harness flow dispatch 6 7`); it stops for the owner's review when it ends.
