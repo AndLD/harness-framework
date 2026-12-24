@@ -26,7 +26,7 @@ is updated in the change that starts or finishes it.
 <!-- plan-summary:end -->
 
 <!-- plan-issues:start -->
-**Issue queue** (not a phase; its size is not in the totals above): [7 open](./issues/README.md), 12 SP; 47 archived.
+**Issue queue** (not a phase; its size is not in the totals above): [6 open](./issues/README.md), 11 SP; 48 archived.
 <!-- plan-issues:end -->
 
 <!-- plan-backlog:start -->
