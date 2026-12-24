@@ -104,3 +104,13 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Own analysis:** (b). The verdict is one median over 5 warm steps of two models. On Sonnet, which runs all of flow 6 but step 11, a warm start cost 0.83 of a cold one (3 steps); the 1.6 comes from 2 Opus steps. In this flow the warm cuts used 4% and 2% of the 5-hour window, the orchestrator included. The template is a distributed file, and 5 steps are too few to change it.
 - **Worker's recommendation:** none (no worker is involved).
 - **Choice:** (b), to look at again at the end of flow 6 · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 16:17 — stop: finished
+- **Digest:** done: `0.6.1` is released, with the tag `v0.6.1` on `c526349` of `main` (#293) and the GitHub release published by its workflow; `0.6.1-dev.1` is tagged on `36630b7`; `main` is merged back into `develop` by #295, `1854b6a`. Both merges are merge commits on green required checks, with no auto-merge and no bypass. The steps: I-40, I-41 and I-42 (#289 to #291), step 1a and step 2.
+- **Decided alone, for review later:** D2: I-42 is done by the explanation, the warning and the secret; step 1a, the development version; a sync does not deliver a changed workflow; `reuse` stays `auto` in flow 6. D3: the host contract stays as it is; the note of `0.6.1-dev.1` went back; the final cut of `0.6.1`.
+- **Deviation of the orchestrator:** #292 merged with its `Plan:` line in the pull request body only, so `check off-plan` was red on `develop` until #294 added the record.
+- **For the owner:** the secret `AUTO_MERGE_TOKEN` (I-42), without which an updated branch can still wait for a person; and whether a sync should offer the changed workflows to a project, which would be a backlog item: a project that took `0.6.0` by its note alone still has unpinned actions, and the note of `0.6.1` corrects it.
+- **Not verified:** a pull request updated by the workflow on this repository since I-42; flow 6 watches the first one.
+- **Calibration:** `harness flow calibrate` proposes the same coefficients as at the end of flow 4 (pro.perSp.opus.tasks 2.47 and 0.33, sonnet.consumer-take 2.5 and 0.04, sonnet.cut 3 and 0.09, sonnet.tasks 2 and 0.25). Nothing is written.
+- **Usage:** the flow used 5-hour +10%, weekly +1%; now 5-hour 19% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z), account nil10035@gmail.com.
+- **Next:** flow 6, step 1 (`harness flow dispatch 6 1`), by a new orchestrator session, since the owner asked for flows 5 and 6.
