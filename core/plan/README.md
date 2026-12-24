@@ -153,6 +153,7 @@ a folder named by the profile (`paths.issues`) in the layout of a phase folder:
   indexes before any issue file is opened.
 - **Archive.** When an issue is done (✅) the plan-summary command moves its file and its log into `archived/`, lists it in the archive's index and follows every link
   to them. An agent that works the queue reads the open index, never the archive; the archive is read to find out whether a report is a problem that was fixed already.
+- **Generated block.** The table of an index (and of the backlog's, which has the same layout) sits between its markers (`<!-- issue-queue:start -->` and `<!-- issue-queue:end -->`; `backlog` for the backlog); an index without them is the project's own page, and it is neither written nor compared.
 - **Size.** The plan index shows the open issues and their size on a line of their own, apart from the phases' totals.
 - **A move never renames a planned task.** A planned task keeps its id wherever the plan goes, so that an order written by id survives. When a project turns an
   open-ended phase into a normal phase, only its tasks that have not started and that no order names (the defects) become issues, each naming its old id
