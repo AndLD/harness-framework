@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
@@ -195,4 +195,44 @@ test('a file resolved to this branch that holds conflict markers is not committe
   assert.equal(result.code, 1)
   assert.match(result.problems.join('\n'), /shared\.txt still hold\(s\) merge conflict markers/)
   assert.equal(git(work, 'rev-parse', '-q', '--verify', 'MERGE_HEAD').length, 40)
+})
+
+test('the previous branch named with or without the origin/ prefix gives the same result', () => {
+  const plain = stackedTasks()
+  const prefixed = stackedTasks()
+  const a = update(plain.work, { previous: 'feature/a' })
+  const b = update(prefixed.work, { previous: 'origin/feature/a' })
+  assert.deepEqual(b, a)
+  assert.equal(b.code, 0)
+  assert.match(b.messages.join('\n'), /the squash of feature\/a only: shared\.txt/)
+  assert.equal(readFileSync(join(prefixed.work, 'shared.txt'), 'utf8'), 'one\ntwo A\nthree B\n')
+})
+
+test('an unknown previous branch is reported as unknown, and the working tree is as it was', () => {
+  const { work } = stackedTasks()
+  const head = git(work, 'rev-parse', 'HEAD')
+  for (const previous of ['feature/nope', 'origin/feature/nope']) {
+    const result = update(work, { previous })
+    assert.equal(result.code, 1)
+    assert.match(result.problems.join('\n'), /origin\/feature\/nope is not a branch that this repository knows/)
+    assert.doesNotMatch(result.problems.join('\n'), /conflict/)
+  }
+  assert.equal(git(work, 'rev-parse', 'HEAD'), head)
+  assert.equal(git(work, 'status', '--porcelain'), '')
+  assert.equal(existsSync(join(work, '.git', 'MERGE_HEAD')), false)
+})
+
+test("a merge that Git refuses with no file in conflict shows Git's error and does not call it a conflict", () => {
+  const { work } = stackedTasks({
+    afterSquash: ({ write, commit }) => {
+      write('new.txt', 'from develop\n')
+      commit('develop adds new.txt')
+    }
+  })
+  writeFileSync(join(work, 'new.txt'), 'untracked here\n')
+  const result = update(work, { previous: 'feature/a' })
+  assert.equal(result.code, 1)
+  assert.match(result.problems.join('\n'), /failed, and no file is in conflict: .*new\.txt/s)
+  assert.doesNotMatch(result.problems.join('\n'), /conflicts in|merge is left in progress/)
+  assert.equal(readFileSync(join(work, 'new.txt'), 'utf8'), 'untracked here\n')
 })
