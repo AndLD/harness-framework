@@ -1,0 +1,1 @@
+Changed: `core/plan/README.md` says that the index of the issue queue (and of the backlog) without its markers is the project's own page, neither written nor compared by `harness plan summary`; this is the behaviour of the entry for I-53. Required of a project: nothing.
