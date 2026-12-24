@@ -14,3 +14,9 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Own analysis** (written by the orchestrator of flow 4, which recorded it): (a): the three are defects of what exists, and B-5 waits for an identity the owner creates first.
 - **Worker's recommendation:** none (no worker is involved).
 - **Choice:** (a); the owner moved the features I-44 and I-45 to the backlog the same day (B-4, promoted to 2.12 in `0.6.0`, and B-5) · **Decided by:** the owner ("0.6.1").
+
+### 2026-12-24 15:20 — decision D3: the mode of the flow, brainstorm to seamless
+- **Options:** (a) stay in brainstorm (`askAt` D2); (b) seamless: the orchestrator decides every level and keeps a "review later" digest of its D2 to D4 decisions.
+- **Own analysis:** none was needed: the mode of a flow is the owner's setting, and the owner asked for it by name. No step of this flow stops for the owner. The hard limits of the procedure `run-flow` and what the entry file keeps for the owner stay as they are. `askAt` stays in the block and is not read in this mode.
+- **Worker's recommendation:** none (no worker is involved).
+- **Choice:** (b) · **Decided by:** the owner ("Turn mode of flow 5 and 6 to seamless instead of brainstorm").

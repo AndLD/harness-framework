@@ -24,5 +24,5 @@ pauses. Newest entry at the bottom.
 - **Branch:** `docs/triage-reports-2026-12-23`
 - **Decisions / deviations from the plan:** the owner decided on 2026-12-24 to build waves in flow 6, by the triage's recommendation: whatever is ready by its `Needs`, up to a limit of workers, and no stored map. The item was 8 SP, more than one session, so it is three tasks of the same total: the rules, the tools, the trial.
 - **Problems / blockers / findings:** none.
-- **Next step:** flow 6 reaches 7.1 after the consumer took `0.7.0-dev.1`.
+- **Next step:** flow 6 reaches 7.1 after 8.3.
 - **Verify with:** `npm run docs:check`

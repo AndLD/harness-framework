@@ -14,3 +14,15 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Own analysis** (written by the session that triaged the reports; no orchestrator runs yet): (b): parallel steps on top of I-51, I-52 and I-53 would lose records and overspend; I-50 loses work today and is in the file of I-54; B-16 and B-18 change the section that B-15 changes. Left out: B-17 (measure once first), B-11 (look again after I-52), B-12 (its scope is open), I-48 and B-5 to B-10 (security hardening, for a release of its own).
 - **Worker's recommendation:** none (no worker is involved).
 - **Choice:** (b), one release `0.7.0` with a development version before the parallel steps · **Decided by:** the owner ("Create flow 6").
+
+### 2026-12-24 15:20 — decision D3: the mode of the flow, brainstorm to seamless
+- **Options:** (a) stay in brainstorm (`askAt` D2); (b) seamless: the orchestrator decides every level and keeps a "review later" digest of its D2 to D4 decisions.
+- **Own analysis:** none was needed: the mode of a flow is the owner's setting, and the owner asked for it by name. The "Stops for" of steps 7, 11 and 14 (`owner review`) hold whatever the mode, and the owner did not ask to clear them. The hard limits of the procedure `run-flow` and what the entry file keeps for the owner stay as they are. `askAt` stays in the block and is not read in this mode.
+- **Worker's recommendation:** none (no worker is involved).
+- **Choice:** (b), with the stops of steps 7, 11 and 14 as they are · **Decided by:** the owner ("Turn mode of flow 5 and 6 to seamless instead of brainstorm").
+
+### 2026-12-24 15:45 — decision D2: no step of this flow takes the version in a consumer
+- **Options:** (a) keep the takes of `0.7.0-dev.1` and `0.7.0` (steps 8 to 10 and 16); (b) take out the takes, and the development version with them; (c) take out the takes, and cut the development version once, after the parallel steps.
+- **Own analysis** (written by the session that planned the flow): (c). A project updates later, on its own, by the migration notes. A development version in the middle would prove nothing without a take, so steps 8 to 10 go; the procedure `release` asks for one before a final tag, with its note, so it is cut as step 13a. What is lost is the proof on a real project before the final tag: step 14 therefore reads the note as a project that has only the note, and a defect found by an update becomes an issue. The steps left keep their numbers.
+- **Worker's recommendation:** none (no worker is involved).
+- **Choice:** (c) · **Decided by:** the owner that no consumer takes it in this flow; the planning session that the development version moves.
