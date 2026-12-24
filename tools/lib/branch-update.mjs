@@ -20,6 +20,20 @@ const run = (root, args, { allowFailure = false } = {}) => {
   }
 }
 
+// A merge of `ref`: whether it went through, and when it did not, the paths in conflict (empty when Git refused for another reason) and Git's own message
+const merge = (root, ref) => {
+  try {
+    execFileSync('git', ['merge', '--no-edit', ref], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+    return { ok: true, conflicted: [], error: '' }
+  } catch (error) {
+    const conflicted = run(root, ['diff', '--name-only', '--diff-filter=U']).split('\n').filter(Boolean)
+    return { ok: false, conflicted, error: `${error.stderr || ''}${error.stdout || ''}`.trim() || error.message }
+  }
+}
+
+// What a merge that failed without a path in conflict reports: Git's message, and that nothing was left in progress
+const refused = (ref, branch, error) => `Merging ${ref} into ${branch} failed, and no file is in conflict: ${error}`
+
 // The content of `path` at `ref`, or null when the ref has no such file
 const contentAt = (root, ref, path) => run(root, ['show', `${ref}:${path}`], { allowFailure: true })
 
@@ -29,7 +43,8 @@ const contentAt = (root, ref, path) => run(root, ['show', `${ref}:${path}`], { a
  * @param {{ root: string, integration: string, production?: string, previous?: string, fetch?: boolean }} options
  * @returns {{ code: number, messages: string[], problems: string[] }}
  */
-export function updateBranch({ root, integration, production, previous, fetch = true }) {
+export function updateBranch({ root, integration, production, previous: named, fetch = true }) {
+  const previous = named?.replace(/^origin\//, '') // `origin/<branch>` and `<branch>` name the same branch
   const branch = run(root, ['symbolic-ref', '--short', 'HEAD'], { allowFailure: true })
   if (!branch) {
     return { code: 1, messages: [], problems: ['The head is detached: check out the branch of the task first.'] }
@@ -55,22 +70,38 @@ export function updateBranch({ root, integration, production, previous, fetch = 
   // This branch may have been made from an older commit of the previous one: take what the previous branch gained since first, so that "this branch's
   // side" of a conflict has all of the previous branch's work, and resolving to it drops nothing
   const tip = previous ? `origin/${previous}` : null
+  if (tip && run(root, ['rev-parse', '--verify', '--quiet', `${tip}^{commit}`], { allowFailure: true }) === null) {
+    return {
+      code: 1,
+      messages: [],
+      problems: [
+        `${tip} is not a branch that this repository knows (mistyped, or never pushed): nothing was merged, and the working tree is as it was.`
+      ]
+    }
+  }
   if (tip && run(root, ['merge-base', '--is-ancestor', tip, 'HEAD'], { allowFailure: true }) === null) {
-    if (run(root, ['merge', '--no-edit', tip], { allowFailure: true }) === null) {
+    const first = merge(root, tip)
+    if (!first.ok) {
       return {
         code: 1,
         messages: [],
         problems: [
-          `Merging ${tip} into ${branch} conflicts in ${run(root, ['diff', '--name-only', '--diff-filter=U']).split('\n').filter(Boolean).join(', ')}. This branch was made from an older commit of ${previous}: resolve these conflicts, commit the merge, and run this again. The merge is left in progress.`
+          first.conflicted.length
+            ? `Merging ${tip} into ${branch} conflicts in ${first.conflicted.join(', ')}. This branch was made from an older commit of ${previous}: resolve these conflicts, commit the merge, and run this again. The merge is left in progress.`
+            : refused(tip, branch, first.error)
         ]
       }
     }
   }
 
-  if (run(root, ['merge', '--no-edit', upstream], { allowFailure: true }) !== null) {
+  const second = merge(root, upstream)
+  if (second.ok) {
     return { code: 0, messages: [`Merged ${upstream} into ${branch}; there were no conflicts.`], problems: [] }
   }
-  const conflicted = run(root, ['diff', '--name-only', '--diff-filter=U']).split('\n').filter(Boolean)
+  const conflicted = second.conflicted
+  if (!conflicted.length) {
+    return { code: 1, messages: [], problems: [refused(upstream, branch, second.error)] }
+  }
   if (!previous) {
     return {
       code: 1,
