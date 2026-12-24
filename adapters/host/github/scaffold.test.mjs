@@ -62,6 +62,14 @@ test('the workflow that updates the pull requests waiting on auto-merge is writt
   assert.match(update, /gh pr update-branch "\$number"/)
   assert.match(update, /select\(\.autoMergeRequest != null\)/)
   assert.match(update, /gh workflow run ci\.yml --ref "\$branch"/)
+  // Without a token of its own the checks of an updated branch can wait for a person (I-42): the file says how a project allows them, and warns in the log
+  assert.match(update, /secret AUTO_MERGE_TOKEN/)
+  assert.match(update, /approve that run on its\n# page/)
+  assert.match(
+    update,
+    /::warning::pull request \$number was updated with the default token.*set the secret AUTO_MERGE_TOKEN/
+  )
+  assert.match(update, /OWN_TOKEN: \$\{\{ secrets\.AUTO_MERGE_TOKEN != '' && 'yes' \|\| '' \}\}/)
   const ci = files.find(({ path }) => path.endsWith('ci.yml')).content
   assert.match(ci, /\n {2}workflow_dispatch:\n/)
   assert.match(

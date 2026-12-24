@@ -53,7 +53,7 @@
       "export": "isMerge"
     },
     "auto-merge": {
-      "fills": "the repository setting \"allow auto-merge\", turned on by `harness host protect` (with `host.autoMerge`); `gh pr merge --auto` turns it on for a pull request; the workflow that brings the integration branch into the pull requests waiting on it, which the ruleset requires up to date",
+      "fills": "the repository setting \"allow auto-merge\", turned on by `harness host protect` (with `host.autoMerge`); `gh pr merge --auto` turns it on for a pull request; the workflow that brings the integration branch into the pull requests waiting on it, which the ruleset requires up to date; the checks of a pull request that the workflow updates with the default token can wait for a person's approval, so a project that wants them with no person sets the secret `AUTO_MERGE_TOKEN` (a token of its own), and the workflow warns when it is not set",
       "file": "templates/update-branches.yml"
     },
     "reports": {
