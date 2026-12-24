@@ -103,6 +103,46 @@ test('the same answers give the same tree through the flags, the interactive que
   assert.deepEqual(treeOf(template), expected)
 })
 
+test("the flows' permissions given by flags and written into the template's profile file give the same tree, and the template's prompt asks for them (I-40)", async () => {
+  const mode = 'auto'
+  const allow = ['Bash(git *)', 'Bash(npm *)']
+  const byFlag = fresh()
+  const flags = await harness(byFlag, [
+    'init',
+    '--non-interactive',
+    ...FLAGS,
+    '--set',
+    `flows.permissions.mode=${mode}`,
+    '--set',
+    `flows.permissions.allow=${JSON.stringify(allow)}`
+  ])
+  assert.equal(flags.code, 0, flags.output)
+
+  const template = fresh()
+  buildTemplate({ out: template })
+  const path = join(template, 'harness-profile.json')
+  const profile = JSON.parse(readFileSync(path, 'utf8'))
+  Object.assign(profile, { project: { name: 'acme' }, repository: { slug: 'acme/shop' } })
+  profile.adapters.stacks = ['node-ts']
+  profile.adapters.runtimes = ['claude-code']
+  profile.flows = { permissions: { mode, allow } }
+  writeFileSync(path, JSON.stringify(profile))
+  const filled = await harness(template, ['bootstrap', '--non-interactive'])
+  assert.equal(filled.code, 0, filled.output)
+  assert.deepEqual(treeOf(template), treeOf(byFlag))
+
+  // The prompt of an agent and the README of the template name the two roles and the manifest key that decides whether they are asked
+  const unused = fresh()
+  buildTemplate({ out: unused })
+  const prompt = readFileSync(join(unused, 'BOOTSTRAP.md'), 'utf8')
+  assert.match(prompt, /permissionModes/)
+  assert.match(prompt, /flows\.permissions\.mode/)
+  assert.match(prompt, /flows\.permissions\.allow/)
+  const readme = readFileSync(join(unused, 'README.md'), 'utf8')
+  assert.match(readme, /flows\.permissions\.mode/)
+  assert.match(readme, /flows\.permissions\.allow/)
+})
+
 test('init --detached equals a pinned bootstrap followed by harness detach', async () => {
   const detached = fresh()
   const result = await harness(detached, ['init', '--non-interactive', '--detached', '--reason', REASON, ...FLAGS])
