@@ -61,3 +61,20 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-24 15:53 — step 1a started
 - **Executor:** session, reused from step 1 · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, weekly 0.7% · **Start:** warm
 - **Usage before:** 5-hour 12% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-24 15:57 — decision D3: the note of `0.6.1-dev.1` goes back to the worker
+- **What the version changes** (the orchestrator's own list, written at 15:53 before it read the note). From the three changelog fragments and the paths changed since `v0.6.0`: (1) I-40: only a project made from the template from now on is asked for the flows' permissions; an existing project does nothing. (2) I-41: the shell guard refuses `gh pr merge --auto` on a pull request with no changed files, or whose files it cannot read; no action, but an agent that turned it on right after a claim now gets a refusal. (3) I-42: the comment and a warning in `update-branches.yml`; optional: the secret `AUTO_MERGE_TOKEN`. No contract, profile role or core rule changes, and no migration script is needed.
+- **Options:** (a) accept the note; (b) send it back.
+- **Own analysis:** (b). The note covers the orchestrator's list, but it says the sync brings the new `update-branches.yml`. A project made by `init` from `v0.6.0` and synced to `401ebec` kept its own workflow as it was, also when nobody had edited it; only the vendored template changed. The fragment of I-42 says the same. The required action 2 of the shipped `0.6.0` note makes that claim for the three pinned workflows: from `v0.5.0` to `v0.6.0` they were unchanged, with no pinned action (its check, `check security`, does show it).
+- **Worker's recommendation:** none on this point.
+- **Choice:** (b): the note and the fragment are fixed on the release branch, and the new note corrects the one of `0.6.0`, which stays as it shipped. The sync itself is right by design: a scaffolded file is the project's once written · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 15:59 — step 1a ended: done
+- **Usage after:** 5-hour 16% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +4% with the orchestrator's own work, weekly +0%; estimated 5-hour 3.4%, weekly 0.7% · **Pull requests:** #293, open for the final version · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b, two turns (the second for the note)
+- **Report:** the note and the fragment of I-42 are corrected at `36630b7`. The orchestrator ran the note on two scratch projects: from `v0.6.0`, the copy of the workflow has no placeholder left and `check all` passes; from `v0.5.0`, `check security` shows 13 findings of S2-004 and S3-001 before the copy and 10 after it, none of them in `update-branches.yml`. For the final note: the pinned lines of `upload-artifact` and `setup-uv` are in `adapters/stack/`, not in the host's templates.
+
+### 2026-12-24 15:59 — decision D2: a sync does not deliver a changed workflow to a project
+- **Options:** (a) leave the sync as it is, and let the migration notes and `check security` carry it; (b) file it as an issue.
+- **Own analysis** (the report shows its recommendations on the same page, so they had been seen): (a). It is the design (a scaffolded file is the project's once written), so it is no defect; delivering it would be a feature, which is the owner's to put in the backlog.
+- **Worker's recommendation:** a design question for the owner.
+- **Choice:** (a), and it goes into the digest for the owner · **Decided by:** the orchestrator (seamless mode).
