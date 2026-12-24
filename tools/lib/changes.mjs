@@ -1,12 +1,21 @@
 // "Is this change documentation only?" (design §7.1): one rule for CI and the push gate, so they cannot disagree about which checks to skip.
-// The patterns are `checks.documentationPaths` of the profile file (globs; every Markdown file by default).
+// The patterns are `checks.documentationPaths` of the profile file (globs; every Markdown file and the flows' `usage.jsonl` by default).
 import { execFileSync } from 'node:child_process'
 import { appendFileSync } from 'node:fs'
+import { USAGE_FILE } from './flow-usage.mjs'
 import { claims } from './layers.mjs'
 
 export const DEFAULT_DOCUMENTATION_PATHS = Object.freeze(['**/*.md'])
 
-export const documentationPaths = (profile) => profile.checks?.documentationPaths ?? DEFAULT_DOCUMENTATION_PATHS
+/**
+ * The patterns of the documentation: the profile's own (which replace the default), else every Markdown file and the measurements that the flows write
+ * (`usage.jsonl` of the flows folder: a record of a step, not code).
+ */
+export const documentationPaths = (profile) =>
+  profile.checks?.documentationPaths ??
+  (profile.paths?.flows
+    ? [...DEFAULT_DOCUMENTATION_PATHS, `${profile.paths.flows}/${USAGE_FILE}`]
+    : DEFAULT_DOCUMENTATION_PATHS)
 
 export const isDocumentation = (path, patterns = DEFAULT_DOCUMENTATION_PATHS) => claims(patterns, path)
 

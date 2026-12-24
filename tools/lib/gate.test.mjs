@@ -404,3 +404,14 @@ test('a step of the gate started with the GIT_DIR of a linked worktree runs Git 
     'the step acted on its own folder'
   )
 })
+
+test('a push of the measurements of the flows alone runs the documentation checks and no code check, and a set list replaces the default', () => {
+  const flows = { paths: { flows: 'docs/flows' } }
+  const alone = plan(['docs/flows/usage.jsonl'], flows)
+  assert.deepEqual(labels(alone), ['documentation checks'])
+  assert.match(alone.note, /only documentation/)
+  assert.notDeepEqual(
+    labels(plan(['docs/flows/usage.jsonl'], { ...flows, checks: { documentationPaths: ['**/*.md'] } })),
+    ['documentation checks']
+  )
+})
