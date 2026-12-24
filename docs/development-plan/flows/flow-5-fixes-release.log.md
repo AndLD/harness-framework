@@ -68,3 +68,13 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Own analysis:** (b). The note covers the orchestrator's list, but it says the sync brings the new `update-branches.yml`. A project made by `init` from `v0.6.0` and synced to `401ebec` kept its own workflow as it was, also when nobody had edited it; only the vendored template changed. The fragment of I-42 says the same. The required action 2 of the shipped `0.6.0` note makes that claim for the three pinned workflows: from `v0.5.0` to `v0.6.0` they were unchanged, with no pinned action (its check, `check security`, does show it).
 - **Worker's recommendation:** none on this point.
 - **Choice:** (b): the note and the fragment are fixed on the release branch, and the new note corrects the one of `0.6.0`, which stays as it shipped. The sync itself is right by design: a scaffolded file is the project's once written · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 15:59 — step 1a ended: done
+- **Usage after:** 5-hour 16% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +4% with the orchestrator's own work, weekly +0%; estimated 5-hour 3.4%, weekly 0.7% · **Pull requests:** #293, open for the final version · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b, two turns (the second for the note)
+- **Report:** the note and the fragment of I-42 are corrected at `36630b7`. The orchestrator ran the note on two scratch projects: from `v0.6.0`, the copy of the workflow has no placeholder left and `check all` passes; from `v0.5.0`, `check security` shows 13 findings of S2-004 and S3-001 before the copy and 10 after it, none of them in `update-branches.yml`. For the final note: the pinned lines of `upload-artifact` and `setup-uv` are in `adapters/stack/`, not in the host's templates.
+
+### 2026-12-24 15:59 — decision D2: a sync does not deliver a changed workflow to a project
+- **Options:** (a) leave the sync as it is, and let the migration notes and `check security` carry it; (b) file it as an issue.
+- **Own analysis** (the report shows its recommendations on the same page, so they had been seen): (a). It is the design (a scaffolded file is the project's once written), so it is no defect; delivering it would be a feature, which is the owner's to put in the backlog.
+- **Worker's recommendation:** a design question for the owner.
+- **Choice:** (a), and it goes into the digest for the owner · **Decided by:** the orchestrator (seamless mode).
