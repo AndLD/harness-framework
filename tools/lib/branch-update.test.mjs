@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
@@ -46,7 +46,13 @@ const git = (cwd, ...args) =>
   }).trim()
 
 // An origin with develop; a clone `work` on which task A (a.txt, shared.txt) is built, task B on top of A (shared.txt, b.txt), and A squash-merged into develop
-function stackedTasks({ afterSquash, laterOnA = false, sharedOnB = 'one\ntwo A\nthree B\n' } = {}) {
+function stackedTasks({
+  afterSquash,
+  laterOnA = false,
+  moveOnB = false,
+  extraInSquash = false,
+  sharedOnB = 'one\ntwo A\nthree B\n'
+} = {}) {
   const base = mkdtempSync(join(tmpdir(), 'branch-update-'))
   dirs.push(base)
   const origin = join(base, 'origin.git')
@@ -76,6 +82,9 @@ function stackedTasks({ afterSquash, laterOnA = false, sharedOnB = 'one\ntwo A\n
 
   git(work, 'checkout', '--quiet', '-b', 'feature/b')
   write('b.txt', 'b\n')
+  if (moveOnB) {
+    renameSync(join(work, 'a.txt'), join(work, 'moved.txt'))
+  }
   write('shared.txt', sharedOnB)
   if (laterOnA) {
     write('d.txt', 'x\ny B\nm\nn\nz\n')
@@ -92,6 +101,9 @@ function stackedTasks({ afterSquash, laterOnA = false, sharedOnB = 'one\ntwo A\n
 
   git(work, 'checkout', '--quiet', 'develop')
   git(work, 'merge', '--squash', '--quiet', 'feature/a')
+  if (extraInSquash) {
+    write('extra.txt', 'in the squash, not in a\n')
+  }
   commit('task a (#1)')
   afterSquash?.({ write, commit })
   git(work, 'push', '--quiet', 'origin', 'develop')
@@ -107,7 +119,7 @@ test('the conflicts that only the squash of the previous task causes are resolve
   const result = update(work, { previous: 'feature/a' })
   assert.deepEqual(result.problems, [])
   assert.equal(result.code, 0)
-  assert.match(result.messages.join('\n'), /Resolved to feature\/b's side, the squash of feature\/a only: shared\.txt/)
+  assert.match(result.messages.join('\n'), /the squash commit \w+ of feature\/a is recorded as merged/)
   assert.equal(readFileSync(join(work, 'shared.txt'), 'utf8'), 'one\ntwo A\nthree B\n')
   assert.equal(git(work, 'status', '--porcelain'), '')
   assert.equal(git(work, 'merge-base', '--is-ancestor', 'origin/develop', 'HEAD') ?? '', '')
@@ -202,9 +214,10 @@ test('the previous branch named with or without the origin/ prefix gives the sam
   const prefixed = stackedTasks()
   const a = update(plain.work, { previous: 'feature/a' })
   const b = update(prefixed.work, { previous: 'origin/feature/a' })
-  assert.deepEqual(b, a)
+  const unhash = (result) => JSON.stringify(result).replace(/commit [0-9a-f]+/, 'commit <hash>') // two repositories, two hashes
+  assert.equal(unhash(b), unhash(a))
   assert.equal(b.code, 0)
-  assert.match(b.messages.join('\n'), /the squash of feature\/a only: shared\.txt/)
+  assert.match(b.messages.join('\n'), /the squash commit \w+ of feature\/a is recorded as merged/)
   assert.equal(readFileSync(join(prefixed.work, 'shared.txt'), 'utf8'), 'one\ntwo A\nthree B\n')
 })
 
@@ -235,4 +248,74 @@ test("a merge that Git refuses with no file in conflict shows Git's error and do
   assert.match(result.problems.join('\n'), /failed, and no file is in conflict: .*new\.txt/s)
   assert.doesNotMatch(result.problems.join('\n'), /conflicts in|merge is left in progress/)
   assert.equal(readFileSync(join(work, 'new.txt'), 'utf8'), 'untracked here\n')
+})
+
+test('a file that the stacked branch moved does not come back, with and without another conflict in the same merge', () => {
+  const clean = stackedTasks({ moveOnB: true })
+  const result = update(clean.work, { previous: 'feature/a' })
+  assert.deepEqual(result.problems, [])
+  assert.equal(result.code, 0)
+  assert.equal(existsSync(join(clean.work, 'a.txt')), false, 'the old name stays gone')
+  assert.equal(readFileSync(join(clean.work, 'moved.txt'), 'utf8'), 'a\n')
+  assert.equal(git(clean.work, 'status', '--porcelain'), '')
+
+  const clash = stackedTasks({
+    moveOnB: true,
+    afterSquash: ({ write, commit }) => {
+      write('shared.txt', 'one\ntwo A\nthree by someone else\n')
+      commit('someone else changes shared.txt')
+    }
+  })
+  const stopped = update(clash.work, { previous: 'feature/a' })
+  assert.equal(stopped.code, 1)
+  assert.match(stopped.problems.join('\n'), /not caused by the squash of feature\/a[^:]*: shared\.txt/)
+  assert.equal(existsSync(join(clash.work, 'a.txt')), false, 'the old name stays gone beside a real conflict')
+  assert.equal(existsSync(join(clash.work, 'moved.txt')), true)
+  assert.match(git(clash.work, 'status', '--porcelain'), /^UU shared\.txt/m)
+})
+
+test('a change of the integration branch after the squash is kept, in a file the stacked branch did not touch', () => {
+  const { work } = stackedTasks({
+    moveOnB: true,
+    sharedOnB: 'one\ntwo A\nthree\n',
+    afterSquash: ({ write, commit }) => {
+      write('shared.txt', 'one\ntwo A\nthree later\n')
+      commit('someone else changes shared.txt after the squash')
+    }
+  })
+  const result = update(work, { previous: 'feature/a' })
+  assert.deepEqual(result.problems, [])
+  assert.equal(result.code, 0)
+  assert.equal(readFileSync(join(work, 'shared.txt'), 'utf8'), 'one\ntwo A\nthree later\n')
+  assert.equal(existsSync(join(work, 'a.txt')), false)
+})
+
+test('a squash that holds more than the previous branch is not recorded; the files it brought back are set to the branch, moved or not, conflict or not', () => {
+  const clean = stackedTasks({ moveOnB: true, extraInSquash: true })
+  const result = update(clean.work, { previous: 'feature/a' })
+  assert.deepEqual(result.problems, [])
+  assert.equal(result.code, 0)
+  assert.match(result.messages.join('\n'), /Set to feature\/b's side, the squash of feature\/a only: .*a\.txt/)
+  assert.equal(existsSync(join(clean.work, 'a.txt')), false)
+  assert.equal(readFileSync(join(clean.work, 'moved.txt'), 'utf8'), 'a\n')
+  assert.equal(
+    readFileSync(join(clean.work, 'extra.txt'), 'utf8'),
+    'in the squash, not in a\n',
+    "what is not the previous branch's comes in"
+  )
+  assert.equal(readFileSync(join(clean.work, 'shared.txt'), 'utf8'), 'one\ntwo A\nthree B\n')
+  assert.equal(git(clean.work, 'status', '--porcelain'), '')
+
+  const clash = stackedTasks({
+    moveOnB: true,
+    extraInSquash: true,
+    afterSquash: ({ write, commit }) => {
+      write('shared.txt', 'one\ntwo A\nthree by someone else\n')
+      commit('someone else changes shared.txt')
+    }
+  })
+  const stopped = update(clash.work, { previous: 'feature/a' })
+  assert.equal(stopped.code, 1)
+  assert.equal(existsSync(join(clash.work, 'a.txt')), false)
+  assert.match(stopped.problems.join('\n'), /shared\.txt/)
 })
