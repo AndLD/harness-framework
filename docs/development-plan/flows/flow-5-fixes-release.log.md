@@ -78,3 +78,39 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Own analysis** (the report shows its recommendations on the same page, so they had been seen): (a). It is the design (a scaffolded file is the project's once written), so it is no defect; delivering it would be a feature, which is the owner's to put in the backlog.
 - **Worker's recommendation:** a design question for the owner.
 - **Choice:** (a), and it goes into the digest for the owner · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 16:05 — decision D1: the cut of `0.6.1-dev.1`
+- **Options:** (a) tag `0.6.1-dev.1` at `36630b7` of `release/0.6.1` and keep #293 open for the final version; (b) hold it for the place of two pinned lines in the note.
+- **Own analysis:** (a). The note covers the orchestrator's list and its commands were tried; the place of the two lines is a detail for the final note. The checks of #293 at `36630b7` were green: `pr-title`, `changes`, `static checks`, `verify`.
+- **Worker's recommendation:** the final note carries the correction of the `0.6.0` note too, which holds.
+- **Choice:** (a) · **Decided by:** the orchestrator (seamless mode). **Done:** the annotated tag `0.6.1-dev.1`, pushed from the worktree of the release branch through the pre-push gate.
+
+### 2026-12-24 16:05 — step 2 started
+- **Executor:** session, reused from step 1a · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, weekly 0.7% · **Start:** warm
+- **Usage before:** 5-hour 16% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-24 16:08 — step 2 ended: done
+- **Usage after:** 5-hour 18% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +2% with the orchestrator's own work, weekly +0%; estimated 5-hour 3.4%, weekly 0.7% · **Pull requests:** #293, retitled for the final version, at `9d72fcf` · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b
+- **Report:** the versions, the changelog and the complete note; no deviation. The merge and the tag are the orchestrator's (the decision below).
+
+### 2026-12-24 16:08 — decision D3: the final cut of `0.6.1`
+- **Options:** (a) merge #293 into `main` by merge commit and tag `v0.6.1` once its checks are green; (b) send the note back.
+- **Own analysis:** (a). The note, read in full, has the three points of the orchestrator's own list (the entry of 15:57), the correction of the `0.6.0` note and the right places of the pinned lines. A project made from `v0.6.0` took the tree of the release branch: it migrates to `0.6.1`, `check all` passes and `check security` is clean.
+- **Worker's recommendation:** the tag goes on the merge commit before the merge back into `develop`, as the releasing guide says.
+- **Choice:** (a) · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 16:12 — decision D2: the calibration says to set `reuse` to `never` in the next flows
+- **Options:** (a) set it in flow 6 and in the flow template; (b) keep `auto`.
+- **Own analysis:** (b). The verdict is one median over 5 warm steps of two models. On Sonnet, which runs all of flow 6 but step 11, a warm start cost 0.83 of a cold one (3 steps); the 1.6 comes from 2 Opus steps. In this flow the warm cuts used 4% and 2% of the 5-hour window, the orchestrator included. The template is a distributed file, and 5 steps are too few to change it.
+- **Worker's recommendation:** none (no worker is involved).
+- **Choice:** (b), to look at again at the end of flow 6 · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 16:17 — stop: finished
+- **Digest:** done: `0.6.1` is released, with the tag `v0.6.1` on `c526349` of `main` (#293) and the GitHub release published by its workflow; `0.6.1-dev.1` is tagged on `36630b7`; `main` is merged back into `develop` by #295, `1854b6a`. Both merges are merge commits on green required checks, with no auto-merge and no bypass. The steps: I-40, I-41 and I-42 (#289 to #291), step 1a and step 2.
+- **Decided alone, for review later:** D2: I-42 is done by the explanation, the warning and the secret; step 1a, the development version; a sync does not deliver a changed workflow; `reuse` stays `auto` in flow 6. D3: the host contract stays as it is; the note of `0.6.1-dev.1` went back; the final cut of `0.6.1`.
+- **Deviation of the orchestrator:** #292 merged with its `Plan:` line in the pull request body only, so `check off-plan` was red on `develop` until #294 added the record.
+- **For the owner:** the secret `AUTO_MERGE_TOKEN` (I-42), without which an updated branch can still wait for a person; and whether a sync should offer the changed workflows to a project, which would be a backlog item: a project that took `0.6.0` by its note alone still has unpinned actions, and the note of `0.6.1` corrects it.
+- **Not verified:** a pull request updated by the workflow on this repository since I-42; flow 6 watches the first one.
+- **Calibration:** `harness flow calibrate` proposes the same coefficients as at the end of flow 4 (pro.perSp.opus.tasks 2.47 and 0.33, sonnet.consumer-take 2.5 and 0.04, sonnet.cut 3 and 0.09, sonnet.tasks 2 and 0.25). Nothing is written.
+- **Usage:** the flow used 5-hour +10%, weekly +1%; now 5-hour 19% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z), account nil10035@gmail.com.
+- **Next:** flow 6, step 1 (`harness flow dispatch 6 1`), by a new orchestrator session, since the owner asked for flows 5 and 6.
