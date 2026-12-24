@@ -9,10 +9,13 @@ repository) or at a folder or a Git URL that the user gives you. It uses only re
    When the framework is elsewhere, read the same paths there.
 2. **Ask the user once.** In one message, ask for every question: the required ones (the project name, the repository on its host as
    `owner/name`, the stack adapters) and the others with their defaults, so the user can accept them all at once. Ask also whether the project
-   wants to own its copy of the framework (detached) instead of taking new versions (pinned, the default).
+   wants to own its copy of the framework (detached) instead of taking new versions (pinned, the default). When a runtime adapter that the user
+   selects lists `permissionModes` in its `manifest.json`, ask also for the default permission mode of the workers of the flows (one of those
+   modes; no default, an empty answer sets none) and, when a mode is given, the tools they may use without asking.
 3. **Write the answers** into `harness-profile.json` at the root: the roles at their dotted paths (`project.name`, `repository.slug`,
    `adapters.stacks` as a list, `adapters.runtimes` as a list, `adapters.host`, `branches.production`, `branches.integration`, and the coverage
-   gate as `coverageGate` with the same number for `statements`, `branches`, `functions` and `lines`). Leave out what the user did not answer;
+   gate as `coverageGate` with the same number for `statements`, `branches`, `functions` and `lines`, and, when answered, `flows.permissions.mode`
+   as a string and `flows.permissions.allow` as a list). Leave out what the user did not answer;
    the bootstrap fills the defaults. Write nothing else.
 4. **Run the bootstrap:** `node harness/tools/harness.mjs bootstrap --non-interactive`, adding `--detached` if the user chose it, and
    `--from <folder or Git URL>` (with `--to <version>` for a Git URL) when the framework is not at `harness/`. If it fails and lists missing
