@@ -15,6 +15,5 @@ A request for something new, which is not a defect, is an item of the [backlog](
 | Issue | Title | Area | Agent | SP | Status | Reported |
 | ----- | ----- | ---- | ----- | -- | ------ | -------- |
 | [I-48](./I-48.md) | `harness host protect` sets required checks with no expected source | host adapters | C2 | 1 | ⬜ | the [first security review](../../quality-reviews/security/2026-11-08.md), finding S-20261108-05 |
-| [I-49](./I-49.md) | A policy hook that fails lets the call proceed | runtime adapters | C2 | 1 | ⬜ | the [first security review](../../quality-reviews/security/2026-11-08.md), finding S-20261108-09 |
 | [I-58](./I-58.md) | A pull request that the update workflow brings up to date waits for a person's approval, with every check green | host adapters | C2 | 2 | ⬜ | — |
 <!-- issue-queue:end -->

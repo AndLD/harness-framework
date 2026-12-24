@@ -86,7 +86,33 @@ export function answer(event, { block, context } = {}) {
   return { code: 0, stdout: context ? `${context}\n` : '', stderr: '' }
 }
 
-/** Runs a hook of the given `kind`: reads the event from standard input, calls `decide(event) → result`, and answers; a hook never fails the call by crashing. */
+// The hooks that hold a rule: when one of them cannot decide, the call is refused, because what only it holds would go unchecked. The format hook is not one.
+const GUARDS = new Set(['shell', 'edit-before'])
+
+/** Why a guard cannot read its input, or null when the event is not for it (another tool, another event) and the call proceeds. */
+function unreadable(input, kind) {
+  let raw
+  try {
+    raw = JSON.parse(input)
+  } catch {
+    return 'its input is not JSON'
+  }
+  if (raw === null || typeof raw !== 'object') return 'its input is not an event'
+  const name = raw.hook_event_name
+  const tools = kind === 'shell' ? SHELL_TOOLS : WRITE_TOOLS
+  const own = kind === 'shell' ? name === 'beforeShellExecution' : false
+  if (name === undefined || own || (/^pretooluse$/i.test(name) && tools.has(raw.tool_name)))
+    return kind === 'shell' ? 'the event holds no command' : 'the event holds no file path'
+  return null
+}
+
+const refusal = (kind, why) =>
+  `The ${kind === 'shell' ? 'shell' : 'edit'} guard could not decide (${why}), so the call is refused: a rule that only this guard holds would go unchecked. Run it again; if it keeps failing, tell the owner.`
+
+/**
+ * Runs a hook of the given `kind`: reads the event from standard input, calls `decide(event) → result`, and answers. A guard (`shell`, `edit-before`) that cannot
+ * read its event or whose decision throws refuses the call and says why; any other hook never fails the call by crashing.
+ */
 export async function runHook(
   decide,
   {
@@ -102,18 +128,28 @@ export async function runHook(
   for await (const chunk of stdin) {
     input += chunk
   }
+  const respond = (event, result) => {
+    const { code, stdout: out, stderr: err } = answer(event, result)
+    if (out) stdout.write(out)
+    if (err) stderr.write(err)
+    exit(code)
+  }
   const event = readEvent(input, kind)
   if (!event) {
+    const why = GUARDS.has(kind) ? unreadable(input, kind) : null
+    if (why)
+      respond(
+        { runtime: /"cursor_version"/.test(input) ? 'cursor' : 'claude-code', kind },
+        { block: refusal(kind, why) }
+      )
     return
   }
   let result
   try {
     result = (await decide(event)) ?? {}
-  } catch {
-    return // a hook that cannot decide lets the call proceed; the Git hooks and CI still hold the rules
+  } catch (error) {
+    if (GUARDS.has(kind)) return respond(event, { block: refusal(kind, error?.message ?? String(error)) })
+    return // the format hook that cannot decide lets the call proceed; the Git hooks and CI still hold the rules
   }
-  const { code, stdout: out, stderr: err } = answer(event, result)
-  if (out) stdout.write(out)
-  if (err) stderr.write(err)
-  exit(code)
+  respond(event, result)
 }
