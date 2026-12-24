@@ -334,3 +334,39 @@ test('the session start names a flow that is running or waits, and its next step
   })
   assert.deepEqual(done, [])
 })
+
+test('flow status names each open record pull request of the flow and why it does not merge, and says when none is open or the host cannot be read', () => {
+  const scratch = project()
+  const remote = (found) => ({ openPullRequests: ({ flow }) => ({ ...found, flow }) })
+  const held = call(['status', '1'], scratch, {
+    remote: remote({
+      pullRequests: [
+        {
+          number: 12,
+          title: 'docs(plan): flow 1, step 1 is done',
+          text: 'it is in conflict with its base: the host starts no checks on it'
+        },
+        {
+          number: 13,
+          title: 'docs(plan): flow 1, step 2 is done',
+          text: 'every check is green, and the host holds it for a person'
+        }
+      ]
+    })
+  })
+  const text = held.lines.join('\n')
+  assert.match(
+    text,
+    /Open record pull requests of the flow \(one record is opened only after the previous one has merged\):/
+  )
+  assert.match(text, /#12 docs\(plan\): flow 1, step 1 is done: it is in conflict with its base/)
+  assert.match(text, /#13 .*holds it for a person/)
+  assert.match(
+    call(['status', '1'], scratch, { remote: remote({ pullRequests: [] }) }).lines.join('\n'),
+    /No record pull request of the flow is open\./
+  )
+  assert.match(
+    call(['status', '1'], scratch, { remote: remote({ pullRequests: [], error: 'no gh' }) }).lines.join('\n'),
+    /could not be read: no gh/
+  )
+})

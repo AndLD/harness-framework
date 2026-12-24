@@ -54,6 +54,7 @@ It is read to find out whether a new report is a problem that was fixed already.
 | [I-47](./I-47.md) | `check security` reports S2-001 on each workspace that the root lock file covers | checks | 1 | — |
 | [I-50](./I-50.md) | `harness branch update` brings back a file that the stacked branch deleted or moved | Git rules | 3 | [#273](https://github.com/AndLD/harness-framework/issues/273) |
 | [I-51](./I-51.md) | A flow step with two models is estimated, calibrated and dispatched as the first one alone | checks | 3 | [#275](https://github.com/AndLD/harness-framework/issues/275) |
+| [I-52](./I-52.md) | A flow step's record pull request can stay unmerged, and `harness flow status` does not say so | checks | 3 | [#271](https://github.com/AndLD/harness-framework/issues/271) |
 | [I-53](./I-53.md) | The generated pages of the plan conflict, or merge into a wrong count, when two pull requests change the plan | plan format | 3 | [#277](https://github.com/AndLD/harness-framework/issues/277) |
 | [I-54](./I-54.md) | `harness branch update --previous origin/<branch>` reports a conflict that does not exist | Git rules | 1 | [#274](https://github.com/AndLD/harness-framework/issues/274) |
 | [I-55](./I-55.md) | The framework's own plan records count as code, so a flow's record runs the whole CI | checks | 2 | [#280](https://github.com/AndLD/harness-framework/issues/280) |
