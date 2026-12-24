@@ -52,6 +52,7 @@ It is read to find out whether a new report is a problem that was fixed already.
 | [I-43](./I-43.md) | The security gate is off: the template still grants write at the top, and a local allow rule blocks every push | host adapters | 2 | the [first security review](../../../quality-reviews/security/2026-11-08.md), findings S-20261108-06 and S-20261108-12; found again by the worker of I-39 (step 7c of flow 4) |
 | [I-46](./I-46.md) | A project with a layer map fails `check layers` on the `SECURITY.md` that 0.6.0 asks for | checks | 1 | — |
 | [I-47](./I-47.md) | `check security` reports S2-001 on each workspace that the root lock file covers | checks | 1 | — |
+| [I-49](./I-49.md) | A policy hook that fails lets the call proceed | runtime adapters | 1 | the [first security review](../../../quality-reviews/security/2026-11-08.md), finding S-20261108-09 |
 | [I-50](./I-50.md) | `harness branch update` brings back a file that the stacked branch deleted or moved | Git rules | 3 | [#273](https://github.com/AndLD/harness-framework/issues/273) |
 | [I-51](./I-51.md) | A flow step with two models is estimated, calibrated and dispatched as the first one alone | checks | 3 | [#275](https://github.com/AndLD/harness-framework/issues/275) |
 | [I-53](./I-53.md) | The generated pages of the plan conflict, or merge into a wrong count, when two pull requests change the plan | plan format | 3 | [#277](https://github.com/AndLD/harness-framework/issues/277) |
