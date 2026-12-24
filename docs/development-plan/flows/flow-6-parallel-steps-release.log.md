@@ -46,3 +46,11 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-24 16:36 — step 1 started
 - **Executor:** session · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** cold
 - **Usage before:** 5-hour 26% (resets 2026-12-24T17:50:00Z) · weekly 4% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-24 16:49 — step 1 ended: done
+- **Usage after:** 5-hour 29% (resets 2026-12-24T17:50:00Z) · weekly 5% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +3%, weekly +1%; estimated 5-hour 7.2%, weekly 1% · **Pull requests merged:** #297 (I-54), #298 (I-50) · **Ids done:** I-54, I-50 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8, context 13% after the step
+- **Report:** no decision and no deviation. The new `branch update --previous origin/<branch>` ran on the real stacked branch of I-50 without a conflict. The worker met I-57 while it archived (step 3 fixes it).
+
+### 2026-12-24 16:50 — step 2 started
+- **Executor:** session, reused from step 1 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** warm
+- **Usage before:** 5-hour 29% (resets 2026-12-24T17:50:00Z) · weekly 5% (resets 2026-12-27T21:00:00Z)
