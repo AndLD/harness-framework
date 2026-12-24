@@ -1,0 +1,16 @@
+[← Flow 6 — Fixes from consumers, testing rules and parallel steps](./flow-6-parallel-steps-release.md)
+
+# Flow 6 — Fixes from consumers, testing rules and parallel steps — log
+
+Append-only log of this flow, written by its orchestrator (the procedure `run-flow`); newest entry at the bottom. It is the record of the flow: a
+session that continues the flow reads the flow file, the tail of this log and the current step report, nothing older.
+
+Entries are written from the entry templates of the [flow-log template](../../../core/plan/flow-log-template.md).
+
+## Entries
+
+### 2026-12-24 15:30 — decision D2: what flow 6 delivers, as `0.7.0`
+- **Options:** (a) only the fixes that are safe on their own (I-54, I-55, I-56) and the two features the owner named (B-13 waves, B-15 tests of failure); (b) those, the defects that parallel steps need fixed first (I-51, I-52, I-53), I-50 and I-49, and the small features B-14, B-16 and B-18.
+- **Own analysis** (written by the session that triaged the reports; no orchestrator runs yet): (b): parallel steps on top of I-51, I-52 and I-53 would lose records and overspend; I-50 loses work today and is in the file of I-54; B-16 and B-18 change the section that B-15 changes. Left out: B-17 (measure once first), B-11 (look again after I-52), B-12 (its scope is open), I-48 and B-5 to B-10 (security hardening, for a release of its own).
+- **Worker's recommendation:** none (no worker is involved).
+- **Choice:** (b), one release `0.7.0` with a development version before the parallel steps · **Decided by:** the owner ("Create flow 6").
