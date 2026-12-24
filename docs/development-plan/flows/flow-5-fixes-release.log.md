@@ -51,3 +51,13 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Own analysis** (seen with the recommendations): (a). A new duty for every adapter does not belong in a patch release of three fixes, and an adapter that refuses more than the row asks stays conformant.
 - **Worker's recommendation:** the row could list it, by the owner or at D3.
 - **Choice:** (a) · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 15:53 — decision D2: a development version `0.6.1-dev.1` before the final cut (step 1a)
+- **Options:** (a) insert the step; (b) cut `0.6.1` directly, since no project takes the development version.
+- **Own analysis:** (a). The procedure `release` and the releasing guide ask for a development version before every final one, and name no exception for a patch; flow 6 plans one for the same reason. It costs 1 SP.
+- **Worker's recommendation:** none (the orchestrator found it while it prepared step 2).
+- **Choice:** (a); the releases file has the row · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 15:53 — step 1a started
+- **Executor:** session, reused from step 1 · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, weekly 0.7% · **Start:** warm
+- **Usage before:** 5-hour 12% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z)
