@@ -35,3 +35,19 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Executor:** session · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** cold
 - **Usage before:** 5-hour 9% (resets 2026-12-24T17:50:00Z) · weekly 2% (resets 2026-12-27T21:00:00Z)
 - **Note:** the app cut the worker's worktree from `main`, not from `develop`; the orchestrator told the worker to start from `origin/develop`.
+
+### 2026-12-24 15:50 — step 1 ended: done
+- **Usage after:** 5-hour 12% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +3% with the orchestrator's own work, weekly +1%; estimated 5-hour 7.2%, weekly 1% · **Pull requests merged:** #289 (I-40), #290 (I-41), #291 (I-42) · **Ids done:** I-40, I-41, I-42 · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b, 79 turns, context 16% after the step
+- **Report:** the worker calls the step partial, for I-42 only (the decision below). The app's auto mode refused its attempt to delete the `action_required` run after an update, and it did not go around the refusal. Not verified: a pull request updated by the workflow on this repository since the change. The orchestrator's message about the worktree's base arrived after the report; the worker had started from `origin/develop` by its own claim rule.
+
+### 2026-12-24 15:50 — decision D2: is I-42 done by saying how a project gets the checks
+- **Options:** (a) accept it; (b) continue the worker, so that an updated branch gets its checks with no person and no secret.
+- **Own analysis** (the report shows its recommendations on the same page, so they had been seen): (a). The issue's "done when" allows either way, and the second is met: the template and this repository's copy name the two ways, the workflow warns in its log, and `scaffold.test.mjs` holds both. The first way without a secret means removing the host's approval gate for a run of a bot, which is not a flow's to do.
+- **Worker's recommendation:** the owner sets the secret `AUTO_MERGE_TOKEN` and the next live update is confirmed.
+- **Choice:** (a); the secret is the owner's and goes into the digest, and flow 6 watches the first live update · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 15:50 — decision D3: the `merge-guard` row of the host contract does not name an empty pull request
+- **Options:** (a) leave the contract as it is; (b) add "no changed files" to the row, which every host adapter must then refuse.
+- **Own analysis** (seen with the recommendations): (a). A new duty for every adapter does not belong in a patch release of three fixes, and an adapter that refuses more than the row asks stays conformant.
+- **Worker's recommendation:** the row could list it, by the owner or at D3.
+- **Choice:** (a) · **Decided by:** the orchestrator (seamless mode).
