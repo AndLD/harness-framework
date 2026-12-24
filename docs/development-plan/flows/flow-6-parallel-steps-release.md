@@ -4,13 +4,13 @@
 
 **Releases:** `0.7.0-dev.1`, `0.7.0` · **Needs:** flow 5 · **Log:** [`flow-6-parallel-steps-release.log.md`](./flow-6-parallel-steps-release.log.md)
 
-What the triage of 2026-12-23 found, and the features the owner chose from it on 2026-12-24, in the release `0.7.0`. The defects come first, because two of them lose work or records without a word (steps 1 and 5) and three of them would happen more often with several workers (steps 2, 4 and 5). Steps 1 and 2 follow each other because they change the same tool, `harness branch update`. Then the small features: the project's own settings (step 6) and the three additions to the testing section of the method (step 7, one worker, since they change one section). A development version with all of that is proven on the consumer (steps 8 to 10) before the parallel steps are built on it (steps 11 to 13) and tried with two and three workers. The flow itself runs one step at a time. It needs flow 5, whose I-42 (a branch updated by the workflow has no checks) parallel pull requests would meet all the time. Steps 7 and 11 stop for the owner's review, because they change the method and the rules of a flow. Every step has one model, since a step with two is estimated as the first alone until I-51 is fixed. The mode, the repositories and the permissions are those of flow 5 until the owner sets others.
+What the triage of 2026-12-23 found, and the features the owner chose from it on 2026-12-24, in the release `0.7.0`. The defects come first, because two of them lose work or records without a word (steps 1 and 5) and three of them would happen more often with several workers (steps 2, 4 and 5). Steps 1 and 2 follow each other because they change the same tool, `harness branch update`. Then the small features: the project's own settings (step 6) and the three additions to the testing section of the method (step 7, one worker, since they change one section). A development version with all of that is proven on the consumer (steps 8 to 10) before the parallel steps are built on it (steps 11 to 13) and tried with two and three workers. The flow itself runs one step at a time. It needs flow 5, whose I-42 (a branch updated by the workflow has no checks) parallel pull requests would meet all the time. Steps 7 and 11 stop for the owner's review, because they change the method and the rules of a flow. Every step has one model, since a step with two is estimated as the first alone until I-51 is fixed. The owner set the mode to seamless on 2026-12-24, as for flow 5, whose repositories and permissions it shares.
 
 ## Settings
 
 ```json
 {
-  "mode": "brainstorm",
+  "mode": "seamless",
   "askAt": "D2",
   "repos": {
     "consumer": { "remote": "AndLD/bot-rts", "role": "consumer", "kinds": ["consumer-take"] }

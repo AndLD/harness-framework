@@ -4,13 +4,13 @@
 
 **Releases:** `0.6.1` · **Needs:** flow 4 · **Log:** [`flow-5-fixes-release.log.md`](./flow-5-fixes-release.log.md)
 
-Three small defects that flow 4 found while it ran, in the patch release `0.6.1` after `0.6.0`: the template repository does not ask for the flows' permissions, auto-merge can be turned on for a pull request with no changed files, and the branch update by the workflow leaves a pull request with no checks. The owner scheduled them on 2026-11-08 and named the version. The issues are built in one step, since each is 1 or 2 SP on C2; the consumer takes the version to prove it. The mode is the template's default until the owner sets another; the repositories and the permissions are those of flow 4.
+Three small defects that flow 4 found while it ran, in the patch release `0.6.1` after `0.6.0`: the template repository does not ask for the flows' permissions, auto-merge can be turned on for a pull request with no changed files, and the branch update by the workflow leaves a pull request with no checks. The owner scheduled them on 2026-11-08 and named the version. The issues are built in one step, since each is 1 or 2 SP on C2; the consumer takes the version to prove it. The owner set the mode to seamless on 2026-12-24; the repositories and the permissions are those of flow 4.
 
 ## Settings
 
 ```json
 {
-  "mode": "brainstorm",
+  "mode": "seamless",
   "askAt": "D2",
   "repos": {
     "consumer": { "remote": "AndLD/bot-rts", "role": "consumer", "kinds": ["consumer-take"] }
