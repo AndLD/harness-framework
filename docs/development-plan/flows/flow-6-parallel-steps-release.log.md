@@ -26,3 +26,9 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Own analysis** (written by the session that planned the flow): (c). A project updates later, on its own, by the migration notes. A development version in the middle would prove nothing without a take, so steps 8 to 10 go; the procedure `release` asks for one before a final tag, with its note, so it is cut as step 13a. What is lost is the proof on a real project before the final tag: step 14 therefore reads the note as a project that has only the note, and a defect found by an update becomes an issue. The steps left keep their numbers.
 - **Worker's recommendation:** none (no worker is involved).
 - **Choice:** (c) · **Decided by:** the owner that no consumer takes it in this flow; the planning session that the development version moves.
+
+### 2026-12-24 16:40 — decision D2: I-57 joins the flow
+- **Options:** (a) leave it in the queue for a later release; (b) add it to step 3, with the other small fixes of the checks.
+- **Own analysis** (written by the session that planned the flow): (b). It is 1 SP, it is in the checks like I-55 and I-56, and the flow's own workers meet the crash when they archive an issue before they stage it.
+- **Worker's recommendation:** none (no worker is involved).
+- **Choice:** (b) · **Decided by:** the owner ("Add and merge").
