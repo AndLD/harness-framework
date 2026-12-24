@@ -20,3 +20,9 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Own analysis:** none was needed: the mode of a flow is the owner's setting, and the owner asked for it by name. No step of this flow stops for the owner. The hard limits of the procedure `run-flow` and what the entry file keeps for the owner stay as they are. `askAt` stays in the block and is not read in this mode.
 - **Worker's recommendation:** none (no worker is involved).
 - **Choice:** (b) · **Decided by:** the owner ("Turn mode of flow 5 and 6 to seamless instead of brainstorm").
+
+### 2026-12-24 16:10 — decision D2: no step of this flow takes the version in a consumer
+- **Options:** (a) keep the take of `0.6.1` (step 3); (b) take it out, so that the flow ends at the cut.
+- **Own analysis:** none was needed: the owner asked for it. What is lost is the proof on a real project, so the migration note has to be complete on its own, and a defect found by an update becomes an issue.
+- **Worker's recommendation:** none (no worker is involved).
+- **Choice:** (b), as for flow 6 · **Decided by:** the owner ("remove step of bot-rts taking 0.6.1").
