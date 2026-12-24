@@ -26,3 +26,12 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Own analysis:** none was needed: the owner asked for it. What is lost is the proof on a real project, so the migration note has to be complete on its own, and a defect found by an update becomes an issue.
 - **Worker's recommendation:** none (no worker is involved).
 - **Choice:** (b), as for flow 6 · **Decided by:** the owner ("remove step of bot-rts taking 0.6.1").
+
+### 2026-12-24 15:31 — running
+- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account nil10035@gmail.com · **Mode:** seamless · **Steps:** 1 to 2
+- **Usage:** 5-hour 9% (resets 2026-12-24T17:50:00Z) · weekly 2% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-24 15:31 — step 1 started
+- **Executor:** session · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** cold
+- **Usage before:** 5-hour 9% (resets 2026-12-24T17:50:00Z) · weekly 2% (resets 2026-12-27T21:00:00Z)
+- **Note:** the app cut the worker's worktree from `main`, not from `develop`; the orchestrator told the worker to start from `origin/develop`.
