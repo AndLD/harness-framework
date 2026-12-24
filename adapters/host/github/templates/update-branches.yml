@@ -4,7 +4,11 @@ name: Update pull requests
 # auto-merge are updated (a push to the production branch only finds nothing new to do) and their checks run again; without it a pull request behind the base would wait for someone to update it.
 # A push made with the default token starts no workflow, so the checks are started here; a token of your own (the secret AUTO_MERGE_TOKEN)
 # makes the host start them itself. The run started here reports every required check, `pr-title` too (it reads the title of the branch's pull request);
-# the `pull_request` run of the new head waits for a person's approval, which the checks reported here make needless.
+# the `pull_request` run that the bot's update starts on the new head can still end `action_required` (it waits for a person's approval, and a pull request
+# in that state can be refused its merge). Two ways to allow the checks without a person's push: approve that run on its
+# page, or give the project a token of its own, the secret AUTO_MERGE_TOKEN (a personal access token or the token of an app that may write the contents,
+# the pull requests and the workflows of the repository), with which the host starts the `pull_request` run itself, with no approval. When the secret is
+# not set, this workflow says so in the log of each pull request it updates.
 on:
   push:
     branches: [<%= branches.integration %>, <%= branches.production %>]
@@ -30,5 +34,8 @@ jobs:
             --jq '.[] | select(.autoMergeRequest != null) | "\(.number) \(.headRefName)"' |
           while read -r number branch; do
             gh pr update-branch "$number" || { echo "::warning::pull request $number could not be updated"; continue; }
-            [ -n "$OWN_TOKEN" ] || gh workflow run ci.yml --ref "$branch"
+            [ -n "$OWN_TOKEN" ] || {
+              gh workflow run ci.yml --ref "$branch"
+              echo "::warning::pull request $number was updated with the default token: its pull_request run may wait for a person's approval (action_required); approve it, or set the secret AUTO_MERGE_TOKEN so that the host starts the runs itself"
+            }
           done

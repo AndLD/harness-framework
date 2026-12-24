@@ -14,7 +14,6 @@ A request for something new, which is not a defect, is an item of the [backlog](
 <!-- issue-queue:start -->
 | Issue | Title | Area | Agent | SP | Status | Reported |
 | ----- | ----- | ---- | ----- | -- | ------ | -------- |
-| [I-42](./I-42.md) | The branch update by the workflow leaves a pull request with no checks | host adapters | C2 | 2 | ⬜ | — |
 | [I-48](./I-48.md) | `harness host protect` sets required checks with no expected source | host adapters | C2 | 1 | ⬜ | the [first security review](../../quality-reviews/security/2026-11-08.md), finding S-20261108-05 |
 | [I-49](./I-49.md) | A policy hook that fails lets the call proceed | runtime adapters | C2 | 1 | ⬜ | the [first security review](../../quality-reviews/security/2026-11-08.md), finding S-20261108-09 |
 | [I-50](./I-50.md) | `harness branch update` brings back a file that the stacked branch deleted or moved | Git rules | C2 | 3 | ⬜ | [#273](https://github.com/AndLD/harness-framework/issues/273) |
