@@ -78,3 +78,13 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Own analysis** (the report shows its recommendations on the same page, so they had been seen): (a). It is the design (a scaffolded file is the project's once written), so it is no defect; delivering it would be a feature, which is the owner's to put in the backlog.
 - **Worker's recommendation:** a design question for the owner.
 - **Choice:** (a), and it goes into the digest for the owner · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 16:05 — decision D1: the cut of `0.6.1-dev.1`
+- **Options:** (a) tag `0.6.1-dev.1` at `36630b7` of `release/0.6.1` and keep #293 open for the final version; (b) hold it for the place of two pinned lines in the note.
+- **Own analysis:** (a). The note covers the orchestrator's list and its commands were tried; the place of the two lines is a detail for the final note. The checks of #293 at `36630b7` were green: `pr-title`, `changes`, `static checks`, `verify`.
+- **Worker's recommendation:** the final note carries the correction of the `0.6.0` note too, which holds.
+- **Choice:** (a) · **Decided by:** the orchestrator (seamless mode). **Done:** the annotated tag `0.6.1-dev.1`, pushed from the worktree of the release branch through the pre-push gate.
+
+### 2026-12-24 16:05 — step 2 started
+- **Executor:** session, reused from step 1a · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, weekly 0.7% · **Start:** warm
+- **Usage before:** 5-hour 16% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z)
