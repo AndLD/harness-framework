@@ -76,10 +76,10 @@ test('checks that cannot be read refuse the merge: the guard does not guess', ()
 
 const BRANCHES = { production: 'main', integration: 'develop' }
 const pull =
-  (baseRefName, headRefName, status = 0) =>
+  (baseRefName, headRefName, status = 0, changedFiles = 3) =>
   () => ({
     status,
-    stdout: JSON.stringify({ baseRefName, headRefName }),
+    stdout: JSON.stringify({ baseRefName, headRefName, changedFiles }),
     stderr: ''
   })
 const autoMerge = (line, cli, enabled = true) =>
@@ -104,9 +104,25 @@ test('auto-merge is allowed on a task pull request into the integration branch, 
 
 test('auto-merge is refused where the profile turns it off, and where the pull request cannot be read', () => {
   assert.match(autoMerge('gh pr merge 12 --auto', pull('develop', 'feature/x'), false), /`host.autoMerge` is false/)
-  assert.match(autoMerge('gh pr merge 12 --auto', pull('develop', 'feature/x', 1)), /Cannot read the base of 12/)
+  assert.match(
+    autoMerge('gh pr merge 12 --auto', pull('develop', 'feature/x', 1)),
+    /Cannot read the base and the changed files of 12/
+  )
   assert.match(
     autoMerge('gh pr merge --auto', () => ({ status: 0, stdout: 'nope', stderr: '' })),
-    /Cannot read the base/
+    /Cannot read the base and the changed files/
   )
+  // A pull request that does not say how many files it changes is not guessed at
+  assert.match(
+    autoMerge('gh pr merge 12 --auto', () => ({ status: 0, stdout: '{"baseRefName":"develop"}', stderr: '' })),
+    /Cannot read the base and the changed files of 12/
+  )
+})
+
+test('auto-merge is refused on a pull request with no changed files, and says why (I-41)', () => {
+  const empty = autoMerge('gh pr merge 12 --auto --squash', pull('develop', 'bugfix/I-1-x', 0, 0))
+  assert.match(empty, /no changed files \(12\)/)
+  assert.match(empty, /empty commit/)
+  assert.match(autoMerge('gh pr merge --auto', pull('develop', 'docs/x', 0, 0)), /no changed files \(this one\)/)
+  assert.equal(autoMerge('gh pr merge 12 --auto', pull('develop', 'bugfix/I-1-x', 0, 1)), null)
 })
