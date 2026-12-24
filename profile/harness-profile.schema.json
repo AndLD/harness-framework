@@ -1024,8 +1024,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Globs of the files that count as documentation: a change of nothing else skips the code checks in CI and in the push gate (`harness ci changes`).",
-          "default": ["**/*.md"]
+          "description": "Globs of the files that count as documentation: a change of nothing else skips the code checks in CI and in the push gate (`harness ci changes`), and the documentation checks run on it. Not set: every Markdown file and `usage.jsonl` of the flows folder (no `default` here, so the tools can tell a list that a project set from the default); a list set here replaces that, so add the file to it."
         },
         "security": {
           "type": "boolean",

@@ -201,8 +201,17 @@ test('a project with two stacks gets one CI workflow whose job ids are unique, e
   const ci = files['.github/workflows/ci.yml']
   const jobIds = [...ci.slice(ci.indexOf('\njobs:')).matchAll(/^ {2}([a-z][\w-]*):$/gm)].map((match) => match[1])
   assert.equal(new Set(jobIds).size, jobIds.length, jobIds.join(', '))
-  assert.deepEqual(jobIds, ['pr-title', 'changes', 'static-node-ts', 'web', 'static-python', 'api', 'verify'])
-  assert.match(ci, /needs: \[changes, static-node-ts, web, static-python, api\]/)
+  assert.deepEqual(jobIds, [
+    'pr-title',
+    'changes',
+    'documentation',
+    'static-node-ts',
+    'web',
+    'static-python',
+    'api',
+    'verify'
+  ])
+  assert.match(ci, /needs: \[changes, documentation, static-node-ts, web, static-python, api\]/)
   assert.equal(files['.nvmrc'], '22\n', 'both stacks name the Node version, as one line')
   assert.match(files['pyproject.toml'], /members = \["api"\]/)
 })

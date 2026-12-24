@@ -55,6 +55,7 @@ It is read to find out whether a new report is a problem that was fixed already.
 | [I-50](./I-50.md) | `harness branch update` brings back a file that the stacked branch deleted or moved | Git rules | 3 | [#273](https://github.com/AndLD/harness-framework/issues/273) |
 | [I-53](./I-53.md) | The generated pages of the plan conflict, or merge into a wrong count, when two pull requests change the plan | plan format | 3 | [#277](https://github.com/AndLD/harness-framework/issues/277) |
 | [I-54](./I-54.md) | `harness branch update --previous origin/<branch>` reports a conflict that does not exist | Git rules | 1 | [#274](https://github.com/AndLD/harness-framework/issues/274) |
+| [I-55](./I-55.md) | The framework's own plan records count as code, so a flow's record runs the whole CI | checks | 2 | [#280](https://github.com/AndLD/harness-framework/issues/280) |
 | [I-56](./I-56.md) | An old development version is named the current release after its final version is released | checks | 1 | [#276](https://github.com/AndLD/harness-framework/issues/276) |
 | [I-57](./I-57.md) | `harness check links` crashes when a tracked file was moved or deleted and the change is not staged | checks | 1 | — |
 <!-- issue-queue:end -->
