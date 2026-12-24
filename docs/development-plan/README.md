@@ -15,20 +15,22 @@ is updated in the change that starts or finishes it.
 | Phase | Theme | Story points | Agent complexity | Status |
 | ----- | ----- | ------------ | ---------------- | ------ |
 | 1 | Adoption, presets, examples and the proof | 12 | C1–C2 | ✅ Done |
-| 2 | Security and review automation | 39 | C2–C3 | 🟡 In progress |
+| 2 | Security and review automation | 39 | C2–C3 | ✅ Done |
 | 3 | Stabilization, migrations and local adapters | 71 | C1–C2 | ✅ Done |
-| 4 | Reaching and holding the structure of documents | 27 | C1–C2 | 🟡 In progress |
+| 4 | Reaching and holding the structure of documents | 28 | C1–C2 | 🟡 In progress |
 | 5 | Releases in a file of their own, and flows run by an orchestrator | 43 | C2–C3 | ✅ Done |
 | 6 | Context optimization for agents and consumers | 24 | C2–C3 | ⬜ Not started |
-|  | **Total of Phases 1–6** | **216** | | |
+| 7 | Parallel steps in a flow (waves) | 8 | C2–C3 | ⬜ Not started |
+| 8 | Tests for failures, general rules and load | 6 | C2 | ⬜ Not started |
+|  | **Total of Phases 1–8** | **231** | | |
 <!-- plan-summary:end -->
 
 <!-- plan-issues:start -->
-**Issue queue** (not a phase; its size is not in the totals above): [3 open](./issues/README.md), 4 SP; 41 archived.
+**Issue queue** (not a phase; its size is not in the totals above): [10 open](./issues/README.md), 19 SP; 44 archived.
 <!-- plan-issues:end -->
 
 <!-- plan-backlog:start -->
-**Backlog** (proposals the owner has not approved; not a phase, and not in the totals above): [1 proposed](./backlog/README.md); 4 promoted.
+**Backlog** (proposals the owner has not approved; not a phase, and not in the totals above): [9 proposed](./backlog/README.md); 9 promoted.
 <!-- plan-backlog:end -->
 
 **Releases** (the order of the releases and of their tasks is the file [releases](./releases.md), not a section of this index; the line below is written by `harness plan summary`)
@@ -53,7 +55,9 @@ No release is being developed. Next: `0.5.0-dev.1` (⬜ planned). The order of t
 - [Phase 1 — Adoption, presets, examples and the proof (12 SP)](./phases/phase-1-adoption-presets-proof.md)
 - [Phase 2 — Security and review automation (39 SP)](./phases/phase-2-security/README.md)
 - [Phase 3 — Stabilization, migrations and local adapters (71 SP)](./phases/phase-3-stabilization/README.md)
-- [Phase 4 — Reaching and holding the structure of documents (27 SP)](./phases/phase-4-document-extension/README.md)
+- [Phase 4 — Reaching and holding the structure of documents (28 SP)](./phases/phase-4-document-extension/README.md)
 - [Phase 5 — Releases in a file of their own, and flows run by an orchestrator (43 SP)](./phases/phase-5-release-flows/README.md)
 - [Phase 6 — Context optimization for agents and consumers (24 SP)](./phases/phase-6-context-optimization/README.md)
+- [Phase 7 — Parallel steps in a flow (waves) (8 SP)](./phases/phase-7-parallel-flows/README.md)
+- [Phase 8 — Tests for failures, general rules and load (6 SP)](./phases/phase-8-testing-method/README.md)
 <!-- plan-contents:end -->

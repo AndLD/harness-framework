@@ -623,8 +623,10 @@ test runs it against a stand-in `gh` and compares the request with the profile f
 
 It also allows auto-merge on the repository (`host.autoMerge`, on where `host.protection` is true), and the adapter scaffolds `update-branches.yml`, which brings the
 integration branch into every open pull request that waits on auto-merge when the integration branch moves, because the ruleset requires a pull request to
-be up to date with its base. The bootstrap asks the host (`detectProtection`) before it writes the files and sets `host.protection` from the answer
-(`tools/lib/host-setup.mjs`). The shell guard refuses `gh pr merge --auto` into the production branch, on release and hotfix branches, and where
+be up to date with its base. The update is a push with the default token, which starts no `pull_request` run that the host accepts without a person (it can end
+`action_required`), so the workflow dispatches `ci.yml` for the new head and warns that the run may wait; a project allows the checks with no person by setting the secret
+`AUTO_MERGE_TOKEN`, a token of its own, with which the host starts the runs itself (I-42). The bootstrap asks the host (`detectProtection`) before it writes the files and sets `host.protection` from the answer
+(`tools/lib/host-setup.mjs`). The shell guard refuses `gh pr merge --auto` into the production branch, on release and hotfix branches, on a pull request with no changed files, and where
 `host.autoMerge` is off (`merge-guard.mjs`, `checkAutoMerge`).
 
 ### 7.5 The profile tests
