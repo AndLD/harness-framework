@@ -108,3 +108,23 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-24 17:51 — step 5 started
 - **Executor:** session, reused from step 4 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** warm
 - **Usage before:** 5-hour 41% (resets 2026-12-24T17:50:00Z) · weekly 6% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-24 18:05 — step 5 ended: done
+- **Usage after:** 5-hour 45% (resets 2026-12-24T17:50:00Z) · weekly 7% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +4%, weekly +1%; estimated 5-hour 7.2%, weekly 1% · **Pull requests merged:** #309 (I-52), #310 (I-49) · **Ids done:** I-52, I-49 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8, context 37% after the step
+- **Report:** `flow status` names the open record pull requests of a flow and why each does not merge, the hold of I-58 among the reasons; the two guards refuse a call they cannot decide. **Deviation:** the draft pull request of #310 was opened after the work, its branch before. **Not verified:** `flow status` on a real record in conflict; the cases are held by tests with a fake host.
+
+### 2026-12-24 18:05 — decision D2: is `openPullRequests` of the host's `remote-state` role a change of the meaning of a contract
+- **Options:** (a) an addition; (b) a change of the meaning, D3.
+- **Own analysis** (the report shows its recommendations on the same page, so they had been seen): (a). The role is logic-optional, an adapter without the function still conforms, and the runtime contract records `plan-write` and `settings-audit` the same way.
+- **Worker's recommendation:** none on this question; it suggests a line in the runtime contract that a guard refuses on an error (I-49).
+- **Choice:** (a). The line on the guards is not added: it would be a new duty for every runtime adapter, and it goes into the digest for the owner · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 18:05 — decision D1: step 6 goes to the same worker
+- **Options:** as at step 4.
+- **Own analysis:** the same worker. Its context is at 37%, below the limit of 40%, so the forecast at step 5 was wrong, and the step is 1 SP. Step 7 gets a fresh one.
+- **Worker's recommendation:** none (no worker is involved).
+- **Choice:** the same worker, three steps over `reuseLimits.steps` · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 18:05 — step 6 started
+- **Executor:** session, reused from step 5 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, weekly 0.3% · **Start:** warm
+- **Usage before:** 5-hour 45% (resets 2026-12-24T17:50:00Z) · weekly 7% (resets 2026-12-27T21:00:00Z)
