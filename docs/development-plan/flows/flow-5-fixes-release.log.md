@@ -98,3 +98,9 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Own analysis:** (a). The note, read in full, has the three points of the orchestrator's own list (the entry of 15:57), the correction of the `0.6.0` note and the right places of the pinned lines. A project made from `v0.6.0` took the tree of the release branch: it migrates to `0.6.1`, `check all` passes and `check security` is clean.
 - **Worker's recommendation:** the tag goes on the merge commit before the merge back into `develop`, as the releasing guide says.
 - **Choice:** (a) · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 16:12 — decision D2: the calibration says to set `reuse` to `never` in the next flows
+- **Options:** (a) set it in flow 6 and in the flow template; (b) keep `auto`.
+- **Own analysis:** (b). The verdict is one median over 5 warm steps of two models. On Sonnet, which runs all of flow 6 but step 11, a warm start cost 0.83 of a cold one (3 steps); the 1.6 comes from 2 Opus steps. In this flow the warm cuts used 4% and 2% of the 5-hour window, the orchestrator included. The template is a distributed file, and 5 steps are too few to change it.
+- **Worker's recommendation:** none (no worker is involved).
+- **Choice:** (b), to look at again at the end of flow 6 · **Decided by:** the orchestrator (seamless mode).

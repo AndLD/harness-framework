@@ -22,6 +22,6 @@ Three small defects that flow 4 found while it ran, in the patch release `0.6.1`
 | - | ---- | ---- | ----- | ----- | --------- | -- | ---------- | ----- | ----- |
 | 1 | tasks | home | I-40, I-41, I-42 | — | — | 4 | 1% | C2 | ✅ |
 | 1a | cut | home | `0.6.1-dev.1` | 1 | — | 1 | 0.7% | C2 | ✅ |
-| 2 | cut | home | `0.6.1` | 1a | — | 1 | 0.7% | C2 | 🟡 |
+| 2 | cut | home | `0.6.1` | 1a | — | 1 | 0.7% | C2 | ✅ |
 
 State: ⬜ not started · 🟡 running · ⏸ waits for the owner · ⛔ blocked · ✅ done. The State column is a cache of the repository's state; the log is the record.
