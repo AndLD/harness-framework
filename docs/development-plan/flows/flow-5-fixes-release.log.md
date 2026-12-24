@@ -26,3 +26,38 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Own analysis:** none was needed: the owner asked for it. What is lost is the proof on a real project, so the migration note has to be complete on its own, and a defect found by an update becomes an issue.
 - **Worker's recommendation:** none (no worker is involved).
 - **Choice:** (b), as for flow 6 · **Decided by:** the owner ("remove step of bot-rts taking 0.6.1").
+
+### 2026-12-24 15:31 — running
+- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account nil10035@gmail.com · **Mode:** seamless · **Steps:** 1 to 2
+- **Usage:** 5-hour 9% (resets 2026-12-24T17:50:00Z) · weekly 2% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-24 15:31 — step 1 started
+- **Executor:** session · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** cold
+- **Usage before:** 5-hour 9% (resets 2026-12-24T17:50:00Z) · weekly 2% (resets 2026-12-27T21:00:00Z)
+- **Note:** the app cut the worker's worktree from `main`, not from `develop`; the orchestrator told the worker to start from `origin/develop`.
+
+### 2026-12-24 15:50 — step 1 ended: done
+- **Usage after:** 5-hour 12% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +3% with the orchestrator's own work, weekly +1%; estimated 5-hour 7.2%, weekly 1% · **Pull requests merged:** #289 (I-40), #290 (I-41), #291 (I-42) · **Ids done:** I-40, I-41, I-42 · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b, 79 turns, context 16% after the step
+- **Report:** the worker calls the step partial, for I-42 only (the decision below). The app's auto mode refused its attempt to delete the `action_required` run after an update, and it did not go around the refusal. Not verified: a pull request updated by the workflow on this repository since the change. The orchestrator's message about the worktree's base arrived after the report; the worker had started from `origin/develop` by its own claim rule.
+
+### 2026-12-24 15:50 — decision D2: is I-42 done by saying how a project gets the checks
+- **Options:** (a) accept it; (b) continue the worker, so that an updated branch gets its checks with no person and no secret.
+- **Own analysis** (the report shows its recommendations on the same page, so they had been seen): (a). The issue's "done when" allows either way, and the second is met: the template and this repository's copy name the two ways, the workflow warns in its log, and `scaffold.test.mjs` holds both. The first way without a secret means removing the host's approval gate for a run of a bot, which is not a flow's to do.
+- **Worker's recommendation:** the owner sets the secret `AUTO_MERGE_TOKEN` and the next live update is confirmed.
+- **Choice:** (a); the secret is the owner's and goes into the digest, and flow 6 watches the first live update · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 15:50 — decision D3: the `merge-guard` row of the host contract does not name an empty pull request
+- **Options:** (a) leave the contract as it is; (b) add "no changed files" to the row, which every host adapter must then refuse.
+- **Own analysis** (seen with the recommendations): (a). A new duty for every adapter does not belong in a patch release of three fixes, and an adapter that refuses more than the row asks stays conformant.
+- **Worker's recommendation:** the row could list it, by the owner or at D3.
+- **Choice:** (a) · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 15:53 — decision D2: a development version `0.6.1-dev.1` before the final cut (step 1a)
+- **Options:** (a) insert the step; (b) cut `0.6.1` directly, since no project takes the development version.
+- **Own analysis:** (a). The procedure `release` and the releasing guide ask for a development version before every final one, and name no exception for a patch; flow 6 plans one for the same reason. It costs 1 SP.
+- **Worker's recommendation:** none (the orchestrator found it while it prepared step 2).
+- **Choice:** (a); the releases file has the row · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-24 15:53 — step 1a started
+- **Executor:** session, reused from step 1 · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, weekly 0.7% · **Start:** warm
+- **Usage before:** 5-hour 12% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z)
