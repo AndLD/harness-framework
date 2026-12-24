@@ -69,8 +69,9 @@ export const CHECKS = {
         }
       : { problems: [], messages: ['The profile file has no `layers` role, so there is no layer map to check.'] },
   links: ({ root, profile }) => {
-    const { problems, count } = checkLinks({ root, indexedFolders: profile.checks?.indexedFolders })
-    return { problems, messages: [`Checked links in ${count} Markdown files.`] }
+    const { problems, count, untracked } = checkLinks({ root, indexedFolders: profile.checks?.indexedFolders })
+    const skipped = untracked ? `; ${untracked} Markdown file(s) that Git does not track yet were not checked` : ''
+    return { problems, messages: [`Checked links in ${count} Markdown files${skipped}.`] }
   },
   markers: (context) => single(checkMarkers(context)),
   paths: (context) => single(checkPaths(context)),
