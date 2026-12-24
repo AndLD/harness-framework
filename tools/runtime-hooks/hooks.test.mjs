@@ -210,7 +210,7 @@ test('guard-shell refuses `gh pr merge --auto` into the production branch and on
   dirs.push(dir)
   writeFileSync(
     join(dir, 'gh'),
-    `#!/bin/sh\necho "{\\"baseRefName\\":\\"$PR_BASE\\",\\"headRefName\\":\\"$PR_HEAD\\"}"\n`
+    `#!/bin/sh\necho "{\\"baseRefName\\":\\"$PR_BASE\\",\\"headRefName\\":\\"$PR_HEAD\\",\\"changedFiles\\":\${PR_FILES:-3}}"\n`
   )
   chmodSync(join(dir, 'gh'), 0o755)
   const path = `${dir}:${process.env.PATH}`
@@ -219,8 +219,8 @@ test('guard-shell refuses `gh pr merge --auto` into the production branch and on
     ...sample('claude-code', 'bash-ls.json', cwd),
     tool_input: { command }
   })
-  const run = (command, base, head, cwd) =>
-    hook('guard-shell', event(command, cwd), { env: { PR_BASE: base, PR_HEAD: head }, path })
+  const run = (command, base, head, cwd, files = 3) =>
+    hook('guard-shell', event(command, cwd), { env: { PR_BASE: base, PR_HEAD: head, PR_FILES: String(files) }, path })
 
   assert.equal(run('gh pr merge 5 --auto --squash', 'develop', 'feature/3.1-x').code, 0)
   assert.match(run('gh pr merge 5 --auto --squash', 'main', 'release/0.1.2').err, /production branch/)
@@ -230,6 +230,7 @@ test('guard-shell refuses `gh pr merge --auto` into the production branch and on
     0,
     'a merge without --auto is not this guard'
   )
+  assert.match(run('gh pr merge 5 --auto --squash', 'develop', 'bugfix/I-1-x', root, 0).err, /no changed files/)
 
   const off = project('feature/x')
   writeFileSync(
