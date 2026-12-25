@@ -95,6 +95,18 @@ spot for both.
 - The seed is fixed inside the unit tests, so a run is the same every time. A failing input is kept as a plain example test.
 - No check lists the files that lack such a test (a tool can see that a test exists, not that it states a rule), and no run with random seeds is scheduled by the framework; a project adds one itself.
 
+### 3.7 Tests of the shape of the load
+
+Applies to code with a worker or a queue of jobs, or one that reads rows from a store that grows. Tests run with one user, one job and little
+data, so a worker that handles one job at a time, or a request whose cost grows with the stored data, passes every test and is found in use.
+These tests do not depend on the speed of the machine and **never assert an elapsed time**: they count and they order.
+
+- **One slow job does not hold up the others.** Put a job that does not finish until the test lets it (a fake held by the test, not a sleep) in front of other jobs: the others finish while it waits.
+- **The number of queries does not grow with the number of rows.** Count the queries (or the calls to the outside service) for one row and for many rows (for example 1 and 50), and assert that the count is the same, or within a fixed bound.
+
+How much load a project intends, and the runs that measure it (their tools and their environments), stay with the project; the
+[template for load targets](../reviews/code/load-targets-template.md) is where it writes the intended load down.
+
 ## 4. Definition of done
 
 A task is done only when **all** of these hold. The stack items (generated files, migrations, catalogues) are in
