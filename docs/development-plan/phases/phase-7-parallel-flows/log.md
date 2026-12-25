@@ -34,3 +34,11 @@ pauses. Newest entry at the bottom.
 - **Problems / blockers / findings:** six workers overloaded one machine, so the default limit is 3 and a project may name a load above which a push waits.
 - **Next step:** the worker of 7.1 reworks #318; its new text of method section 7 is the owner's to approve.
 - **Verify with:** `npm run docs:check`
+
+### 2026-12-26 — strict waves are the default, rolling is a choice
+- **Tasks:** 7.1, 7.3, 7.4 and the exit criteria.
+- **Branch:** `docs/flow-6-consumer`
+- **Decisions / deviations from the plan:** the owner decided that rolling is off by default. A wave starts when the one before it is done, unless the project, the flow or the owner's word for a run switches rolling on. The rest of the rework stands: units are tasks or steps, the map is generated, `Touches:` keeps units apart, 3 workers by default.
+- **Problems / blockers / findings:** none.
+- **Next step:** the worker of 7.1 reworks #318 by the changed task.
+- **Verify with:** `npm run docs:check`

@@ -221,3 +221,15 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Digest:** the plan of Phase 7 is changed; the rework of 7.1 is ready to start and no worker runs.
 - **Usage:** 5-hour 81% (resets 2026-12-26T00:30:00Z) · weekly 28% (resets 2026-12-27T21:00:00Z); the gate says WAIT for the 5-hour window.
 - **Next:** after the reset (02:30 local time), the worker of step 11 (local_883eca7a-800f-475b-8f2b-b96063b58cf1, which built #318) goes on with it: the first version is its work, and the rework starts from there.
+
+### 2026-12-26 01:55 — decision D3: strict waves are the default, rolling is a choice
+- **Options:** (a) rolling by default; (b) strict by default.
+- **Own analysis:** (a), for the time that workers stand idle; (b) is easier to follow, and a flow can switch rolling on. The trial (7.3) measures both.
+- **Worker's recommendation:** none.
+- **Choice:** (b) · **Decided by:** the owner.
+
+### 2026-12-26 01:55 — decision D3: the flow has a consumer, which takes `0.7.0`
+- **Options:** (a) no take, as decided on 2026-12-24; (b) a step that takes the final version; (c) a take of `0.7.0-dev.1` too, before the final cut.
+- **Own analysis:** (b), step 16: the owner asked for one step; (c) would find a blocker before the final tag, but costs that project two updates.
+- **Worker's recommendation:** none.
+- **Choice:** (b), the repository `AndLD/quaerentor-flow` · **Decided by:** the owner named the repository and the step; the version is the orchestrator's (seamless mode).
