@@ -9,7 +9,7 @@ session that continues the flow reads the flow file, the tail of this log and th
 
 ```markdown
 ### YYYY-MM-DD HH:MM — running
-- **Orchestrator:** <the session that runs the flow (the claim: one orchestrator per flow)> · **Mode:** <brainstorm | seamless> · **Steps:** <from> to <last>
+- **Orchestrator:** <the session that runs the flow (the claim: one orchestrator per flow)> · **Mode:** <brainstorm | seamless> · **Steps:** <from> to <last> · **Workers:** <the limit for this run, when the owner names one or changes it; left out otherwise>
 - **Usage:** <5-hour and weekly window, in %, with their reset times, or "not read"; `harness flow sample <n> flow-start` prints the line>
 
 ### YYYY-MM-DD HH:MM — step <#> started
@@ -27,7 +27,7 @@ session that continues the flow reads the flow file, the tail of this log and th
 - **Choice:** <the option> · **Decided by:** <orchestrator | owner> <; when the picks differ: why the worker's argument does or does not hold>
 
 ### YYYY-MM-DD HH:MM — handoff: <why: the context limit, or a restart between flows>
-- **State:** <the steps done and the one running, as `harness flow status <n>` shows them> · **Decisions:** <those of this session, each with a link to its entry, or none>
+- **State:** <the steps done and every step that runs, with its worker, as `harness flow status <n>` shows them> · **Decisions:** <those of this session, each with a link to its entry, or none>
 - **Next step:** <the exact next step: its number and the command that starts it> · **Waiting for:** <what the session waited for (a worker, the owner, a usage reset), or nothing>
 - **Context:** <the orchestrator's context in percent of its window, or "not read"> · **Continued by:** <the new orchestrator session, by the executor of the order that started it>
 

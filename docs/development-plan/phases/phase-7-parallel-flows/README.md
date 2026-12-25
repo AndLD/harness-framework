@@ -2,7 +2,7 @@
 
 # Phase 7 — Parallel steps in a flow (waves) (8 SP)
 
-**Status:** ⬜ Not started · **Work log:** [log](./log.md), and a log beside each task (`<id>.log.md`)
+**Status:** 🟡 In progress · **Work log:** [log](./log.md), and a log beside each task (`<id>.log.md`)
 
 A flow runs one step at a time even when the account has usage to spare and its next steps do not depend on each other. This phase lets the orchestrator start every step whose `Needs` are met, up to a limit of workers; a limit of 1 is the mode of today and stays the default. There is no stored map of waves: the order is already in the `Needs` of the steps, and a second copy of it would need a check of its own. It goes on from Phase 5, which left parallel steps out and kept room for them.
 
@@ -11,7 +11,7 @@ A flow runs one step at a time even when the account has usage to spare and its 
 <!-- phase-tasks:start -->
 | # | Task | Agent | SP | Status |
 | - | ---- | ----- | -- | ------ |
-| [7.1](./7.1.md) | The rules of parallel steps in a flow: whatever is ready, up to a limit of workers | C3 | 3 | ⬜ |
+| [7.1](./7.1.md) | The rules of parallel steps in a flow: whatever is ready, up to a limit of workers | C3 | 3 | ✅ |
 | [7.2](./7.2.md) | The flow tools with several steps running | C2 | 3 | ⬜ |
 | [7.3](./7.3.md) | A trial of parallel steps with two and three workers | C2 | 2 | ⬜ |
 <!-- phase-tasks:end -->

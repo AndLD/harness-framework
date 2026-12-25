@@ -371,6 +371,12 @@
       "description": "The defaults of the flows of the plan (issue I-27), for a project with `paths.flows`. A flow's own setting of the same name wins; the core names no value, since the words are the runtime's.",
       "default": {},
       "properties": {
+        "workers": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "description": "The limit of workers of a flow, when its settings block has no `workers` of its own: how many steps run at the same time. 1, the default, runs one step after another; above 1, the orchestrator starts every step whose `Needs` are done, up to the limit (the procedure `run-flow`, \"Several steps at once\"). Start near 3: after each merge every open pull request runs its checks again."
+        },
         "permissions": {
           "type": "object",
           "description": "What the workers of a flow may do, when the flow's settings block has no `permissions` of its own: the same shape (`{ \"mode\": \"<a mode of the runtime>\", \"allow\": [\"<a tool by name>\"] }`, in the runtime's own words). Absent: a flow without the setting starts its workers in the runtime's strictest mode. What a worker may do is the owner's decision, so no adapter sets it.",
