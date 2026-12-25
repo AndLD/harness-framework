@@ -71,6 +71,19 @@ rather than perpetuating the anti-pattern.
   production database.
 - The full suite runs in CI on every pull request into the integration branch; shard it when it grows slow.
 
+### 3.5 Tests of failure
+
+Applies to code that has a queue, a retry, a scheduled job or a call to an outside service, and to nothing else: a project without
+such code has nothing to do here. Tests with the happy path only can all be green while the code loses work, repeats it or hangs.
+An integration test (3.3) whose fake fails on purpose finds each case below, without a running system.
+
+- **A stop between two steps.** Stop the work after one step of a sequence and run it again: the work ends complete, or the state it left is one that the next run finishes or undoes.
+- **A second delivery.** Give the same job or message twice: its effect (a message sent, a record made, an amount taken) happens once.
+- **An answer that never comes.** Let a fake of the outside service never answer, with an injected clock and not a real wait: the call ends at its limit, the caller gets an error it can tell from other errors, and nothing waits for ever.
+- **One bad item.** Put one item that the code refuses in a batch: the other items are handled, and the bad one is reported or kept for a later look, not lost and not the end of the batch.
+
+The failure matrix of a product and experiments on a running system stay with the project.
+
 ## 4. Definition of done
 
 A task is done only when **all** of these hold. The stack items (generated files, migrations, catalogues) are in
