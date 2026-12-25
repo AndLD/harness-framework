@@ -2,7 +2,7 @@
 
 # Phase 8 — Tests for failures, general rules and load (6 SP)
 
-**Status:** ⬜ Not started · **Work log:** [log](./log.md), and a log beside each task (`<id>.log.md`)
+**Status:** ✅ Done · **Work log:** [log](./log.md), and a log beside each task (`<id>.log.md`)
 
 The testing section of the method asks for unit, integration and end-to-end tests, and all three can be green while a stopped process leaves work unfinished for good, a repeated job sends twice, an input nobody thought of breaks a rule, or one slow job holds up the rest (reports 281, 282 and 284, most of them seen in a consumer). This phase adds what to test, in a few lines each and for every project: no profile switch, no new check, no new CI job. What depends on a product (its failure matrix, experiments on a running system, full load runs and their environments) stays with the project. Mutation testing (backlog item B-17) is not part of it.
 
