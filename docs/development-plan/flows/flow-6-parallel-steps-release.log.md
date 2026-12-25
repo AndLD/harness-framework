@@ -204,3 +204,20 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Digest:** done: step 7 with the owner's sentence, Phase 8 closed; step 11 is built. The owner reviews the rules of parallel steps ("Stops for: owner review") and decides on #318.
 - **Usage:** as in the step above.
 - **Next:** on the owner's word: the worker of step 11 corrects the sentence if asked and merges #318, then step 12 (7.2).
+
+### 2026-12-26 01:46 — decision D3: #318 is reworked to rolling waves
+- **Options:** (a) merge #318 with one sentence corrected; (b) rows of units kept by hand, with a barrier between them; (c) rolling waves: units are tasks or steps, the map is generated, a free worker takes the next ready unit.
+- **Own analysis:** (c), and the pick of the entry before, (a) with a correction, is withdrawn: the owner asked for a comparison with waves that run in practice, and it showed two faults of #318 (the log of Phase 7 has them).
+- **Worker's recommendation:** (a), given before the comparison.
+- **Choice:** (c) · **Decided by:** the owner ("Rework to rolling waves"). The new text of method section 7 stays the owner's to approve in #318.
+
+### 2026-12-26 01:46 — decision D2: the steps of the rework
+- **Options:** (a) all of it in 7.1 and 7.2; (b) two tasks more: 7.4, the generated map and its command, and 7.5, the clearing of working copies.
+- **Own analysis:** (b): each is one session and has a proof of its own. Steps 12a and 12b hold them, before the trial (step 13), which now compares rolling and strict waves. Phase 7 goes from 8 to 14 SP, `0.7.0` with it.
+- **Worker's recommendation:** none.
+- **Choice:** (b) · **Decided by:** the owner approved the scope and its size; the split is the orchestrator's (seamless mode).
+
+### 2026-12-26 01:50 — stop: usage
+- **Digest:** the plan of Phase 7 is changed; the rework of 7.1 is ready to start and no worker runs.
+- **Usage:** 5-hour 81% (resets 2026-12-26T00:30:00Z) · weekly 28% (resets 2026-12-27T21:00:00Z); the gate says WAIT for the 5-hour window.
+- **Next:** after the reset (02:30 local time), the worker of step 11 (local_883eca7a-800f-475b-8f2b-b96063b58cf1, which built #318) goes on with it: the first version is its work, and the rework starts from there.
