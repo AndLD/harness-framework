@@ -76,6 +76,7 @@ rather than perpetuating the anti-pattern.
 Applies to code that has a queue, a retry, a scheduled job or a call to an outside service, and to nothing else: a project without
 such code has nothing to do here. Tests with the happy path only can all be green while the code loses work, repeats it or hangs.
 An integration test (3.3) whose fake fails on purpose finds each case below, without a running system.
+Only the cases that fit the code apply: code that only calls an outside service needs just "an answer that never comes".
 
 - **A stop between two steps.** Stop the work after one step of a sequence and run it again: the work ends complete, or the state it left is one that the next run finishes or undoes.
 - **A second delivery.** Give the same job or message twice: its effect (a message sent, a record made, an amount taken) happens once.
