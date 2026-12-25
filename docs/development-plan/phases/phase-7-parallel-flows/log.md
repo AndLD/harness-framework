@@ -26,3 +26,11 @@ pauses. Newest entry at the bottom.
 - **Problems / blockers / findings:** none.
 - **Next step:** flow 6 reaches 7.1 after 8.3.
 - **Verify with:** `npm run docs:check`
+
+### 2026-12-26 — the phase is reworked to rolling waves
+- **Tasks:** 7.1 to 7.3 changed, 7.4 and 7.5 added; 8 SP become 14.
+- **Branch:** `docs/phase-7-rolling-waves`
+- **Decisions / deviations from the plan:** the owner reviewed the first version of 7.1 (#318, not merged) against waves that run in practice, and decided: "Rework to rolling waves". What the first version had wrong: only whole steps ran side by side, so a step of many tasks stayed serial; and it kept units apart by an issue's `Area:`, which lists the framework's own areas, is `Unclassified` in a project, and so would let no two issues run together. What practice showed about a map of rows kept by hand: work inside rows went about 2.4 times faster than one by one, but the slots of the workers stood empty about 44% of the time, waiting for the slowest unit of a row; the map was edited in 32 commits in four days; and areas as wide as an app gave rows of one to three units. A simulation of the same units without the barrier had three workers finish about as fast as rows of six; it is optimistic, since some units were filed later and some prerequisites were only in the text.
+- **Problems / blockers / findings:** six workers overloaded one machine, so the default limit is 3 and a project may name a load above which a push waits.
+- **Next step:** the worker of 7.1 reworks #318; its new text of method section 7 is the owner's to approve.
+- **Verify with:** `npm run docs:check`
