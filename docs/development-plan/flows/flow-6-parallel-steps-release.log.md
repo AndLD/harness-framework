@@ -189,3 +189,18 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-26 00:33 — step 11 started
 - **Executor:** session · **Worker:** local_883eca7a-800f-475b-8f2b-b96063b58cf1 · **Account:** nil10035@gmail.com · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 12%, weekly 1.8% · **Start:** cold
 - **Usage before:** 5-hour 54% (resets 2026-12-26T00:30:00Z) · weekly 25% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-26 00:42 — step 11 ended: partial
+- **Usage after:** 5-hour 67% (resets 2026-12-26T00:30:00Z) · weekly 26% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +13%, weekly +1%, with the orchestrator's own work and #319; estimated 5-hour 12%, weekly 1.8% · **Pull requests merged:** #319 (the owner's sentence in 3.5; Phase 8 closed) · **Ids done:** none; 7.1 is built in #318 · **Worker:** local_883eca7a-800f-475b-8f2b-b96063b58cf1, context 14% after the step
+- **Report:** the rules of parallel steps, with the setting `workers` (default 1). #318 is open without auto-merge, because it changes the meaning of method section 7, which is the owner's. No deviation; the app's auto mode refused the CI monitor.
+
+### 2026-12-26 00:42 — decision D3: the new meaning of method section 7 (#318)
+- **Options:** (a) as written; (b) with the reason in "Integration" corrected; (c) sent back.
+- **Own analysis** (the note of the worker's end showed its recommendations, so they had been seen): (b). "Integration" says the order holds "because a task starts only when the tasks it needs have merged", but the entry file (`agent.stack`) lets a task start from the open branch of the one it needs. "Because a task merges only after the tasks it needs" is true in both cases. The rest agrees with the entry file, and with a limit of 1 a flow runs as before.
+- **Worker's recommendation:** (a).
+- **Choice:** open; a core rule is the owner's in any mode.
+
+### 2026-12-26 00:42 — stop: waits for the owner
+- **Digest:** done: step 7 with the owner's sentence, Phase 8 closed; step 11 is built. The owner reviews the rules of parallel steps ("Stops for: owner review") and decides on #318.
+- **Usage:** as in the step above.
+- **Next:** on the owner's word: the worker of step 11 corrects the sentence if asked and merges #318, then step 12 (7.2).

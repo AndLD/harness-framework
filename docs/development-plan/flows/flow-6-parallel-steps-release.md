@@ -27,7 +27,7 @@ What the triage of 2026-12-23 found, and the features the owner chose from it on
 | 5 | tasks | home | I-52, I-49 | 4 | — | 4 | 1% | C2 | ✅ |
 | 6 | tasks | home | 4.9 | 5 | — | 1 | 0.3% | C2 | ✅ |
 | 7 | tasks | home | 8.1, 8.2, 8.3 | 6 | owner review | 6 | 1.5% | C2 | ✅ |
-| 11 | tasks | home | 7.1 | 7 | owner review | 3 | 1.8% | C3 | 🟡 |
+| 11 | tasks | home | 7.1 | 7 | owner review | 3 | 1.8% | C3 | ⏸ |
 | 12 | tasks | home | 7.2 | 11 | — | 3 | 0.8% | C2 | ⬜ |
 | 13 | tasks | home | 7.3 | 12 | — | 2 | 0.5% | C2 | ⬜ |
 | 13a | cut | home | `0.7.0-dev.1` | 13 | — | 1 | 0.7% | C2 | ⬜ |
