@@ -169,3 +169,38 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Digest:** done: step 7, and with it every task of Phase 8. The owner reviews sections 3.5 to 3.7 of `core/method/method.md` ("Stops for: owner review"). One point for the review: 3.5 does not say that code with only an outside call needs only the case that fits it.
 - **Usage:** as in the step above.
 - **Next:** on the owner's word: close Phase 8 (`finish-phase`), then step 11 (7.1, C3), which stops for the owner too.
+
+### 2026-12-26 00:33 — running
+- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account nil10035@gmail.com, as before; its context is 20% after a compaction · **Mode:** seamless · **Steps:** 11, which stops for the owner's review
+- **Usage:** 5-hour 54% (resets 2026-12-26T00:30:00Z) · weekly 25% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-26 00:33 — decision D3: are sections 3.5 to 3.7 of the method accepted
+- **Options:** (a) as they are; (b) with a sentence in 3.5 that only the cases that fit the code apply; (c) sent back.
+- **Own analysis:** (b): without it, code with only an outside call seems to need all four cases.
+- **Worker's recommendation:** none on this point.
+- **Choice:** (b) · **Decided by:** the owner ("Approve with sentence").
+
+### 2026-12-26 00:33 — decision D1: who adds the sentence, and when
+- **Options:** (a) before step 11, which then waits for it; (b) beside step 11, by the worker of step 7.
+- **Own analysis:** (b): the app starts a session only on a turn of the owner, which this is, and the two touch different sections. The worker of step 7 (local_5cb74f9d-be43-48f4-9ba0-b15f4a4b4f56) adds the sentence and closes Phase 8 on `docs/phase-8-close`; both workers were told to stay out of the other's section. The usage of step 11 therefore includes this work.
+- **Worker's recommendation:** none.
+- **Choice:** (b) · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-26 00:33 — step 11 started
+- **Executor:** session · **Worker:** local_883eca7a-800f-475b-8f2b-b96063b58cf1 · **Account:** nil10035@gmail.com · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 12%, weekly 1.8% · **Start:** cold
+- **Usage before:** 5-hour 54% (resets 2026-12-26T00:30:00Z) · weekly 25% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-26 00:42 — step 11 ended: partial
+- **Usage after:** 5-hour 67% (resets 2026-12-26T00:30:00Z) · weekly 26% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +13%, weekly +1%, with the orchestrator's own work and #319; estimated 5-hour 12%, weekly 1.8% · **Pull requests merged:** #319 (the owner's sentence in 3.5; Phase 8 closed) · **Ids done:** none; 7.1 is built in #318 · **Worker:** local_883eca7a-800f-475b-8f2b-b96063b58cf1, context 14% after the step
+- **Report:** the rules of parallel steps, with the setting `workers` (default 1). #318 is open without auto-merge, because it changes the meaning of method section 7, which is the owner's. No deviation; the app's auto mode refused the CI monitor.
+
+### 2026-12-26 00:42 — decision D3: the new meaning of method section 7 (#318)
+- **Options:** (a) as written; (b) with the reason in "Integration" corrected; (c) sent back.
+- **Own analysis** (the note of the worker's end showed its recommendations, so they had been seen): (b). "Integration" says the order holds "because a task starts only when the tasks it needs have merged", but the entry file (`agent.stack`) lets a task start from the open branch of the one it needs. "Because a task merges only after the tasks it needs" is true in both cases. The rest agrees with the entry file, and with a limit of 1 a flow runs as before.
+- **Worker's recommendation:** (a).
+- **Choice:** open; a core rule is the owner's in any mode.
+
+### 2026-12-26 00:42 — stop: waits for the owner
+- **Digest:** done: step 7 with the owner's sentence, Phase 8 closed; step 11 is built. The owner reviews the rules of parallel steps ("Stops for: owner review") and decides on #318.
+- **Usage:** as in the step above.
+- **Next:** on the owner's word: the worker of step 11 corrects the sentence if asked and merges #318, then step 12 (7.2).
