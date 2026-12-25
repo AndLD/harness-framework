@@ -84,6 +84,17 @@ An integration test (3.3) whose fake fails on purpose finds each case below, wit
 
 The failure matrix of a product and experiments on a running system stay with the project.
 
+### 3.6 Tests of a rule that holds for every input
+
+Applies to code with a rule that holds for every input: a conversion there and back that returns the first value, a total that is kept, an
+order, a parser that accepts what its printer writes. It does not apply to code with no such rule, and a test that only repeats the formula
+of the code states no rule. Examples cover the cases their author thought of, and the one who writes the code and its tests has the same blind
+spot for both.
+
+- A unit test (3.2) states the rule and checks it on inputs that a library generates; the stack adapter names the library (the role `property-testing`).
+- The seed is fixed inside the unit tests, so a run is the same every time. A failing input is kept as a plain example test.
+- No check lists the files that lack such a test (a tool can see that a test exists, not that it states a rule), and no run with random seeds is scheduled by the framework; a project adds one itself.
+
 ## 4. Definition of done
 
 A task is done only when **all** of these hold. The stack items (generated files, migrations, catalogues) are in

@@ -70,6 +70,9 @@
       "module": "scaffold.mjs",
       "export": "scaffoldFiles"
     },
+    "property-testing": {
+      "fills": "Hypothesis, run inside pytest: a `@given` test states the rule over generated inputs, with `@settings(derandomize=True)` (a fixed seed) in the unit tests, and a failing input it prints is kept as an `@example`"
+    },
     "quiet-commands": {
       "fills": "`--quiet` for Ruff, `--no-error-summary` for mypy and `-q` for pytest; the gate's steps use the same options"
     },
