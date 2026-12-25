@@ -140,3 +140,17 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **For the owner:** the hold of I-58: the ruleset's `require_extra_approval_for_unattributed_changes` stays on or goes off, or the secret `AUTO_MERGE_TOKEN` is set, best before the parallel steps 11 to 13; a worker cleared that hold once, on #302, with an empty commit. Whether the runtime contract asks every adapter for guards that refuse on an error (I-49).
 - **Usage:** since the start of the flow 5-hour +22%, weekly +3%; now 5-hour 48% (resets 2026-12-24T17:50:00Z) · weekly 7% (resets 2026-12-27T21:00:00Z).
 - **Next:** step 7 (8.1, 8.2, 8.3), on the owner's word (`harness flow dispatch 6 7`); it stops for the owner's review when it ends.
+
+### 2026-12-25 23:08 — running
+- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account nil10035@gmail.com, as before · **Mode:** seamless · **Steps:** 7, which stops for the owner's review
+- **Usage:** 5-hour 32% (resets 2026-12-26T00:30:00Z) · weekly 22% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-25 23:08 — decision D2: the hold of I-58 before the parallel steps
+- **Options:** (a) turn the ruleset's setting off; (b) set the secret `AUTO_MERGE_TOKEN`; (c) approve each held pull request by hand.
+- **Own analysis:** (b): it keeps the rule. An agent neither creates nor enters an access token, so the owner sets it with the steps the orchestrator gives; until then a held pull request waits for the owner. That the token ends the hold is not tested.
+- **Worker's recommendation:** an attributed identity for the workflow (step 3), which this is.
+- **Choice:** (b) · **Decided by:** the owner ("set AUTO_MERGE_TOKEN").
+
+### 2026-12-25 23:08 — step 7 started
+- **Executor:** session · **Worker:** local_5cb74f9d-be43-48f4-9ba0-b15f4a4b4f56 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 6 SP, 5-hour 10.8%, weekly 1.5% · **Start:** cold
+- **Usage before:** 5-hour 32% (resets 2026-12-26T00:30:00Z) · weekly 22% (resets 2026-12-27T21:00:00Z)
