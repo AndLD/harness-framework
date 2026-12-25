@@ -20,7 +20,7 @@ is updated in the change that starts or finishes it.
 | 4 | Reaching and holding the structure of documents | 28 | C1–C2 | 🟡 In progress |
 | 5 | Releases in a file of their own, and flows run by an orchestrator | 43 | C2–C3 | ✅ Done |
 | 6 | Context optimization for agents and consumers | 24 | C2–C3 | ⬜ Not started |
-| 7 | Parallel steps in a flow (waves) | 8 | C2–C3 | ⬜ Not started |
+| 7 | Parallel steps in a flow (waves) | 8 | C2–C3 | 🟡 In progress |
 | 8 | Tests for failures, general rules and load | 6 | C2 | ⬜ Not started |
 |  | **Total of Phases 1–8** | **231** | | |
 <!-- plan-summary:end -->
