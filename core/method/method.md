@@ -71,6 +71,42 @@ rather than perpetuating the anti-pattern.
   production database.
 - The full suite runs in CI on every pull request into the integration branch; shard it when it grows slow.
 
+### 3.5 Tests of failure
+
+Applies to code that has a queue, a retry, a scheduled job or a call to an outside service, and to nothing else: a project without
+such code has nothing to do here. Tests with the happy path only can all be green while the code loses work, repeats it or hangs.
+An integration test (3.3) whose fake fails on purpose finds each case below, without a running system.
+
+- **A stop between two steps.** Stop the work after one step of a sequence and run it again: the work ends complete, or the state it left is one that the next run finishes or undoes.
+- **A second delivery.** Give the same job or message twice: its effect (a message sent, a record made, an amount taken) happens once.
+- **An answer that never comes.** Let a fake of the outside service never answer, with an injected clock and not a real wait: the call ends at its limit, the caller gets an error it can tell from other errors, and nothing waits for ever.
+- **One bad item.** Put one item that the code refuses in a batch: the other items are handled, and the bad one is reported or kept for a later look, not lost and not the end of the batch.
+
+The failure matrix of a product and experiments on a running system stay with the project.
+
+### 3.6 Tests of a rule that holds for every input
+
+Applies to code with a rule that holds for every input: a conversion there and back that returns the first value, a total that is kept, an
+order, a parser that accepts what its printer writes. It does not apply to code with no such rule, and a test that only repeats the formula
+of the code states no rule. Examples cover the cases their author thought of, and the one who writes the code and its tests has the same blind
+spot for both.
+
+- A unit test (3.2) states the rule and checks it on inputs that a library generates; the stack adapter names the library (the role `property-testing`).
+- The seed is fixed inside the unit tests, so a run is the same every time. A failing input is kept as a plain example test.
+- No check lists the files that lack such a test (a tool can see that a test exists, not that it states a rule), and no run with random seeds is scheduled by the framework; a project adds one itself.
+
+### 3.7 Tests of the shape of the load
+
+Applies to code with a worker or a queue of jobs, or one that reads rows from a store that grows. Tests run with one user, one job and little
+data, so a worker that handles one job at a time, or a request whose cost grows with the stored data, passes every test and is found in use.
+These tests do not depend on the speed of the machine and **never assert an elapsed time**: they count and they order.
+
+- **One slow job does not hold up the others.** Put a job that does not finish until the test lets it (a fake held by the test, not a sleep) in front of other jobs: the others finish while it waits.
+- **The number of queries does not grow with the number of rows.** Count the queries (or the calls to the outside service) for one row and for many rows (for example 1 and 50), and assert that the count is the same, or within a fixed bound.
+
+How much load a project intends, and the runs that measure it (their tools and their environments), stay with the project; the
+[template for load targets](../reviews/code/load-targets-template.md) is where it writes the intended load down.
+
 ## 4. Definition of done
 
 A task is done only when **all** of these hold. The stack items (generated files, migrations, catalogues) are in

@@ -124,6 +124,7 @@
       "ci-job-layout": "required",
       "commands": "required",
       "quiet-commands": "optional",
+      "property-testing": "optional",
       "dependency-audit": "logic-optional",
       "ignored-directories": "required",
       "ignore-files": "required",
