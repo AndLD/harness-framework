@@ -12,7 +12,7 @@ The testing section of the method asks for unit, integration and end-to-end test
 | # | Task | Agent | SP | Status |
 | - | ---- | ----- | -- | ------ |
 | [8.1](./8.1.md) | The method asks for tests of failure: a stop, a second delivery, no answer, one bad item | C2 | 2 | ✅ |
-| [8.2](./8.2.md) | The method asks for property-based tests where a rule holds for every input | C2 | 2 | ⬜ |
+| [8.2](./8.2.md) | The method asks for property-based tests where a rule holds for every input | C2 | 2 | ✅ |
 | [8.3](./8.3.md) | The method asks for load tests that do not depend on speed, and a template for load targets | C2 | 2 | ⬜ |
 <!-- phase-tasks:end -->
 
