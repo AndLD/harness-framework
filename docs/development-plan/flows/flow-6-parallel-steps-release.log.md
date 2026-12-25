@@ -154,3 +154,18 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-25 23:08 — step 7 started
 - **Executor:** session · **Worker:** local_5cb74f9d-be43-48f4-9ba0-b15f4a4b4f56 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 6 SP, 5-hour 10.8%, weekly 1.5% · **Start:** cold
 - **Usage before:** 5-hour 32% (resets 2026-12-26T00:30:00Z) · weekly 22% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-25 23:22 — step 7 ended: done
+- **Usage after:** 5-hour 43% (resets 2026-12-26T00:30:00Z) · weekly 23% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +11% with the orchestrator's own work, weekly +1%; estimated 5-hour 10.8%, weekly 1.5% · **Pull requests merged:** #314 (8.1), #315 (8.2), #316 (8.3) · **Ids done:** 8.1, 8.2, 8.3 · **Worker:** local_5cb74f9d-be43-48f4-9ba0-b15f4a4b4f56, context 12% after the step
+- **Report:** sections 3.5, 3.6 and 3.7 of the method, a line in C3 and in C5 of the code review, a template for load targets, and the optional stack role `property-testing`. No rule that existed changed. No deviation; the app's auto mode refused the CI monitor, so no automatic fixes were attached. The secret `AUTO_MERGE_TOKEN` is set since 21:11 UTC; no pull request has been updated with it yet.
+
+### 2026-12-25 23:22 — decision D2: is the stack role `property-testing` a change of the meaning of a contract
+- **Options:** (a) a minor addition to contract 2; (b) a contract change, D3.
+- **Own analysis** (the report shows its recommendations on the same page, so they had been seen): (a), as `quiet-commands`, `plan-write` and `openPullRequests`: the role is optional and an adapter without it still conforms.
+- **Worker's recommendation:** (a), D2, and a line in the migration note.
+- **Choice:** (a), with the line in the note of step 13a · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-25 23:22 — stop: waits for the owner
+- **Digest:** done: step 7, and with it every task of Phase 8. The owner reviews sections 3.5 to 3.7 of `core/method/method.md` ("Stops for: owner review"). One point for the review: 3.5 does not say that code with only an outside call needs only the case that fits it.
+- **Usage:** as in the step above.
+- **Next:** on the owner's word: close Phase 8 (`finish-phase`), then step 11 (7.1, C3), which stops for the owner too.
