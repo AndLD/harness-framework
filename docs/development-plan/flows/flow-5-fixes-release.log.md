@@ -28,11 +28,11 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b), as for flow 6 · **Decided by:** the owner ("remove step of bot-rts taking 0.6.1").
 
 ### 2026-12-24 15:31 — running
-- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account nil10035@gmail.com · **Mode:** seamless · **Steps:** 1 to 2
+- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account account-2 · **Mode:** seamless · **Steps:** 1 to 2
 - **Usage:** 5-hour 9% (resets 2026-12-24T17:50:00Z) · weekly 2% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-24 15:31 — step 1 started
-- **Executor:** session · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** cold
+- **Executor:** session · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** cold
 - **Usage before:** 5-hour 9% (resets 2026-12-24T17:50:00Z) · weekly 2% (resets 2026-12-27T21:00:00Z)
 - **Note:** the app cut the worker's worktree from `main`, not from `develop`; the orchestrator told the worker to start from `origin/develop`.
 
@@ -59,7 +59,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a); the releases file has the row · **Decided by:** the orchestrator (seamless mode).
 
 ### 2026-12-24 15:53 — step 1a started
-- **Executor:** session, reused from step 1 · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, weekly 0.7% · **Start:** warm
+- **Executor:** session, reused from step 1 · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, weekly 0.7% · **Start:** warm
 - **Usage before:** 5-hour 12% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-24 15:57 — decision D3: the note of `0.6.1-dev.1` goes back to the worker
@@ -86,7 +86,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a) · **Decided by:** the orchestrator (seamless mode). **Done:** the annotated tag `0.6.1-dev.1`, pushed from the worktree of the release branch through the pre-push gate.
 
 ### 2026-12-24 16:05 — step 2 started
-- **Executor:** session, reused from step 1a · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, weekly 0.7% · **Start:** warm
+- **Executor:** session, reused from step 1a · **Worker:** local_9b453d60-d796-4829-8f2c-9ec2d6b8de8b · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, weekly 0.7% · **Start:** warm
 - **Usage before:** 5-hour 16% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-24 16:08 — step 2 ended: done
@@ -112,5 +112,5 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **For the owner:** the secret `AUTO_MERGE_TOKEN` (I-42), without which an updated branch can still wait for a person; and whether a sync should offer the changed workflows to a project, which would be a backlog item: a project that took `0.6.0` by its note alone still has unpinned actions, and the note of `0.6.1` corrects it.
 - **Not verified:** a pull request updated by the workflow on this repository since I-42; flow 6 watches the first one.
 - **Calibration:** `harness flow calibrate` proposes the same coefficients as at the end of flow 4 (pro.perSp.opus.tasks 2.47 and 0.33, sonnet.consumer-take 2.5 and 0.04, sonnet.cut 3 and 0.09, sonnet.tasks 2 and 0.25). Nothing is written.
-- **Usage:** the flow used 5-hour +10%, weekly +1%; now 5-hour 19% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z), account nil10035@gmail.com.
+- **Usage:** the flow used 5-hour +10%, weekly +1%; now 5-hour 19% (resets 2026-12-24T17:50:00Z) · weekly 3% (resets 2026-12-27T21:00:00Z), account account-2.
 - **Next:** flow 6, step 1 (`harness flow dispatch 6 1`), by a new orchestrator session, since the owner asked for flows 5 and 6.
