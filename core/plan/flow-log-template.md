@@ -24,7 +24,7 @@ session that continues the flow reads the flow file, the tail of this log and th
 - **Options:** <a, b, c>
 - **Own analysis** (written before the worker's recommendation was read): <the pick and why, from the plan and the design>
 - **Worker's recommendation:** <the pick and its argument>
-- **Choice:** <the option> · **Decided by:** <orchestrator | owner> <; when the picks differ: why the worker's argument does or does not hold>
+- **Unit:** <by waves, the task, issue or step that waits for this decision; left out otherwise> · **Choice:** <the option, or `waits for the owner` until the owner answers in a later entry> · **Decided by:** <orchestrator | owner> <; when the picks differ: why the worker's argument does or does not hold>
 
 ### YYYY-MM-DD HH:MM — handoff: <why: the context limit, or a restart between flows>
 - **State:** <the steps done and every step or unit that runs, with its worker, as `harness flow status <n>` shows them> · **Decisions:** <those of this session, each with a link to its entry, or none>

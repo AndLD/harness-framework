@@ -204,10 +204,10 @@ from overwriting each other; they cost nothing for a single agent.
 - **Claim.** A task is claimed by a draft pull request opened before any other work on it (section 6). An agent never starts a task
   that has an open pull request, unless the claim is its own to continue (section 6), and never edits another agent's branch.
 - **Integration.** The pull requests merge one at a time, and a task merges only after the tasks it needs (the entry file lets a task
-  start from the open branch of the one it needs, never merge before it). Where the entry file lets an agent merge its own pull request
-  by the host's auto-merge (plan work), the host merges each once its required checks are green; otherwise the orchestrator or the owner
-  merges them, in the order of the dependency list, and an agent does not merge its own pull request while others work. After each merge the other open branches are brought up to
-  date with the integration branch, and their checks run again.
+  start from the open branch of the one it needs, never merge before it). Where the entry file lets an agent merge its own pull
+  request by the host's auto-merge (plan work), the host merges each once its required checks are green; otherwise the orchestrator or
+  the owner merges them, in the order of the dependency list, and an agent does not merge its own pull request while others work.
+  After each merge the other open branches are brought up to date with the integration branch, and their checks run again.
 - **Routing.** The CI events, merge conflicts and review comments of a pull request go to the session that owns it; the orchestrator
   forwards a comment that was made elsewhere. An agent does not act on events of a pull request it does not own.
 - **Hotspots.** A file that several tasks of a wave write (the database migrations, the shared configuration, the registry of components)
