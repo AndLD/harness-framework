@@ -241,3 +241,18 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-26 02:32 — step 11 started
 - **Executor:** session · **Worker:** local_883eca7a-800f-475b-8f2b-b96063b58cf1, continued: a partial step goes on in its own session, though the reset lay between · **Account:** nil10035@gmail.com · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 16%, weekly 2.4% · **Start:** cold
 - **Usage before:** 5-hour 0% (resets 2026-12-26T05:30:00Z) · weekly 29% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-26 02:43 — step 11 ended: partial
+- **Usage after:** 5-hour 4% (resets 2026-12-26T05:30:00Z) · weekly 29% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +4%, weekly +0%, with the orchestrator's own work; estimated 5-hour 16%, weekly 2.4% · **Pull requests merged:** none · **Ids done:** none; 7.1 is reworked in #318 at `8aea99c`, every check green · **Worker:** local_883eca7a-800f-475b-8f2b-b96063b58cf1, context 17% after the step
+- **Report:** waves, strict by default, with the settings `run` (`steps`), `waves.rolling` (`false`), `waves.workers` (3), `waves.pins` and `waves.maxLoad` (none), and the field `Touches:` of a task and an issue. No deviation; the app's auto mode refused the CI monitor.
+
+### 2026-12-26 02:43 — decision D2: two rules of the waves text sent back before the owner's review
+- **Options:** (a) as written; (b) corrected.
+- **Own analysis:** (b). A record only at the end of a step would leave days of log in one working copy when a step holds dozens of tasks: by waves a record now opens after each strict wave, after a step or three units when rolling, and at every stop and handoff. And a step is ⏸ only when nothing of it runs and something of it waits for the owner; the log names the unit that waits.
+- **Worker's recommendation:** none.
+- **Choice:** (b), done in `8aea99c` · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-26 02:43 — stop: waits for the owner
+- **Digest:** 7.1 is reworked and green. The owner approves or changes the new meaning of "Integration" and "Flows" in method section 7 (#318).
+- **Usage:** as in the step above.
+- **Next:** on the owner's word: the worker of step 11 turns on auto-merge for #318, then step 12 (7.2) with a fresh worker, started on that same turn of the owner.
