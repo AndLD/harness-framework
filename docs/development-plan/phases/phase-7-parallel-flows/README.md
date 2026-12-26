@@ -15,7 +15,7 @@ A flow runs one step at a time even when the account has usage to spare and its 
 | [7.2](./7.2.md) | The flow tools with several units running | C2 | 3 | ✅ |
 | [7.3](./7.3.md) | A trial of strict and rolling waves with two and three workers | C2 | 2 | ⬜ |
 | [7.4](./7.4.md) | The map of a flow's waves, generated, and the command `harness flow waves` | C2 | 3 | ✅ |
-| [7.5](./7.5.md) | Clear the working copy of a finished unit safely, so that waves do not fill the disk | C2 | 2 | ⬜ |
+| [7.5](./7.5.md) | Clear the working copy of a finished unit safely, so that waves do not fill the disk | C2 | 2 | ✅ |
 <!-- phase-tasks:end -->
 
 Task status: ⬜ not started · 🟡 in progress (branch noted in the task's log) · ✅ done. Agent: the task's agent-complexity marker (plan method, section 7).
