@@ -2,7 +2,7 @@
 
 # Phase 7 — Waves: several units of a flow at once, strict or rolling (14 SP)
 
-**Status:** ⬜ Not started · **Work log:** [log](./log.md), and a log beside each task (`<id>.log.md`)
+**Status:** 🟡 In progress · **Work log:** [log](./log.md), and a log beside each task (`<id>.log.md`)
 
 A flow runs one step at a time even when the account has usage to spare and its next tasks do not depend on each other. This phase brings waves: the orchestrator runs independent tasks and steps side by side, up to a limit of workers. A wave starts when the one before it is done (strict, the default); with rolling waves, which a project or a flow switches on, a free worker takes the next ready unit without waiting for the rest of its wave. The map of the waves is generated from the `Needs` and the areas, so there is no second copy to keep; running by steps is the mode of today and stays the default. It goes on from Phase 5, which left parallel steps out and kept room for them.
 
@@ -11,7 +11,7 @@ A flow runs one step at a time even when the account has usage to spare and its 
 <!-- phase-tasks:start -->
 | # | Task | Agent | SP | Status |
 | - | ---- | ----- | -- | ------ |
-| [7.1](./7.1.md) | The rules of waves in a flow, strict or rolling: tasks and steps side by side, up to a limit of workers | C3 | 4 | ⬜ |
+| [7.1](./7.1.md) | The rules of waves in a flow, strict or rolling: tasks and steps side by side, up to a limit of workers | C3 | 4 | ✅ |
 | [7.2](./7.2.md) | The flow tools with several units running | C2 | 3 | ⬜ |
 | [7.3](./7.3.md) | A trial of strict and rolling waves with two and three workers | C2 | 2 | ⬜ |
 | [7.4](./7.4.md) | The map of a flow's waves, generated, and the command `harness flow waves` | C2 | 3 | ⬜ |
