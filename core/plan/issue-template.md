@@ -2,12 +2,13 @@
 
 # I-<n> — <issue title>
 
-**Status:** ⬜ · **Agent:** C1 · **Size:** 2 SP · **Area:** <an area of the migration notes, or Unclassified> · **Reported:** <every report on the host that points to this issue; — for none> · **Formerly:** <the task id this issue took over from a moved task; leave the field out otherwise> · **Log:** `[I-<n>.log.md](./I-<n>.log.md)`, added when the log is created
+**Status:** ⬜ · **Agent:** C1 · **Size:** 2 SP · **Area:** <an area of the migration notes, or Unclassified> · **Reported:** <every report on the host that points to this issue; — for none> · **Touches:** <optional: the feature areas it changes, in the project's own words> · **Formerly:** <the task id this issue took over from a moved task; leave the field out otherwise> · **Log:** `[I-<n>.log.md](./I-<n>.log.md)`, added when the log is created
 
 <What goes wrong or is missing, how it was found, and what a fix is verified by. Several reports can be one problem: each is added to `Reported:`.>
 
 <!--
 - Area: one of the areas of the framework's migration notes (`migrations/areas.json`), so that a new report is matched against the indexes by title and area before any issue file is opened; `Unclassified` when none fits.
+- Touches: optional, the feature areas the fix changes, in the project's own words; in a flow that runs by waves, two units that share one never run together, and a unit without it runs alone. The `Area:` plays no part there.
 - Status: ⬜ not started · 🟡 in progress · ✅ done. A done issue is moved to `archived/` by `harness plan summary`.
 - The branch is `bugfix/I-<n>-<slug>`, the commit and the claim carry `Plan: I-<n>`.
 -->
