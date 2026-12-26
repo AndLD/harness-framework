@@ -23,7 +23,7 @@
 //                                                                 layers, links, paths, core, plan, flows, changelog, probes, product-knowledge
 //   harness check all [--verbose]                                             every check, then the project's own (`checks.project`)
 //   harness plan summary [--check]                                write (or compare) the summary of the plan index
-//   harness flow check | status <n> | next <n> | prompt <n> <step> [--unit <id>]   the flows of the plan (the procedure run-flow): check them (`check flows`), recompute the state of
+//   harness flow check | status <n> | next <n> | waves <n> [--switch waves|steps] [--rolling on|off] [the reading flags of gate] | prompt <n> <step> [--unit <id>]   the flows of the plan (the procedure run-flow): check them (`check flows`), recompute the state of
 //     | dispatch <n> <step> [--context <percent>] [--account <id>] [--at <time>]     a flow's steps from the repository, print its next step with its prompt, the prompt of a step, or
 //                                                                 how to hand a step to a worker: its executor, a fresh or the previous worker (reuse), the means
 //     | audit <n> [--orchestrator <id>[,<id>]] [--top <n>] [--json]   where the tokens of a flow went, by tool, command, step and session, from the runtime's transcripts
@@ -126,6 +126,7 @@ const USAGE = `usage: harness <command>
   adapter test <path> [--only <pattern>]`
 
 const FLAGS_WITH_VALUE = new Set([
+  '--switch',
   '--run',
   '--workers',
   '--unit',

@@ -353,3 +353,63 @@ export function wavesView({ flow, facts, logText, settings }) {
   const truth = flowTruth(flow, facts, entries, { started, stepStates, openUnits })
   return { entries, truth, units, plan: startable({ units, settings }) }
 }
+
+// ---- The map, and what is wrong with the needs ----
+
+/**
+ * The circles in the needs of a flow's units: each as the keys of the units that wait for each other, one per circle found. A unit needs the units of its own
+ * `Needs` that the flow holds, and every unit of the steps its step needs. The map of waves cannot place a circle, so the check refuses one.
+ */
+export function needsCircles(units) {
+  const byKey = new Map(units.map((unit) => [unit.key, unit]))
+  const needed = (unit) => [
+    ...unit.needs.map((id) => byKey.get(id)).filter(Boolean),
+    ...unit.stepNeeds.flatMap((stepId) => units.filter((each) => each.stepId === stepId))
+  ]
+  const circles = []
+  const done = new Set()
+  const walk = (unit, path) => {
+    if (path.includes(unit.key)) {
+      const circle = path.slice(path.indexOf(unit.key))
+      if (!circles.some((each) => each.length === circle.length && circle.every((key) => each.includes(key))))
+        circles.push(circle)
+      return
+    }
+    if (done.has(unit.key)) return
+    for (const next of needed(unit)) walk(next, [...path, unit.key])
+    done.add(unit.key)
+  }
+  for (const unit of units) walk(unit, [])
+  // a circle that runs through another one adds nothing: the shorter one is what to mend
+  return circles.filter(
+    (circle) => !circles.some((other) => other.length < circle.length && other.every((key) => circle.includes(key)))
+  )
+}
+
+/** The ids a text mentions: tasks (`7.1`) and issues (`I-51`), each once. */
+export const idsIn = (text) => [...new Set(planIds(text))]
+
+/**
+ * What the map and the command `harness flow waves` name as hints, never as a refusal: the units that state no area, the `Needs` of a step that are wider than
+ * those of its tasks (the unit's own `Needs` name some of the units of a step its step needs, not all), and an id that a unit's text mentions but its `Needs`
+ * leaves out. `textOf(id)` is the text of the task or issue file, or null.
+ * @returns {{ noArea: string[], wider: { unit: string, step: string, named: string[], all: string[] }[], mentioned: { unit: string, ids: string[] }[] }}
+ */
+export function waveHints(units, textOf = () => null) {
+  const own = units.filter((unit) => unit.id)
+  const ids = new Set(own.map((unit) => unit.id))
+  const wider = own.flatMap((unit) =>
+    unit.stepNeeds.flatMap((stepId) => {
+      const all = own.filter((each) => each.stepId === stepId).map((each) => each.id)
+      const named = unit.needs.filter((id) => all.includes(id))
+      return named.length && named.length < all.length ? [{ unit: unit.key, step: stepId, named, all }] : []
+    })
+  )
+  const mentioned = own.flatMap((unit) => {
+    const text = textOf(unit.id)
+    if (!text) return []
+    const left = idsIn(text).filter((id) => id !== unit.id && ids.has(id) && !unit.needs.includes(id))
+    return left.length ? [{ unit: unit.key, ids: left }] : []
+  })
+  return { noArea: own.filter((unit) => !unit.touches).map((unit) => unit.key), wider, mentioned }
+}

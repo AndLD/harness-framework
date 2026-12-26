@@ -34,6 +34,31 @@ export function mergedPlanIds(git, ref) {
   }
 }
 
+/**
+ * What the units of a flow read of the plan, from its tasks and its issues (the archived ones too: a unit that is done keeps its place in the map): the Maps
+ * `needs` (the text of a `Needs` field), `touches` (the areas), `points`, `agents` (the marker) and `files` (the path of its file), each by id.
+ * @param {{ phases: { tasks: object[] }[], queue?: { open?: object[], archived?: object[] } | null }} plan
+ */
+export function planUnitFacts(plan) {
+  // The path of each task's or issue's file from the root, where the plan keeps one file for it
+  const at = (folder, items) =>
+    items.filter(Boolean).map((item) => ({ ...item, file: item.file && folder ? `${folder}/${item.file}` : null }))
+  const folderOf = (phase) => (phase.file?.endsWith('/README.md') ? phase.file.slice(0, -'/README.md'.length) : null)
+  const items = [
+    ...plan.phases.flatMap((phase) => at(folderOf(phase), phase.tasks ?? [])),
+    ...at(plan.queue?.dir, plan.queue?.open ?? []),
+    ...at(plan.queue?.dir && `${plan.queue.dir}/archived`, plan.queue?.archived ?? [])
+  ]
+  const factOf = (read) => new Map(items.filter((item) => read(item) != null).map((item) => [item.id, read(item)]))
+  return {
+    needs: factOf((item) => item.needs),
+    touches: factOf((item) => item.touches),
+    points: factOf((item) => item.points),
+    agents: factOf((item) => item.agent),
+    files: factOf((item) => item.file)
+  }
+}
+
 /** The ids of the tasks and issues whose branch exists (`<type>/<id>-<slug>`, local or remote), or null when Git cannot say. */
 export function branchIds(git) {
   try {
@@ -78,16 +103,11 @@ export function gatherFacts({ root, profile, plan, git, lockOf, pullRequestsOf }
   for (const issue of plan.queue?.archived ?? []) statuses.set(issue.id, DONE)
   for (const issue of [...(plan.queue?.open ?? []), ...(plan.queue?.archived ?? [])])
     titles.set(issue.id, issue.title ?? '')
-  const items = [...plan.phases.flatMap((phase) => phase.tasks), ...(plan.queue?.open ?? [])]
-  const factOf = (read) => new Map(items.filter((item) => read(item) != null).map((item) => [item.id, read(item)]))
   return {
     statuses,
     titles,
     // What the units of a flow that runs by waves read (task 7.2): the ids a task needs, the areas it touches, its size and its marker, and the ids whose branch is pushed
-    needs: factOf((item) => item.needs),
-    touches: factOf((item) => item.touches),
-    points: factOf((item) => item.points),
-    agents: factOf((item) => item.agent),
+    ...planUnitFacts(plan),
     branches: branchIds(run),
     merged,
     tags: tagsOf(run),

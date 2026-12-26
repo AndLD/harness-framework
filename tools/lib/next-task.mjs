@@ -37,7 +37,9 @@ export function readPhases(files) {
           status: task.status ?? '⬜',
           // What a flow that runs by waves reads of a task (task 7.2): its marker and size, the tasks it needs and the areas it touches, where its file says them
           ...Object.fromEntries(
-            ['agent', 'points', 'needs', 'touches'].filter((key) => task[key] != null).map((key) => [key, task[key]])
+            ['agent', 'points', 'needs', 'touches', 'file']
+              .filter((key) => task[key] != null)
+              .map((key) => [key, task[key]])
           )
         })) ??
         text.split('\n').flatMap((line) => {
