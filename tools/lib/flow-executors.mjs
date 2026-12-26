@@ -2,6 +2,7 @@
 // to the previous step's worker (`reuse: auto`) or to a fresh one. The runtime adapter says how its runtime starts, continues, reports and measures a worker;
 // this module picks the executor of a step, decides the reuse from the flow's log, the steps and the worker's context, and renders the adapter's means as
 // the lines `harness flow dispatch` prints. Pure functions; the runtime adapters, the clock and the context reading are parameters.
+import { createHash } from 'node:crypto'
 import { repoRow } from './flow-repos.mjs'
 import {
   EXECUTORS,
@@ -153,6 +154,25 @@ export function pickExecutor(flow, step, executors) {
 const named = (value) => (value && !/^[<—–-]/.test(value) ? value : null)
 
 /**
+ * The label of an account as the logs and the printed lines hold it (I-63). The id that a runtime gives for the account of a command-line worker is the address
+ * of its e-mail, and a log that is committed to a public repository would publish it: an address becomes the name the owner gave it in the ignored local profile
+ * file (`accounts`, `{ "<address>": "<label>" }`), else `account-` and the first eight digits of a hash of the address; any other id is a label already and
+ * stays. An older entry that holds an address reads as the same label, so the reuse rule still compares an old entry with a new one.
+ * @param {string | null | undefined} raw
+ * @param {Record<string, string>} [names]
+ * @returns {string | null}
+ */
+export function accountLabel(raw, names = {}) {
+  const text = typeof raw === 'string' ? raw.trim() : ''
+  if (!text) return null
+  if (!text.includes('@')) return text
+  const given = names?.[text] ?? names?.[text.toLowerCase()]
+  return typeof given === 'string' && given.trim() && !given.includes('@')
+    ? given.trim()
+    : `account-${createHash('sha256').update(text.toLowerCase()).digest('hex').slice(0, 8)}`
+}
+
+/**
  * The entries of a log with what a "step started" entry says of its worker: `{ kind, step, at, executor, reusedFrom, fallbackOf, reason, worker, account,
  * model }`. The executor line reads `- **Executor:** session, reused from step 3 · **Worker:** <id> · **Account:** <account> · **Model:** <model> ·
  * **Estimate:** …`, or `cli, the fallback of session: <reason> · …` for a worker on the next executor of the order (the flow-log template); a log written
@@ -279,7 +299,19 @@ const rankOf = (marker, profile) => {
  *   orchestrator runs on, as the executor's `account` means read it (null: not read); `now` is `YYYY-MM-DD HH:MM`.
  * @returns {{ reuse: boolean, reasons: string[], keptModel: string | null }} the reasons why not, or why it is warm.
  */
-export function decideReuse({ flow, step, executor, kind, worker, context, account = null, now, profile, facts }) {
+export function decideReuse({
+  flow,
+  step,
+  executor,
+  kind,
+  worker,
+  context,
+  account = null,
+  accountNames = {},
+  now,
+  profile,
+  facts
+}) {
   const settings = flow.settings
   const limits = { ...REUSE_LIMITS, ...(settings.reuseLimits ?? {}) }
   const cacheMinutes = limits.cacheMinutes ?? executor.cacheMinutes ?? 0
@@ -301,8 +333,10 @@ export function decideReuse({ flow, step, executor, kind, worker, context, accou
   else {
     if (previous.repo !== step.repo) failed.push(`another repository (${previous.repo}, then ${step.repo})`)
     else warm.push('the same repository')
-    if (worker.account && account) {
-      if (worker.account !== account) failed.push(`another account (${worker.account}, then ${account})`)
+    const logged = accountLabel(worker.account, accountNames)
+    const current = accountLabel(account, accountNames)
+    if (logged && current) {
+      if (logged !== current) failed.push(`another account (${logged}, then ${current})`)
       else warm.push('the same account')
     }
     const why = related(previous, step, facts)
@@ -472,7 +506,8 @@ export function dispatchStep({
   runtimes,
   logText,
   context = null,
-  account = null,
+  account: accountId = null,
+  accountNames = {},
   now,
   facts,
   harness,
@@ -480,6 +515,7 @@ export function dispatchStep({
   orchestrator = null,
   byWaves = false
 }) {
+  const account = accountLabel(accountId, accountNames)
   const { runtime, executors } = runtimeExecutors(profile, runtimes)
   const picked = pickStepExecutor({ flow, step, executors, repoPaths })
   // A step narrowed to a unit (`narrowStep`) carries its id in `unit`; the worker is that of the step the unit belongs to
@@ -493,6 +529,7 @@ export function dispatchStep({
     worker,
     context,
     account,
+    accountNames,
     now,
     profile,
     facts

@@ -22,6 +22,7 @@ import {
   wavesSettings,
   wavesView
 } from './flow-waves.mjs'
+import { localProfile } from './flow-usage-check.mjs'
 import { hintLines, mapLine, modeLine, startLines, unitLines } from './flow-waves-command.mjs'
 import { wantsWavesBlock, wavesBlock, WAVES_START, withSettings, withWavesBlock } from './flow-waves-map.mjs'
 import { RUN_MODES } from './flow-waves-settings.mjs'
@@ -386,6 +387,7 @@ export function flowCommand({ words, flags = {}, root, profile, git, lockOf, tem
       logText,
       context,
       account: typeof flags.account === 'string' && flags.account.trim() ? flags.account.trim() : null,
+      accountNames: localProfile(root).accounts ?? {},
       now: flags.at ?? now ?? logTime(),
       facts,
       harness: `node ${inFramework(profile, 'tools/harness.mjs')}`,

@@ -258,6 +258,20 @@ function unitFieldProblems(expected, flow, heading, body, stepId, facts) {
       ]
 }
 
+// The date from which the `Account:` of an entry must be a label and not an address (I-63): the entries of the logs before it are the owner's to keep or to change,
+// so the check leaves them as they are and refuses only an address in an entry written from this day on
+export const ACCOUNT_LABEL_FROM = '2026-12-27'
+
+// The `Account:` of a "step started" entry holds a label, never an address: a log is committed, and a public repository would publish the address
+function accountFieldProblems(expected, heading, body) {
+  const account = entryField(body, 'Account')
+  const day = heading.match(/^### (\d{4}-\d{2}-\d{2}) /)?.[1]
+  if (account === null || !account.includes('@') || !day || day < ACCOUNT_LABEL_FROM) return []
+  return [
+    `${expected}: the entry "${heading.slice(4, 60)}" names the account by an address: write a label (\`accounts\` of harness-profile.local.json gives one; \`harness flow dispatch\` prints it)`
+  ]
+}
+
 // The `Run:` and `Workers:` of a "running" entry (the flow-log template): how the orchestrator runs the flow
 function runningFieldProblems(expected, heading, body) {
   const problems = []
@@ -304,6 +318,7 @@ function logProblems(flow, logText, facts) {
   const ids = new Set(flow.steps.map((step) => step.id))
   for (const heading of logHeadings(logText)) {
     const entry = heading.match(ENTRY_HEADING)
+    problems.push(...accountFieldProblems(expected, heading, entryBody(logText, heading)))
     if (!entry) {
       problems.push(
         `${expected}: the entry "${heading.slice(4, 60)}" does not read "### YYYY-MM-DD HH:MM — running | step <#> started | step <#> ended: <status> | decision <D0-D4>: <question> | handoff: <why> | stop: <why>"`
