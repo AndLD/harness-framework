@@ -347,3 +347,19 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-26 16:18 — step 13a started
 - **Executor:** session, reused from step 13 · **Worker:** local_6aba77c4-b3b0-4a35-97f1-2c86c95c73cf · **Account:** the same as step 13 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 6 SP, 5-hour 10.8%, weekly 1.5% · **Start:** warm
 - **Usage before:** 5-hour 66% (resets 2026-12-26T15:30:00Z) · weekly 57% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-26 16:40 — step 13a ended: done
+- **Usage after:** 5-hour 80% (resets 2026-12-26T15:30:00Z) · weekly 59% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +14%, weekly +2%, with the orchestrator's own work; estimated 5-hour 10.8%, weekly 1.5% · **Pull requests merged:** #333 to #337 · **Ids done:** I-59, I-60, I-61, I-62, I-63 · **Worker:** the session of step 13, context 48% after the step
+- **Report:** each fix has a test. `pre-push` now refuses a task's branch whose commits lack the `Plan:` line. The account is logged by a label. No pull request was held for a person's approval.
+
+### 2026-12-26 16:40 — decision D2: the form of the off-plan check (I-61)
+- **Options:** (a) as it is, with the new refusal at the push; (b) the check fails only the pull request that has the gap, and the integration branch.
+- **Own analysis** (part of the worker's recommendation was in the notice and read before this): (a). The slip is now stopped where it is made, and the check stays the net behind it; (b) changes what a check means just before a version, for a case that the push now refuses. A merge from a machine without the hooks can still block the others until a record merges.
+- **Worker's recommendation:** decide it before the next flow with cheap workers.
+- **Choice:** (a) for `0.7.0` · **Decided by:** the orchestrator (seamless mode), for review later. The cutoff of the check of I-63 (entries from 2026-12-27) is accepted as D1.
+
+### 2026-12-26 16:40 — stop: waits for the owner
+- **Digest:** 7.3 and the five defects after it are done and merged. The cut of `0.7.0-dev.1` (step 13b) is next.
+- **Usage:** as above; the gate says GO (80% + 4.1%), close to the threshold of 85%.
+- **Next:** step 13b with a fresh worker: the last one is over the context limit for reuse, and the app starts a new session only on a turn of the owner. It is proposed as a card. The command line is not used to get around that refusal.
+- **Also waits for the owner, blocks nothing:** the account's address in the older logs; the default number of workers (step 14).
