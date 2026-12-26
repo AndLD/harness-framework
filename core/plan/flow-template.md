@@ -27,7 +27,8 @@ The orchestrator reads this block (the procedure `run-flow`); a setting left out
   "reuseLimits": { "context": 40, "steps": 3 },
   "orchestratorLimits": { "context": 50 },
   "commits": "per-step",
-  "workers": 1,
+  "run": "steps",
+  "waves": { "rolling": false, "workers": 3, "pins": {} },
   "commands": "any",
   "usage": {
     "subscription": "local",
@@ -58,7 +59,7 @@ Rules (the plan method, section 10; delete this comment in a real flow):
 - "Stops for": a level (`D2`) or a named reason (`owner review`) at which the orchestrator stops at this step whatever the mode, or —.
 - "Executor" and "Model" may be overridden per step in the scope's cell: `(executor: manual)` (`session`, `cli`, `subagent` or `manual`; the order of the executors and its fallbacks are in the runtime contract). `harness flow dispatch <n> <step>` says how the executor hands the step to a worker,
   and whether the previous step's worker continues it (`reuse: auto` within `reuseLimits`). `orchestratorLimits.context` is the orchestrator's own limit, in percent of its window: at it the orchestrator writes a handoff entry and continues in a new session (the procedure `run-flow`, step 9).
-- `workers` is the limit of steps that run at the same time (1: one after another). Above 1, every step whose `Needs` are ✅ starts, up to the limit, except two whose tasks or issues share an area; a `cut`, a `consumer-take` and a `decision` step run alone (the procedure `run-flow`, "Several steps at once"). Start near 3.
+- `run` is the mode: `steps` (one after another) or `waves` (tasks and steps side by side, up to `waves.workers`; strict unless `waves.rolling`). By waves the map is a generated block of this file, steered by `Needs` and `waves.pins`; units whose `Touches:` share an area never run together, a unit without `Touches:` runs alone, and a `cut`, a `consumer-take` and a `decision` run alone (the procedure `run-flow`, "Waves").
 - One repository: this template has no Repo column, and every step runs in the flow's home repository. To drive a step in another repository (a consumer taking a version), add a
   `Repo` column after `Kind` (the alias of the repository, `home` for the flow's own), and add a row for the alias to the settings, next to the others:
   `"repos": { "app": { "remote": "<owner>/<name>", "role": "consumer", "kinds": ["consumer-take"] } }`. The folder of `app` on this machine goes in the ignored `harness-profile.local.json`
