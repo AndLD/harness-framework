@@ -148,6 +148,7 @@
       "hook-adoption": "logic-optional",
       "plan-write": "logic-optional",
       "settings-audit": "logic-optional",
+      "worktree-holds": "logic-optional",
       "managed-blocks": "logic-optional",
       "scaffold-files": "logic-optional"
     },

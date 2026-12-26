@@ -244,6 +244,22 @@ export const runtimeChecks = [
     }
   },
   {
+    name: 'worktree holds: which working copies an idle session still holds, with a reason, and an honest unknown',
+    run: async (context) => {
+      const entry = context.manifest.roles['worktree-holds']
+      if (!entry) {
+        throw new Skip('the worktree-holds role is empty: `harness worktree clear` checks running processes only')
+      }
+      const { modules } = await context.adapter()
+      const holds = modules[entry.module][entry.export](context.profile())
+      assert.equal(typeof holds.means, 'string')
+      assert.ok(holds.means.trim())
+      const answer = holds.held({ folders: ['/nonexistent/worktree-holds-probe'], roots: { apps: [], projects: [] } })
+      assert.ok(Array.isArray(answer.holds), '`held({ folders })` returns `{ holds: [...] }`')
+      assert.equal(answer.holds.length, 0, 'a folder that no session names is not held')
+    }
+  },
+  {
     name: 'plan write: on, off and state of the permission to write the plan, by the file it returns',
     run: async (context) => {
       const entry = context.manifest.roles['plan-write']
