@@ -119,6 +119,11 @@ test('a consumer-take step names the repository and its path; a triage-fix step 
   assert.doesNotMatch(prompt('2').prompt, /which is not the flow's home repository/)
   assert.match(prompt('4').prompt, /Triage the open reports[\s\S]*- I-1\n[\s\S]*Claim each task/)
   assert.match(prompt('5').prompt, /This step is a decision, not a build\. Change no file/)
+  // Each commit message carries the Plan line, the claim's too, since a squash keeps the messages and not the body of the pull request (I-61)
+  assert.match(
+    prompt('4').prompt,
+    /Every commit message of a task carries the line `Plan: <task id>`, the claim's empty commit too/
+  )
 })
 
 test('a custom step carries its own text, between the header and the standard endings, and only its own section', () => {

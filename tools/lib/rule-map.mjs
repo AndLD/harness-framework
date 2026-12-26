@@ -18,7 +18,12 @@ export const GIT_HOOK_RULES = Object.freeze([
   },
   { rule: 'agent.branch-first', when: 'local', by: '`pre-commit` refuses a commit on a protected branch' },
   { rule: 'git.protection', when: 'local', by: '`pre-push` refuses a push to a protected branch' },
-  { rule: 'git.retention', when: 'local', by: '`pre-push` refuses the deletion of a remote branch' }
+  { rule: 'git.retention', when: 'local', by: '`pre-push` refuses the deletion of a remote branch' },
+  {
+    rule: 'git.commit-format',
+    when: 'local',
+    by: "`pre-push` refuses a push of a task's branch (`<type>/<id>-<slug>`) whose commits lack the `Plan: <id>` line"
+  }
 ])
 
 // The security rules of core rest on the probes of the security review (core/reviews/security/probes/), which a review runs in every project; each entry names them
