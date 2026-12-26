@@ -169,3 +169,67 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Digest:** done: step 7, and with it every task of Phase 8. The owner reviews sections 3.5 to 3.7 of `core/method/method.md` ("Stops for: owner review"). One point for the review: 3.5 does not say that code with only an outside call needs only the case that fits it.
 - **Usage:** as in the step above.
 - **Next:** on the owner's word: close Phase 8 (`finish-phase`), then step 11 (7.1, C3), which stops for the owner too.
+
+### 2026-12-26 00:33 — running
+- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account nil10035@gmail.com, as before; its context is 20% after a compaction · **Mode:** seamless · **Steps:** 11, which stops for the owner's review
+- **Usage:** 5-hour 54% (resets 2026-12-26T00:30:00Z) · weekly 25% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-26 00:33 — decision D3: are sections 3.5 to 3.7 of the method accepted
+- **Options:** (a) as they are; (b) with a sentence in 3.5 that only the cases that fit the code apply; (c) sent back.
+- **Own analysis:** (b): without it, code with only an outside call seems to need all four cases.
+- **Worker's recommendation:** none on this point.
+- **Choice:** (b) · **Decided by:** the owner ("Approve with sentence").
+
+### 2026-12-26 00:33 — decision D1: who adds the sentence, and when
+- **Options:** (a) before step 11, which then waits for it; (b) beside step 11, by the worker of step 7.
+- **Own analysis:** (b): the app starts a session only on a turn of the owner, which this is, and the two touch different sections. The worker of step 7 (local_5cb74f9d-be43-48f4-9ba0-b15f4a4b4f56) adds the sentence and closes Phase 8 on `docs/phase-8-close`; both workers were told to stay out of the other's section. The usage of step 11 therefore includes this work.
+- **Worker's recommendation:** none.
+- **Choice:** (b) · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-26 00:33 — step 11 started
+- **Executor:** session · **Worker:** local_883eca7a-800f-475b-8f2b-b96063b58cf1 · **Account:** nil10035@gmail.com · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 12%, weekly 1.8% · **Start:** cold
+- **Usage before:** 5-hour 54% (resets 2026-12-26T00:30:00Z) · weekly 25% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-26 00:42 — step 11 ended: partial
+- **Usage after:** 5-hour 67% (resets 2026-12-26T00:30:00Z) · weekly 26% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +13%, weekly +1%, with the orchestrator's own work and #319; estimated 5-hour 12%, weekly 1.8% · **Pull requests merged:** #319 (the owner's sentence in 3.5; Phase 8 closed) · **Ids done:** none; 7.1 is built in #318 · **Worker:** local_883eca7a-800f-475b-8f2b-b96063b58cf1, context 14% after the step
+- **Report:** the rules of parallel steps, with the setting `workers` (default 1). #318 is open without auto-merge, because it changes the meaning of method section 7, which is the owner's. No deviation; the app's auto mode refused the CI monitor.
+
+### 2026-12-26 00:42 — decision D3: the new meaning of method section 7 (#318)
+- **Options:** (a) as written; (b) with the reason in "Integration" corrected; (c) sent back.
+- **Own analysis** (the note of the worker's end showed its recommendations, so they had been seen): (b). "Integration" says the order holds "because a task starts only when the tasks it needs have merged", but the entry file (`agent.stack`) lets a task start from the open branch of the one it needs. "Because a task merges only after the tasks it needs" is true in both cases. The rest agrees with the entry file, and with a limit of 1 a flow runs as before.
+- **Worker's recommendation:** (a).
+- **Choice:** open; a core rule is the owner's in any mode.
+
+### 2026-12-26 00:42 — stop: waits for the owner
+- **Digest:** done: step 7 with the owner's sentence, Phase 8 closed; step 11 is built. The owner reviews the rules of parallel steps ("Stops for: owner review") and decides on #318.
+- **Usage:** as in the step above.
+- **Next:** on the owner's word: the worker of step 11 corrects the sentence if asked and merges #318, then step 12 (7.2).
+
+### 2026-12-26 01:46 — decision D3: #318 is reworked to rolling waves
+- **Options:** (a) merge #318 with one sentence corrected; (b) rows of units kept by hand, with a barrier between them; (c) rolling waves: units are tasks or steps, the map is generated, a free worker takes the next ready unit.
+- **Own analysis:** (c), and the pick of the entry before, (a) with a correction, is withdrawn: the owner asked for a comparison with waves that run in practice, and it showed two faults of #318 (the log of Phase 7 has them).
+- **Worker's recommendation:** (a), given before the comparison.
+- **Choice:** (c) · **Decided by:** the owner ("Rework to rolling waves"). The new text of method section 7 stays the owner's to approve in #318.
+
+### 2026-12-26 01:46 — decision D2: the steps of the rework
+- **Options:** (a) all of it in 7.1 and 7.2; (b) two tasks more: 7.4, the generated map and its command, and 7.5, the clearing of working copies.
+- **Own analysis:** (b): each is one session and has a proof of its own. Steps 12a and 12b hold them, before the trial (step 13), which now compares rolling and strict waves. Phase 7 goes from 8 to 14 SP, `0.7.0` with it.
+- **Worker's recommendation:** none.
+- **Choice:** (b) · **Decided by:** the owner approved the scope and its size; the split is the orchestrator's (seamless mode).
+
+### 2026-12-26 01:50 — stop: usage
+- **Digest:** the plan of Phase 7 is changed; the rework of 7.1 is ready to start and no worker runs.
+- **Usage:** 5-hour 81% (resets 2026-12-26T00:30:00Z) · weekly 28% (resets 2026-12-27T21:00:00Z); the gate says WAIT for the 5-hour window.
+- **Next:** after the reset (02:30 local time), the worker of step 11 (local_883eca7a-800f-475b-8f2b-b96063b58cf1, which built #318) goes on with it: the first version is its work, and the rework starts from there.
+
+### 2026-12-26 01:55 — decision D3: strict waves are the default, rolling is a choice
+- **Options:** (a) rolling by default; (b) strict by default.
+- **Own analysis:** (a), for the time that workers stand idle; (b) is easier to follow, and a flow can switch rolling on. The trial (7.3) measures both.
+- **Worker's recommendation:** none.
+- **Choice:** (b) · **Decided by:** the owner.
+
+### 2026-12-26 01:55 — decision D3: the flow has a consumer, which takes `0.7.0`
+- **Options:** (a) no take, as decided on 2026-12-24; (b) a step that takes the final version; (c) a take of `0.7.0-dev.1` too, before the final cut.
+- **Own analysis:** (b), step 16: the owner asked for one step; (c) would find a blocker before the final tag, but costs that project two updates.
+- **Worker's recommendation:** none.
+- **Choice:** (b), the repository `AndLD/quaerentor-flow` · **Decided by:** the owner named the repository and the step; the version is the orchestrator's (seamless mode).
