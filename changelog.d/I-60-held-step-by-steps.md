@@ -1,0 +1,1 @@
+Fixed: by steps, `harness flow next`, `status` and `dispatch` read a step that holds a unit waiting for the owner (the newest decision entry that names it) as ⏸, as the tools by waves do, so that a worker is no longer started on it; one function (`waitingUnits`) reads the held units for both.

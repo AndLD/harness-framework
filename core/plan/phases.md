@@ -19,7 +19,7 @@ A phase folder holds:
 | File | Content |
 | ---- | ------- |
 | `README.md` | the **phase index**: the parts of the table below, with the task table generated from the task files |
-| `<id>.md` | one **task**: its title (`# <id> — <title>`), a status line (`**Status:**`, `**Agent:**`, `**Size:**`, optional `**Needs:**` and `**Log:**`) and its description, from the [task template](./task-template.md) |
+| `<id>.md` | one **task**: its title (`# <id> — <title>`), a status line (`**Status:**`, `**Agent:**`, `**Size:**`, optional `**Needs:**`, `**Touches:**` and `**Log:**`) and its description, from the [task template](./task-template.md) |
 | `<id>.log.md` | the task's append-only log (the [task-log template](./task-log-template.md)), kept beside the task and separate from it, since a log is several times its task and most readers need only the task |
 | `log.md` | the phase's work log, for what concerns the whole phase only (decisions, pauses, the close of the phase) |
 

@@ -20,7 +20,13 @@ import {
   readingText,
   resolveSubscription,
   runtimeUsage,
+  sampleIntervals,
+  sampleKey,
+  sampleProblems,
+  sharedWith,
   stepDelta,
+  sumEstimates,
+  timeOf,
   usageProblems
 } from './flow-usage.mjs'
 
@@ -348,4 +354,49 @@ test('what a step used is the difference of its end sample from its start sample
     ...at('2026-11-05T11:00:00Z', 31, 6)
   })
   assert.equal(stepDelta([start], other), null)
+})
+
+// Units that run side by side (task 7.2)
+test('the estimates of several units add up, and an estimate that is not known adds nothing', () => {
+  const one = { known: true, unit: 'percent', fiveHour: 3.5, weekly: 1, model: 'sonnet', source: 'default' }
+  const two = { known: true, unit: 'percent', fiveHour: 2, weekly: 0.5, model: 'haiku', source: 'default' }
+  const sum = sumEstimates([one, two])
+  assert.deepEqual([sum.fiveHour, sum.weekly, sum.model, sum.unknown], [5.5, 1.5, 'sonnet + haiku', 0])
+  assert.equal(sumEstimates([one, { known: false, why: 'x' }]).unknown, 1)
+  assert.equal(sumEstimates([{ known: false, why: 'x' }]).known, false)
+  const money = sumEstimates([
+    { known: true, unit: 'usd', usd: 1.25, model: 'm' },
+    { known: true, unit: 'usd', usd: 0.5, model: 'm' }
+  ])
+  assert.equal(money.usd, 1.75)
+})
+
+test('a step end is measured against the start of its own unit, and a window that other units shared is its own no longer', () => {
+  const at = (minute) => `2026-12-26T10:${String(minute).padStart(2, '0')}:00Z`
+  const sample = (event, unit, minute, percent) =>
+    makeSample({
+      at: at(minute),
+      flow: 1,
+      event,
+      step: { id: '1', kind: 'tasks', sp: 2 },
+      unit,
+      reading: { fiveHour: { percent, resetsAt: '2026-12-26T20:00:00Z' } }
+    })
+  const lone = [sample('step-start', '1.1', 0, 10), sample('step-start', '1.2', 1, 11)]
+  assert.equal(lone[0].unit, '1.1')
+  // 1.2 runs inside 1.1: neither is measured alone
+  assert.deepEqual(stepDelta(lone, sample('step-end', '1.1', 30, 30)), { cut: [], shared: ['1/1/1.2'] })
+  const after = [
+    ...lone,
+    sample('step-end', '1.1', 30, 30),
+    sample('step-end', '1.2', 40, 35),
+    sample('step-start', '1.3', 50, 36)
+  ]
+  assert.deepEqual(stepDelta(after, sample('step-end', '1.3', 55, 40)), { cut: [], fiveHour: 4 })
+  assert.deepEqual(sampleProblems({ ...lone[0], unit: '' }), [
+    'unit must name the task or issue of the step that a unit event measures'
+  ])
+  assert.deepEqual(sharedWith(sampleIntervals(after), '1/1/1.3', timeOf(at(50)), timeOf(at(55))), [])
+  assert.equal(sampleKey({ flow: 1, step: '1', unit: '1.3' }), '1/1/1.3')
+  assert.equal(sampleKey({ flow: 1, step: '1' }), '1/1/')
 })

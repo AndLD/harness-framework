@@ -21,7 +21,7 @@ const titleOf = (cell) => {
 }
 
 /**
- * The phases of the plan from their files: `{ number, file, status, order, tasks: [{ id, title, status }] }`; `order` is the `Execution order` line of
+ * The phases of the plan from their files: `{ number, file, status, order, tasks: [{ id, title, status, agent?, points?, needs?, touches? }] }`; `order` is the `Execution order` line of
  * the file (`null` when it has none), and `points` says that the line sends the reader to the plan index.
  * @param {{ file: string, text: string, tasks?: { id: string, title: string, status: string }[] }[]} files
  */
@@ -31,7 +31,17 @@ export function readPhases(files) {
       const order = text.match(/^\*\*Execution order:\*\*\s*(.*)$/m)?.[1] ?? null
       // A phase kept as a folder brings its tasks from the task files; a phase file has them as the rows of its table
       const tasks =
-        given?.map((task) => ({ id: task.id, title: shorten(task.title ?? ''), status: task.status ?? '⬜' })) ??
+        given?.map((task) => ({
+          id: task.id,
+          title: shorten(task.title ?? ''),
+          status: task.status ?? '⬜',
+          // What a flow that runs by waves reads of a task (task 7.2): its marker and size, the tasks it needs and the areas it touches, where its file says them
+          ...Object.fromEntries(
+            ['agent', 'points', 'needs', 'touches', 'file']
+              .filter((key) => task[key] != null)
+              .map((key) => [key, task[key]])
+          )
+        })) ??
         text.split('\n').flatMap((line) => {
           const row = line.match(ROW)
           return row ? [{ id: row[1], title: titleOf(row[2]), status: row[3] }] : []

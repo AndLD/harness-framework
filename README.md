@@ -117,7 +117,7 @@ The checks and the project tools read every value from the profile file:
 | `check product-knowledge` | The register of open items, the glossary, and no stack term, plan reference or code path in the product knowledge (`productKnowledge`). |
 | `plan log <phase> [ref]` | The implementation log of a phase, from the `Plan:` lines of the squash commits. |
 | `release [--dev] [--dry-run]`, `release notes <version>` | On a `release/<x.y.z>` or `hotfix/<x.y.z>` branch, the versions of `release.versionFiles` and the changelog section; with `--dev` only the next development version `<x.y.z>-dev.<n>` (the changelog stays), which is tagged before the final tag so that a project can sync it and run its checks; the notes of one version for the host's release. With `release.migrations` in the profile file, a release, a development version included, is refused without the migration note of its version (a stub is written when it is missing), which the command fills with the areas the version touched and, for a final version, links from the changelog. |
-| `ci changes <base> <head>` | Whether a change needs the code checks: not when every changed path is documentation (`checks.documentationPaths`, every Markdown file by default). In doubt it says it does. CI and the push gate use the same rule. |
+| `ci changes <base> <head>` | Whether a change needs the code checks: not when every changed path is documentation (`checks.documentationPaths`, every Markdown file and the flows' `usage.jsonl` by default). In doubt it says it does. CI and the push gate use the same rule. |
 
 ## Taking a version
 

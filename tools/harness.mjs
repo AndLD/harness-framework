@@ -23,7 +23,7 @@
 //                                                                 layers, links, paths, core, plan, flows, changelog, probes, product-knowledge
 //   harness check all [--verbose]                                             every check, then the project's own (`checks.project`)
 //   harness plan summary [--check]                                write (or compare) the summary of the plan index
-//   harness flow check | status <n> | next <n> | prompt <n> <step>   the flows of the plan (the procedure run-flow): check them (`check flows`), recompute the state of
+//   harness flow check | status <n> | next <n> | waves <n> [--switch waves|steps] [--rolling on|off] [the reading flags of gate] | prompt <n> <step> [--unit <id>]   the flows of the plan (the procedure run-flow): check them (`check flows`), recompute the state of
 //     | dispatch <n> <step> [--context <percent>] [--account <id>] [--at <time>]     a flow's steps from the repository, print its next step with its prompt, the prompt of a step, or
 //                                                                 how to hand a step to a worker: its executor, a fresh or the previous worker (reuse), the means
 //     | audit <n> [--orchestrator <id>[,<id>]] [--top <n>] [--json]   where the tokens of a flow went, by tool, command, step and session, from the runtime's transcripts
@@ -44,13 +44,14 @@
 //   harness coverage check-changed [--skip-missing] <base> [<package>...]   the files changed since <base> meet the coverage gate
 //   harness coverage merge <artifacts> [--out <dir>] [<package>...]         merge the coverage shards of CI and hold the total to the gate
 //   harness coverage summarize [--skip-missing] [<package>...]              write the neutral summary of the last local run of a package (a tool that does not write it)
+//   harness worktree clear <folder>... [--dry-run]                remove the linked working copies named, each only when every check passes (not main, not locked, held by no process or idle session, nothing uncommitted or unpushed)
 //   harness branch update [--previous <branch>]                   bring the integration branch into the branch of a stacked task after the squash merge of the one under it
 //   harness host protect [--repo <owner/name>]                    set the protection of the production and the integration branch on the host
 //   harness adapter test <path> [--only <pattern>]                run the conformance suite of its axis on the adapter folder at <path>
 // `--root <dir>` runs on another project (default: the Git top level of the working directory).
 import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ciChanges } from './lib/changes.mjs'
 import { release, releaseNotes } from './lib/changelog.mjs'
@@ -60,6 +61,7 @@ import { CHECKS, checkAll, report, runCheck } from './lib/checks.mjs'
 import { checkChanged, mergeShards, summarizePackages } from './lib/coverage.mjs'
 import { flowCommand } from './lib/flow-command.mjs'
 import { ADAPTER_RUNTIMES } from './lib/runtimes.mjs'
+import { clearWorktrees, runtimeHolds } from './lib/worktree-clear.mjs'
 import { guardCommit, guardPush } from './lib/git-guards.mjs'
 import { adopt } from './lib/adopt.mjs'
 import { init } from './lib/init.mjs'
@@ -102,12 +104,12 @@ const USAGE = `usage: harness <command>
   review measure
   check <${Object.keys(CHECKS).join('|')}|all> [--verbose]
   plan summary [--check]
-  flow check | status <n> | next <n> | prompt <n> <step> | dispatch <n> <step> [--context <percent>] [--account <id>] [--at <time>] [--brief]
+  flow check | status <n> | next <n> | prompt <n> <step> [--unit <id>] | dispatch <n> <step> [--unit <id>] [--context <percent>] [--account <id>] [--at <time>] [--brief]
   flow audit <n> [--orchestrator <id>[,<id>]] [--top <n>] [--json]
   flow report-check <file>
   flow calibrate [--min <n>] [--subscription <id>]
-  flow estimate <n> [--plan <name>] | gate <n> <step> [--five-hour <pct>[@<reset>]] [--weekly <pct>[@<reset>]] [--cost <usd>] [--plan <name>] [--at <time>]
-  flow sample <n> <flow-start|step-start|step-end|flow-end> [<step>] [the reading flags] [--tokens <n>] [--model <name>] [--start cold|warm]
+  flow estimate <n> [--plan <name>] | gate <n> <step> [--unit <id>] [--five-hour <pct>[@<reset>]] [--weekly <pct>[@<reset>]] [--cost <usd>] [--plan <name>] [--at <time>]
+  flow sample <n> <flow-start|step-start|step-end|flow-end> [<step>] [--unit <id>] [the reading flags] [--tokens <n>] [--model <name>] [--start cold|warm]
   plan-write on|off|state [--folders <a,b>] [--scope project|local|user]
   plan split <phase>
   plan promote <B-n> --phase <n> [--agent <marker>] [--size <n>] --approved
@@ -121,11 +123,16 @@ const USAGE = `usage: harness <command>
   coverage check-changed [--skip-missing] <base> [<package>...]
   coverage merge <artifacts> [--out <dir>] [<package>...]
   coverage summarize [--skip-missing] [<package>...]
+  worktree clear <folder>... [--dry-run]
   branch update [--previous <branch>]
   host protect [--repo <owner/name>]
   adapter test <path> [--only <pattern>]`
 
 const FLAGS_WITH_VALUE = new Set([
+  '--switch',
+  '--run',
+  '--workers',
+  '--unit',
   '--range',
   '--from',
   '--to',
@@ -169,6 +176,8 @@ const FLAGS_WITH_VALUE = new Set([
 // Flags that may be given several times; their values are collected in a list
 const REPEATED_FLAGS = new Set(['--set'])
 const BOOLEAN_FLAGS = new Set([
+  '--rolling',
+  '--strict',
   '--audit',
   '--local',
   '--check',
@@ -316,7 +325,9 @@ export async function run(argv, { out = console.log, err = console.error, input 
       out(
         Array.isArray(value)
           ? value.map((item) => (typeof item === 'string' ? item : JSON.stringify(item))).join('\n')
-          : value
+          : value !== null && typeof value === 'object'
+            ? JSON.stringify(value)
+            : value
       )
       return 0
     }
@@ -399,7 +410,7 @@ export async function run(argv, { out = console.log, err = console.error, input 
     if (words[0] === 'guard' && words.length === 2 && ['pre-commit', 'pre-push'].includes(words[1])) {
       const profile = loadProfile(root)
       const { code, message } =
-        words[1] === 'pre-commit' ? guardCommit({ root, profile }) : guardPush({ stdin: readStdin(), profile })
+        words[1] === 'pre-commit' ? guardCommit({ root, profile }) : guardPush({ stdin: readStdin(), profile, root })
       if (message) {
         err(message)
       }
@@ -453,13 +464,31 @@ export async function run(argv, { out = console.log, err = console.error, input 
       problems.forEach((line) => err(line))
       return code
     }
+    if (words[0] === 'worktree' && words[1] === 'clear') {
+      const profile = loadProfile(root)
+      const { lines, code } = clearWorktrees({
+        root,
+        profile,
+        names: words.slice(2),
+        dryRun: flags.dryRun,
+        idle: runtimeHolds(profile, ADAPTER_RUNTIMES)
+      })
+      lines.forEach((line) => (code === 0 ? out(line) : err(line)))
+      return code
+    }
     if (command === 'branch update') {
-      const { branches } = loadProfile(root)
+      const profile = loadProfile(root)
+      const { branches } = profile
       const { code, messages, problems } = updateBranch({
         root,
         integration: branches.integration,
         production: branches.production,
-        previous: flags.previous
+        previous: flags.previous,
+        // The pages that the plan summary writes are output of the merge: a conflict in them is not for a person, and they are written again before the commit
+        regenerate:
+          profile.paths.planIndex && existsSync(join(root, profile.paths.planIndex))
+            ? () => planSummary({ root, profile })
+            : undefined
       })
       messages.forEach((line) => out(line))
       problems.forEach((line) => err(line))

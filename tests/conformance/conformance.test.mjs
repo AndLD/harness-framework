@@ -331,6 +331,24 @@ test('a transcripts role whose parse or locate does not meet the contract fails 
   assert.deepEqual(failedNames(await runSuite({ dir, only: /^transcripts/ })), [])
 })
 
+test('the stack presets fill the property-testing role with a library, and a stack without it still conforms', async () => {
+  for (const name of ['node-ts', 'python']) {
+    const manifest = JSON.parse(readFileSync(join(adapterDir('stack', name), 'manifest.json'), 'utf8'))
+    assert.match(
+      manifest.roles['property-testing'].fills,
+      /seed|derandomize/,
+      `${name} names its library and how a test fixes the seed`
+    )
+  }
+  const without = broken('stack', 'node-ts', {
+    'manifest.json': json((manifest) => {
+      delete manifest.roles['property-testing']
+      return manifest
+    })
+  })
+  assert.deepEqual(failedNames(await runSuite({ dir: without })), [])
+})
+
 test('the stack presets fill the quiet-commands role; a stack whose quiet variant is the plain command or is missing fails its check, and one without the role skips it', async () => {
   for (const name of ['node-ts', 'python']) {
     const manifest = JSON.parse(readFileSync(join(adapterDir('stack', name), 'manifest.json'), 'utf8'))

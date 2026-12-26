@@ -590,7 +590,8 @@ only links, and the harness documents name scripts and files in plain text: toda
 The harness review checked this by hand (M9).
 
 `harness ci changes <base> <head>` decides whether a change is documentation only, from the patterns in `checks.documentationPaths` (default:
-every Markdown file). It prints the answer, and on the host writes it as a step output. When it is in doubt (a missing or all-zero base, a
+every Markdown file, and `usage.jsonl` of the flows folder, which the flows write). The documentation checks run on every change, in a job of their own that
+the aggregator waits for, so a change that skips the code jobs is still checked. It prints the answer, and on the host writes it as a step output. When it is in doubt (a missing or all-zero base, a
 failing diff) it answers "not documentation only", so the checks run. The CI template's `changes` job and the push gate call the same function,
 so CI and the local gate cannot disagree about what to skip.
 

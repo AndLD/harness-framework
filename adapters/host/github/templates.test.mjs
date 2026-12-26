@@ -57,8 +57,19 @@ test('the rendered workflows pass `harness check values`: no branch outside a tr
 
 test('the aggregator needs the jobs of the stack, and the template refuses a render without them', () => {
   const ci = renderWorkflow('ci.yml', profile, { jobs: ['static', 'tests'] })
-  assert.match(ci, /needs: \[changes, static, tests\]/)
+  assert.match(ci, /needs: \[changes, documentation, static, tests\]/)
   assert.throws(() => renderWorkflow('ci.yml', profile), /needs a value for "jobs"/)
+})
+
+test('the documentation checks are a job of their own that runs on every change, and the aggregator expects it to succeed', () => {
+  const ci = renderWorkflow('ci.yml', profile, { jobs: ['static'] })
+  const job = ci.match(/^ {2}documentation:\n([\s\S]*?)\n\n/m)?.[1] ?? ''
+  assert.match(job, /run: node .*harness\.mjs check all/)
+  assert.doesNotMatch(job, /^ {4}(needs|if):/m, 'not skipped with the code jobs')
+  assert.match(
+    ci,
+    /if \.key == "changes" or \.key == "documentation" or \$code == "true" then "success" else "skipped"/
+  )
 })
 
 test('the pull-request title check takes the commit types, and the release reads the version file of the profile', () => {

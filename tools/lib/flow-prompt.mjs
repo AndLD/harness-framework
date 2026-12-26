@@ -6,6 +6,7 @@ import { inFramework } from './lock.mjs'
 import { repoWords } from './flow-repos.mjs'
 import { stepIds } from './flow-status.mjs'
 import { REPORT_CAP } from './step-report.mjs'
+import { narrowStep, unitIdsOf } from './flow-waves.mjs'
 
 export const PROMPT_TEMPLATE = 'core/plan/flow-step-prompts.md'
 const WORD = /\{(\w+)\}/g
@@ -68,15 +69,26 @@ function idList(step, facts) {
 
 /**
  * The prompt of a step: `{ prompt, problems }`. `problems` names what stops a prompt from being rendered (an unknown step, a custom step without its text, a
- * template without a section); the prompt is then empty. `values` are the profile's words: `entryFile`, `integration`, `production`.
+ * template without a section, a unit the step does not have); the prompt is then empty. `values` are the profile's words: `entryFile`, `integration`, `production`.
+ * `unit` narrows the prompt of a `tasks` step to one of its tasks or issues (a flow that runs by waves, task 7.2).
  */
-export function renderPrompt({ flow, step: id, facts, template, values, repoPaths = {} }) {
-  const step = flow.steps.find((each) => each.id === id)
-  if (!step)
+export function renderPrompt({ flow, step: id, facts, template, values, repoPaths = {}, unit = null }) {
+  const whole = flow.steps.find((each) => each.id === id)
+  if (!whole)
     return {
       prompt: '',
       problems: [`flow ${flow.number} has no step ${id}; its steps are ${flow.steps.map((each) => each.id).join(', ')}`]
     }
+  const units = whole ? unitIdsOf(whole, facts) : null
+  if (whole && unit && !units?.includes(unit))
+    return {
+      prompt: '',
+      problems: [
+        `step ${id} has no unit ${unit}${units ? `; its units are ${units.join(', ')}` : ': it is one unit, a task or an issue is a unit only of a tasks step without a "Stops for"'}`
+      ]
+    }
+  // A prompt narrowed to one unit: the step as a step of that one task or issue (the plan's size and marker), so that nothing else of its scope is named
+  const step = unit ? narrowStep(whole, unit, facts) : whole
   const sections = promptSections(template)
   const own = step.kind === 'custom' ? customText(flow.text, step.id) : null
   const where = repoWords(step, flow.settings, repoPaths)
@@ -121,6 +133,8 @@ export function renderPrompt({ flow, step: id, facts, template, values, repoPath
     reportLines: REPORT_CAP.lines,
     reportCharacters: REPORT_CAP.characters,
     summaryLines: SUMMARY_LINES,
+    unit: unit ?? undefined,
+    unitOf: unit ? whole.scope.replace(/\s*\(executor:[^)]*\)/i, '').trim() : undefined,
     idList: step.kind === 'tasks' || step.kind === 'triage-fix' ? idList(step, facts) : ''
   }
   const parts = wanted.map((name) => fillWords(sections[name], words))

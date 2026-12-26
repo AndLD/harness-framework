@@ -2,6 +2,7 @@
 // key), whether the next step may start now given the use the account reports, and the samples a flow appends to `usage.jsonl` so the estimate can be measured
 // (task 5.7 calibrates it from them). Pure functions on texts and numbers; the runtime adapter's table, the clock and the file are parameters.
 import { stepModel } from './flow-executors.mjs'
+import { modelShares } from './flow-models.mjs'
 
 export const USAGE_FILE = 'usage.jsonl'
 /** What the gate multiplies an estimate by when the flow's `usage.safetyFactor` is left out: an estimate is a guess, and a step that runs over its estimate must still fit. */
@@ -132,15 +133,49 @@ export function estimateStep({ step, profile, usage, subscription }) {
     return { known: false, why: 'no subscription is known (set usage.subscription in harness-profile.local.json)' }
   const table = usage.subscriptions?.[subscription]
   if (!table) return { known: false, why: `the runtime's table has no subscription "${subscription}"` }
-  const model = modelFamily(stepModel(step, profile).text) ?? usage.defaultModel
-  const coefficient = model ? coefficientFor(table, model, step.kind) : null
-  if (!coefficient)
-    return { known: false, why: `the table of "${subscription}" has no coefficient for the model "${model ?? '—'}"` }
+  // A step built by marker is the sum over its models; any other step is one model for all of its SP
+  const shares = modelShares(step, profile) ?? [{ text: stepModel(step, profile).text, sp: step.sp }]
+  const priced = shares.map((share) => {
+    const model = modelFamily(share.text) ?? usage.defaultModel
+    return { model, sp: share.sp, coefficient: model ? coefficientFor(table, model, step.kind) : null }
+  })
+  const missing = priced.find((share) => !share.coefficient)
+  if (missing)
+    return {
+      known: false,
+      why: `the table of "${subscription}" has no coefficient for the model "${missing.model ?? '—'}"`
+    }
   if (!(step.sp > 0)) return { known: false, why: 'the step has no SP' }
-  const base = { known: true, unit: table.unit, model, source: coefficient.source }
+  const sum = (field) => priced.reduce((total, share) => total + share.sp * share.coefficient[field], 0)
+  const model = [...new Set(priced.map((share) => share.model))].join(' + ')
+  const source = priced.every((share) => share.coefficient.source === 'calibrated') ? 'calibrated' : 'default'
+  const base = { known: true, unit: table.unit, model, source }
   return table.unit === 'usd'
-    ? { ...base, usd: Math.round(step.sp * coefficient.usd * 100) / 100 }
-    : { ...base, fiveHour: round(step.sp * coefficient.fiveHour), weekly: round(step.sp * coefficient.weekly) }
+    ? { ...base, usd: Math.round(sum('usd') * 100) / 100 }
+    : { ...base, fiveHour: round(sum('fiveHour')), weekly: round(sum('weekly')) }
+}
+
+/**
+ * The estimates of several steps or units added up, for a gate that counts what runs too (task 7.2): `known` only when each is. The windows add, so does money;
+ * an estimate that is not known adds nothing and is listed in `unknown`, so that the gate says what it could not count.
+ */
+export function sumEstimates(estimates) {
+  const known = estimates.filter((estimate) => estimate.known)
+  if (!known.length) return { ...estimates[0], unknown: estimates.length }
+  const sum = (field) => round(known.reduce((total, estimate) => total + (estimate[field] ?? 0), 0))
+  const base = {
+    known: true,
+    unit: known[0].unit,
+    model: [...new Set(known.map((each) => each.model))].join(' + '),
+    source: known[0].source
+  }
+  return {
+    ...base,
+    ...(known[0].unit === 'usd'
+      ? { usd: Math.round(known.reduce((total, each) => total + each.usd, 0) * 100) / 100 }
+      : { fiveHour: sum('fiveHour'), weekly: sum('weekly') }),
+    unknown: estimates.length - known.length
+  }
 }
 
 /** The estimate as a line: `5-hour 24%, weekly 3.2%` or `$4.50`. */
@@ -358,7 +393,7 @@ export function flowEstimate({ flow, profile, usage, subscription }) {
 }
 
 /**
- * A sample of the use for `usage.jsonl`: `{ v, at, flow, event, step?, kind?, sp?, model?, start?, subscription?, tokens?, fiveHour?, weekly?, cost? }`.
+ * A sample of the use for `usage.jsonl`: `{ v, at, flow, event, step?, unit?, kind?, sp?, model?, start?, subscription?, tokens?, fiveHour?, weekly?, cost? }`.
  * Windows are `{ percent, resetsAt }`; `tokens` is what the runtime reports for the step when it does (null otherwise), `start` whether its worker started cold or warm.
  */
 export function makeSample({
@@ -366,6 +401,7 @@ export function makeSample({
   flow,
   event,
   step = null,
+  unit = null,
   reading = null,
   tokens = null,
   model = null,
@@ -374,6 +410,7 @@ export function makeSample({
 }) {
   const sample = { v: 1, at, flow, event }
   if (step) Object.assign(sample, { step: step.id, kind: step.kind, sp: step.sp })
+  if (step && unit) sample.unit = unit
   if (model) sample.model = model
   if (start) sample.start = start
   if (subscription) sample.subscription = subscription
@@ -392,6 +429,8 @@ export function sampleProblems(sample) {
   if (!Number.isInteger(sample.flow) || sample.flow < 1) problems.push('flow must be a flow number')
   if (!SAMPLE_EVENTS.includes(sample.event)) problems.push(`event must be one of ${SAMPLE_EVENTS.join(', ')}`)
   if (sample.event.startsWith?.('step') && !sample.step) problems.push('a step event names its step')
+  if (sample.unit !== undefined && !(typeof sample.unit === 'string' && sample.unit.trim()))
+    problems.push('unit must name the task or issue of the step that a unit event measures')
   if (sample.start !== undefined && !START_KINDS.includes(sample.start)) problems.push('start must be cold or warm')
   for (const window of WINDOWS) {
     const value = sample[window.id]
@@ -444,17 +483,53 @@ export function deltaBetween(start, end) {
   return delta
 }
 
+/** The key of a measured step or unit in the samples: its flow, its step and its unit (empty for a step run as a whole). */
+export const sampleKey = (sample) => `${sample.flow}/${sample.step}/${sample.unit ?? ''}`
+
 /**
- * What a step used: the difference between its "step-end" sample and the newest "step-start" sample of the same flow and step before it, per window.
- * @returns {{ fiveHour?: number, weekly?: number, usd?: number, cut: string[] } | null} null when there is no start sample
+ * The intervals the samples measure: each "step-start" with the "step-end" of the same flow, step and unit that closes it (the first after it), `{ key, from, to }`;
+ * `to` is null for a start that no end closes yet. Times are those of the samples, in milliseconds.
+ */
+export function sampleIntervals(samples) {
+  const open = new Map()
+  const intervals = []
+  for (const sample of samples) {
+    const key = sampleKey(sample)
+    if (sample.event === 'step-start') {
+      if (open.has(key)) intervals.push({ key, from: open.get(key), to: null })
+      open.set(key, timeOf(sample.at))
+    } else if (sample.event === 'step-end' && open.has(key)) {
+      intervals.push({ key, from: open.get(key), to: timeOf(sample.at) })
+      open.delete(key)
+    }
+  }
+  for (const [key, from] of open) intervals.push({ key, from, to: null })
+  return intervals
+}
+
+/**
+ * The other steps and units whose measuring overlaps `[from, to]`: while units run side by side, a window of the account moves with all of them, so the use read
+ * between two samples belongs to no one of them alone (task 7.2). `to` null is a measuring that is still open.
+ * @returns {string[]} the keys of the others (`<flow>/<step>/<unit>`)
+ */
+export function sharedWith(intervals, key, from, to) {
+  return intervals
+    .filter((other) => other.key !== key)
+    .filter((other) => other.from < (to ?? Infinity) && (other.to ?? Infinity) > from)
+    .map((other) => other.key)
+}
+
+/**
+ * What a step used: the difference between its "step-end" sample and the newest "step-start" sample of the same flow, step and unit before it, per window. When
+ * another step or unit was measured at the same time (`shared`), the windows are not the step's alone, and the difference is left out of `delta`.
+ * @returns {{ fiveHour?: number, weekly?: number, usd?: number, cut: string[], shared?: string[] } | null} null when there is no start sample
  */
 export function stepDelta(samples, end) {
   const start = samples.findLast(
     (sample) =>
-      sample.event === 'step-start' &&
-      sample.flow === end.flow &&
-      sample.step === end.step &&
-      timeOf(sample.at) <= timeOf(end.at)
+      sample.event === 'step-start' && sampleKey(sample) === sampleKey(end) && timeOf(sample.at) <= timeOf(end.at)
   )
-  return start ? deltaBetween(start, end) : null
+  if (!start) return null
+  const shared = sharedWith(sampleIntervals(samples), sampleKey(end), timeOf(start.at), timeOf(end.at))
+  return shared.length ? { cut: [], shared } : deltaBetween(start, end)
 }

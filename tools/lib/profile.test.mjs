@@ -179,3 +179,33 @@ test('the host can be declared unable to protect, and protects by default', () =
     )
   )
 })
+
+test("the object `custom` holds the project's own settings: with and without it the profile passes, its content is not read, and an unknown key elsewhere is still refused", () => {
+  assert.deepEqual(checkProfile(project('without-custom', valid()), schema), [])
+  const own = {
+    ...valid(),
+    custom: { team: 'platform', limits: { retries: 3, regions: ['eu', 'us'] }, anything: null, 'not a role': true }
+  }
+  assert.deepEqual(checkProfile(project('with-custom', own), schema), [])
+  assert.deepEqual(checkProfile(project('empty-custom', { ...valid(), custom: {} }), schema), [])
+  assert.deepEqual(checkProfile(project('custom-not-object', { ...valid(), custom: 'x' }), schema), [
+    'harness-profile.json: custom: expected object, found string'
+  ])
+  // a key the schema lacks is refused beside it, and inside a role that has its own list of keys
+  const refused = { ...own, extra: true, branches: { ...own.branches, mine: 'x' } }
+  assert.deepEqual(checkProfile(project('still-strict', refused), schema), [
+    'harness-profile.json: branches.mine: not a role of the schema',
+    'harness-profile.json: extra: not a role of the schema'
+  ])
+  // the reader adds nothing to it and changes nothing in it
+  const dir = project('read-custom', own)
+  assert.deepEqual(loadProfile(dir, schema).custom, own.custom)
+})
+
+test('a value of `custom` is read by its dotted path, and an unknown one is an error', () => {
+  const profile = { custom: { team: 'platform', limits: { retries: 3 } } }
+  assert.equal(lookup(profile, 'custom.team'), 'platform')
+  assert.deepEqual(lookup(profile, 'custom.limits'), { retries: 3 })
+  assert.equal(lookup(profile, 'custom.limits.retries'), 3)
+  assert.throws(() => lookup(profile, 'custom.nothing'), /has no value "custom.nothing"/)
+})

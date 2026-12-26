@@ -124,6 +124,7 @@
       "ci-job-layout": "required",
       "commands": "required",
       "quiet-commands": "optional",
+      "property-testing": "optional",
       "dependency-audit": "logic-optional",
       "ignored-directories": "required",
       "ignore-files": "required",
@@ -147,6 +148,7 @@
       "hook-adoption": "logic-optional",
       "plan-write": "logic-optional",
       "settings-audit": "logic-optional",
+      "worktree-holds": "logic-optional",
       "managed-blocks": "logic-optional",
       "scaffold-files": "logic-optional"
     },

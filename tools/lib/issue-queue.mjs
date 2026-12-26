@@ -10,6 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { followMoves, replacePaths, rewriteLinks } from './link-moves.mjs'
+import { readTouches } from './touches.mjs'
 
 /** The two queues: what differs between them (the id prefix, the markers of the generated index, the field that says where an entry came from). */
 export const ISSUES = Object.freeze({
@@ -72,6 +73,7 @@ export function parseIssueFile(file, text, kind = ISSUES) {
       : (field(text, 'Status')?.match(SYMBOL)?.[1] ?? null)
   const promotedTo = field(text, 'Promoted to')?.match(/^\d+\.\d+[a-z]?$/)?.[0] ?? null
   const area = field(text, 'Area')
+  const touches = readTouches(field(text, 'Touches'))
   const reported =
     new RegExp(`\\*\\*${kind.sourceField}:\\*\\*\\s*(.+?)\\s*(?:\\s·\\s\\*\\*|$)`, 'm').exec(text)?.[1] ?? null
   const problems = []
@@ -104,6 +106,7 @@ export function parseIssueFile(file, text, kind = ISSUES) {
   } else if (kind === BACKLOG && !SOURCE_START.test(reported)) {
     problems.push(`${file}: the source "${reported}" must start with one of ${SOURCES.join(', ')}`)
   }
+  if (touches.problem) problems.push(`${file}: ${touches.problem}`)
   return {
     id: heading?.[1] ?? null,
     title: heading?.[2] ?? null,
@@ -111,6 +114,7 @@ export function parseIssueFile(file, text, kind = ISSUES) {
     agent: field(text, 'Agent')?.match(/C\d+/)?.[0] ?? null,
     points: size ? Number(size[1]) : null,
     area,
+    touches: touches.areas,
     reported,
     formerly: field(text, 'Formerly'),
     promotedTo,
@@ -257,16 +261,12 @@ export function queueProblems(queue, { areas = null, scale = [], exists }) {
     }
   }
   const expectedOpen = withQueueBlock(queue.readme, openTable(queue.open, { marked: scale.length > 0, kind }), kind)
-  if (expectedOpen === null) problems.push(`${where}: the ${noun} table must sit between ${kind.start} and ${kind.end}`)
-  else if (expectedOpen !== queue.readme)
+  // An index without the markers is the project's own page: it is neither written nor compared
+  if (expectedOpen !== null && expectedOpen !== queue.readme)
     problems.push(`${where}: the ${noun} table disagrees with the ${noun} files; run \`harness plan summary\``)
   if (queue.archiveReadme !== null) {
     const expected = withQueueBlock(queue.archiveReadme, archiveTable(queue.archived, kind), kind)
-    if (expected === null)
-      problems.push(
-        `${queue.dir}/${ARCHIVE_FOLDER}/README.md: the table must sit between ${kind.start} and ${kind.end}`
-      )
-    else if (expected !== queue.archiveReadme)
+    if (expected !== null && expected !== queue.archiveReadme)
       problems.push(
         `${queue.dir}/${ARCHIVE_FOLDER}/README.md: the table disagrees with the archived ${noun}s; run \`harness plan summary\``
       )

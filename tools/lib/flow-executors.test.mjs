@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
+  accountLabel,
   EXTERNAL_REASON,
   MANUAL_EXECUTOR,
   PROMPT_SLOT,
@@ -132,7 +133,7 @@ const LOG = `# Flow 1 — Demo — log
 ### 2026-11-04 10:20 — step 1 ended: done
 
 ### 2026-11-04 10:21 — step 2 started
-- **Executor:** session, reused from step 1 · **Worker:** w-1 · **Account:** one@example.com · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, —
+- **Executor:** session, reused from step 1 · **Worker:** w-1 · **Account:** team-one · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, —
 
 ### 2026-11-04 10:40 — step 2 ended: done
 `
@@ -147,7 +148,7 @@ test('the log names the previous worker, the steps it ran, its last turn and a s
     id: 'w-1',
     kind: 'session',
     step: '2',
-    account: 'one@example.com',
+    account: 'team-one',
     model: 'Sonnet 5.5 at high effort',
     steps: ['1', '2'],
     lastAt: '2026-11-04 10:40',
@@ -165,11 +166,7 @@ test('the log names the previous worker, the steps it ran, its last turn and a s
 `
   assert.equal(previousWorker(between, '4').id, 'w-1')
   assert.equal(previousWorker(between, '4').step, '2')
-  assert.equal(
-    previousWorker(LOG.replace(/ · \*\*Account:\*\* one@example\.com/g, ''), '3').account,
-    null,
-    'an older log'
-  )
+  assert.equal(previousWorker(LOG.replace(/ · \*\*Account:\*\* team-one/g, ''), '3').account, null, 'an older log')
 })
 
 test('a related step of the same repository, model and effort, with a small context and a warm cache, continues the worker', () => {
@@ -213,10 +210,7 @@ test('each condition alone forbids the reuse, with its reason', () => {
     [{ now: '2026-11-04 11:30' }, /its last turn was 90 minutes ago, past the 60 minutes its prompt cache lives/],
     [{ worker: { ...worker, steps: ['a', 'b', 'c'] } }, /it has run 3 steps, the limit is 3/],
     [{ worker: { ...worker, step: '7' } }, /the log names step 7, which the flow does not have/],
-    [
-      { worker: { ...worker, account: 'one@example.com' }, account: 'two@example.com' },
-      /another account \(one@example\.com, then two@example\.com\)/
-    ]
+    [{ worker: { ...worker, account: 'team-one' }, account: 'team-two' }, /another account \(team-one, then team-two\)/]
   ]
   for (const [overrides, reason] of cases) {
     const decision = decide(overrides)
@@ -226,13 +220,13 @@ test('each condition alone forbids the reuse, with its reason', () => {
 })
 
 test('the account counts only when both are known: the same one is warm, an unknown one leaves it to the other conditions', () => {
-  const known = { ...worker, account: 'one@example.com' }
-  const same = decide({ worker: known, account: 'one@example.com' })
+  const known = { ...worker, account: 'team-one' }
+  const same = decide({ worker: known, account: 'team-one' })
   assert.equal(same.reuse, true)
   assert.ok(same.reasons.includes('the same account'))
   for (const [logged, current] of [
     [known, null],
-    [worker, 'two@example.com']
+    [worker, 'team-two']
   ]) {
     const decision = decide({ worker: logged, account: current })
     assert.equal(decision.reuse, true)
@@ -403,7 +397,7 @@ test('a session step prints the command line as the fallback for this step only,
   // a worker on the command line may sign in to another account than the orchestrator's, so its line reads its own
   const signedIn = { ...cli, account: () => [{ via: 'shell', command: ['who-cli'] }] }
   const twoAccounts = dispatchOrdered({
-    account: 'app@example.com',
+    account: 'team-app',
     runtimes: {
       rt: {
         manifest: ordered.rt.manifest,
@@ -413,7 +407,7 @@ test('a session step prints the command line as the fallback for this step only,
   }).lines.join('\n')
   assert.match(twoAccounts, / {2}- read the account it runs on: shell: run `who-cli`/)
   assert.match(twoAccounts, /- then log: - \*\*Executor:\*\* cli, .* · \*\*Account:\*\* <the account it runs on> ·/)
-  assert.match(twoAccounts, /Log "step 1 started" with: .* · \*\*Account:\*\* app@example\.com ·/)
+  assert.match(twoAccounts, /Log "step 1 started" with: .* · \*\*Account:\*\* team-app ·/)
   // a worker on the command line that is itself the fallback falls back to the manual one
   const fromCli = dispatchOrdered({ flow: flowOf(STEPS, { executor: 'cli' }) })
   assert.equal(fromCli.plan.fallback, 'manual')
@@ -430,7 +424,7 @@ test('the log names the worker on the command line with whose fallback it is and
 ## Entries
 
 ### 2026-11-06 00:41 — step 1 started
-- **Executor:** cli, the fallback of session: the app refused the start on a turn that a worker began · **Worker:** c-1 · **Account:** one@example.com · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, —
+- **Executor:** cli, the fallback of session: the app refused the start on a turn that a worker began · **Worker:** c-1 · **Account:** team-one · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, —
 
 ### 2026-11-06 01:00 — step 1 ended: done
 `
@@ -440,7 +434,7 @@ test('the log names the worker on the command line with whose fallback it is and
     ['cli', 'session', 'the app refused the start on a turn that a worker began', 'c-1']
   )
   // the fallback is for one step at a time: the next step is planned for a session again, so the worker on the command line is not carried to it
-  const { lines, plan } = dispatchOrdered({ step: STEPS[1], logText: log, context: 10, account: 'one@example.com' })
+  const { lines, plan } = dispatchOrdered({ step: STEPS[1], logText: log, context: 10, account: 'team-one' })
   assert.deepEqual([plan.kind, plan.reuse], ['session', false])
   assert.match(lines.join('\n'), /not c-1: the previous worker is a cli one, this step goes to a session one/)
 })
@@ -493,4 +487,83 @@ test("the cache hint says whether the next step starts inside the previous worke
   assert.deepEqual(cachePacing({ flow: flowOf(STEPS), executor, worker: null, now: '2026-11-04 10:20' }), [])
   const lines = dispatchOrdered({ step: STEPS[1], logText: '', orchestrator: 70 }).lines.join('\n')
   assert.match(lines, /Orchestrator context: 70% of its window, at or above its limit of 50%/)
+})
+
+// By waves (task 7.2): units of one step, side by side, each its own entries
+const WAVES_LOG = `## Entries
+
+### 2026-12-26 10:00 — running
+- **Orchestrator:** s1
+
+### 2026-12-26 10:01 — step 1 started
+- **Unit:** 1.1 · **Executor:** session · **Worker:** w-1 · **Model:** Sonnet 5.5 at high effort
+
+### 2026-12-26 10:02 — step 1 started
+- **Unit:** 1.2 · **Executor:** session · **Worker:** w-2 · **Model:** Sonnet 5.5 at high effort
+
+### 2026-12-26 10:30 — step 1 ended: done
+- **Unit:** 1.1 · **Usage after:** x
+`
+
+test('by waves a worker whose unit has not ended is never offered, and a worker that has ended may continue another unit of the step', () => {
+  const next = previousWorker(WAVES_LOG, '1', { unit: '1.3', byWaves: true })
+  assert.equal(next.id, 'w-1')
+  assert.equal(next.unit, '1.1')
+  assert.equal(next.busy, false)
+  assert.equal(next.lastAt, '2026-12-26 10:30')
+  assert.deepEqual(next.steps, ['1/1.1'])
+  // the unit being dispatched is its own, and the only other worker still runs its unit: nobody can be continued
+  assert.equal(previousWorker(WAVES_LOG, '1', { unit: '1.1', byWaves: true }), null)
+  // a worker that took another unit after its first ended is busy with it, and so is not offered for a third
+  const reused = `${WAVES_LOG}
+### 2026-12-26 10:31 — step 1 started
+- **Unit:** 1.3 · **Executor:** session, reused from step 1 · **Worker:** w-1 · **Model:** Sonnet 5.5 at high effort
+`
+  const busy = previousWorker(reused, '1', { unit: '1.4', byWaves: true })
+  assert.equal(busy.id, 'w-1')
+  assert.equal(busy.busy, true)
+  const running = WAVES_LOG.replace(/### 2026-12-26 10:30[\s\S]*$/, '')
+  assert.equal(previousWorker(running, '1', { unit: '1.3', byWaves: true }), null)
+})
+
+test('by steps the same log reads as it always did: the newest started entry of another step', () => {
+  assert.equal(previousWorker(WAVES_LOG, '1'), null)
+  assert.equal(previousWorker(WAVES_LOG, '2').id, 'w-2')
+  assert.equal('busy' in previousWorker(WAVES_LOG, '2'), false)
+})
+
+test('an account that the runtime names by an address is logged and compared by a label (I-63)', () => {
+  // The address is made up here from two parts, so that no address is written in the source
+  const address = ['an-account', 'example.invalid'].join('@')
+  const label = accountLabel(address)
+  assert.match(label, /^account-[0-9a-f]{8}$/)
+  assert.ok(!label.includes('@') && !label.includes('an-account'))
+  assert.equal(accountLabel(address.toUpperCase()), label, 'the case of the address does not make another account')
+  assert.equal(
+    accountLabel(address, { [address]: 'team-first' }),
+    'team-first',
+    'the owner names it in the local profile file'
+  )
+  assert.equal(
+    accountLabel(address, { [address]: ['x', 'y'].join('@') }),
+    label,
+    'a name that is an address is not a label'
+  )
+  assert.equal(accountLabel('team-first'), 'team-first', 'an id with no address is a label already')
+  assert.equal(accountLabel('  '), null)
+  assert.equal(accountLabel(undefined), null)
+  // An older entry that holds the address is the same account as the new entry that holds its label
+  const old = decide({ worker: { ...worker, account: address }, account: label })
+  assert.equal(old.reuse, true)
+  assert.ok(old.reasons.includes('the same account'))
+  const named = decide({
+    worker: { ...worker, account: address },
+    account: 'team-first',
+    accountNames: { [address]: 'team-first' }
+  })
+  assert.ok(named.reasons.includes('the same account'))
+  assert.match(
+    decide({ worker: { ...worker, account: address }, account: 'team-second' }).reasons.join(' '),
+    /another account \(account-[0-9a-f]{8}, then team-second\)/
+  )
 })
