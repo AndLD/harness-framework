@@ -100,3 +100,4 @@ Next step: one line
 Recommendations (a line of its own, last, even when there are none)
 - one line each, with why: the orchestrator reads them after it has made its own pick.
 What does not fit goes into the task's log (`<id>.log.md`), and the report links it; the orchestrator reads the report whole and the log only when it needs it.
+The report is your last message: end every wait before you write it, and start no wait or check in the background after it (a notice that wakes you later would take its place as the last message, and the orchestrator would not find the report).

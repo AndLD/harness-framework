@@ -166,7 +166,12 @@ const cli = {
       reads: JSON_ANSWER
     }
   ],
-  report: () => [{ via: CLI, from: 'the `result` field of the JSON answer of the last call is the full step report' }],
+  report: () => [
+    {
+      via: CLI,
+      from: 'the `result` field of the JSON answer of the last call is the full step report when it starts with `Status:`; when the worker ended with a notice instead (a background check woke it after it had reported), the report is the last assistant message of its session that starts with `Status:`, in the transcript `<worker>.jsonl` under `projects/` of the Claude Code configuration folder of the account the worker ran on (the role `transcripts` finds it)'
+    }
+  ],
   context: () => [
     {
       via: CLI,
