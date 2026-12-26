@@ -16,6 +16,5 @@ A request for something new, which is not a defect, is an item of the [backlog](
 | ----- | ----- | ---- | ----- | -- | ------ | -------- |
 | [I-48](./I-48.md) | `harness host protect` sets required checks with no expected source | host adapters | C2 | 1 | ⬜ | the [first security review](../../quality-reviews/security/2026-11-08.md), finding S-20261108-05 |
 | [I-58](./I-58.md) | A pull request that the update workflow brings up to date waits for a person's approval, with every check green | host adapters | C2 | 2 | ⬜ | — |
-| [I-62](./I-62.md) | A worker on the command line may end with a message that is not its step report, and the orchestrator has no other source | runtime adapters | C1 | 1 | ⬜ | — |
 | [I-63](./I-63.md) | The log of a flow names the account by its e-mail address, which a public repository then publishes | procedures | C1 | 1 | ⬜ | — |
 <!-- issue-queue:end -->
