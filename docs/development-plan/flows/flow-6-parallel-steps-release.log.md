@@ -256,3 +256,17 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Digest:** 7.1 is reworked and green. The owner approves or changes the new meaning of "Integration" and "Flows" in method section 7 (#318).
 - **Usage:** as in the step above.
 - **Next:** on the owner's word: the worker of step 11 turns on auto-merge for #318, then step 12 (7.2) with a fresh worker, started on that same turn of the owner.
+
+### 2026-12-26 03:37 — running
+- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account nil10035@gmail.com, as before; its context is 53%, over the limit of 50%: it goes on because the owner chose this session, and a compaction is asked for · **Mode:** seamless · **Steps:** from 12
+- **Usage:** 5-hour 18% (resets 2026-12-26T05:30:00Z) · weekly 31% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-26 03:37 — decision D3: the new meaning of "Integration" and "Flows" in method section 7 (#318)
+- **Options:** (a) approve as written at `8aea99c`; (b) change; (c) send back.
+- **Own analysis:** (a): it says what the entry file already allows, and by steps nothing changes.
+- **Worker's recommendation:** (a).
+- **Choice:** (a) · **Decided by:** the owner ("Approve and merge"), noted on #318, which merges by auto-merge.
+
+### 2026-12-26 03:37 — step 12 started
+- **Executor:** session · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** cold
+- **Usage before:** 5-hour 18% (resets 2026-12-26T05:30:00Z) · weekly 31% (resets 2026-12-27T21:00:00Z)
