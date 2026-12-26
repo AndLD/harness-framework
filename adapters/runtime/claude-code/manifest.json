@@ -72,7 +72,7 @@
       "export": "adoptConfiguration"
     },
     "worktree-holds": {
-      "fills": "the session files of the Claude desktop app (`claude-code-sessions/<account>/<organization>/local_<id>.json`): a session that is not archived holds the folder that is its working directory, which `harness worktree clear` keeps",
+      "fills": "the session files of the Claude desktop app (`claude-code-sessions/<account>/<organization>/local_<id>.json`): `turnOpenAt` (a turn is open) and `interruptedAwaitingPerson` (waiting for an answer) make a session work, and it keeps its folder; an idle session does not, nor do its program (`claude --args-from-env`) and the app's `disclaimer` wrapper; a file that does not say is idle only after 30 minutes without activity",
       "module": "worktree-holds.mjs",
       "export": "worktreeHoldsFor"
     },

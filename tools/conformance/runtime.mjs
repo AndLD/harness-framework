@@ -244,19 +244,25 @@ export const runtimeChecks = [
     }
   },
   {
-    name: 'worktree holds: which working copies an idle session still holds, with a reason, and an honest unknown',
+    name: 'worktree holds: a verdict per working copy: what keeps it, what cannot be told, the idle sessions and their own processes',
     run: async (context) => {
       const entry = context.manifest.roles['worktree-holds']
       if (!entry) {
         throw new Skip('the worktree-holds role is empty: `harness worktree clear` checks running processes only')
       }
       const { modules } = await context.adapter()
-      const holds = modules[entry.module][entry.export](context.profile())
-      assert.equal(typeof holds.means, 'string')
-      assert.ok(holds.means.trim())
-      const answer = holds.held({ folders: ['/nonexistent/worktree-holds-probe'], roots: { apps: [], projects: [] } })
-      assert.ok(Array.isArray(answer.holds), '`held({ folders })` returns `{ holds: [...] }`')
-      assert.equal(answer.holds.length, 0, 'a folder that no session names is not held')
+      const role = modules[entry.module][entry.export](context.profile())
+      assert.equal(typeof role.means, 'string')
+      assert.ok(role.means.trim())
+      const answer = role.judge({
+        folders: [{ folder: '/nonexistent/worktree-holds-probe', processes: [] }],
+        roots: { apps: [], projects: [] }
+      })
+      assert.ok(Array.isArray(answer) && answer.length === 1, '`judge({ folders })` returns one verdict per folder')
+      const [verdict] = answer
+      for (const key of ['keeps', 'unknown', 'idle', 'own'])
+        assert.ok(Array.isArray(verdict[key]), `the verdict has a list \`${key}\``)
+      assert.deepEqual(verdict.keeps, [], 'a folder that no session names is held by none')
     }
   },
   {

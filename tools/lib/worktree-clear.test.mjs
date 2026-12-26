@@ -138,6 +138,7 @@ test('lsof finds a real process that has the folder as its working directory', (
       holders.map((each) => each.pid),
       [String(child.pid)]
     )
+    assert.match(holders[0].command, /sleep 30/)
   } finally {
     child.kill()
   }
@@ -185,28 +186,57 @@ test('an ignored environment file does not keep a copy, is never opened, and is 
   assert.equal(existsSync(lacking), false)
 })
 
-test('an idle session that holds a copy keeps it, an adapter that cannot tell keeps it, and a project without the adapter is told so', () => {
+const verdict = (folder, rest = {}) => ({ folder, keeps: [], unknown: [], idle: [], own: [], ...rest })
+
+test('a working session keeps its copy, an idle one does not and is named, and a session that cannot be told to be idle keeps it', () => {
   const state = scratch()
-  const held = state.add('held')
+  const working = state.add('working')
+  const idle = state.add('idle')
   const unsure = state.add('unsure')
-  const free = state.add('free')
-  const idle = ({ folders }) => ({
-    holds: folders
-      .filter((folder) => folder === held)
-      .map((folder) => ({ folder, reason: 'the session local_1 is not archived and has it as its working directory' })),
-    unknown: null
-  })
-  const first = run(state, [held, free], { idle })
-  assert.match(text(first), /held[^\n]*: kept, the session local_1 is not archived/)
-  assert.deepEqual(first.removed, [free])
-  assert.doesNotMatch(text(first), /No runtime adapter reports idle sessions/)
-  const second = run(state, [unsure], {
-    idle: () => ({ holds: [], unknown: 'the session file local_9 cannot be read' })
-  })
+  const judge = ({ folders }) =>
+    folders.map(({ folder }) =>
+      folder === working
+        ? verdict(folder, {
+            keeps: ['the session local_1 of the desktop app is in the middle of a turn, so it holds the folder']
+          })
+        : folder === idle
+          ? verdict(folder, { idle: [{ id: 'local_2', title: 'Done unit' }] })
+          : verdict(folder, { unknown: ['the session local_3: its file does not say whether a turn is open'] })
+    )
+  const result = run(state, [working, idle, unsure], { idle: judge })
+  assert.deepEqual(result.removed, [idle])
+  assert.match(text(result), /working[^\n]*: kept, the session local_1 of the desktop app is in the middle of a turn/)
   assert.match(
-    text(second),
-    /kept, it cannot be told whether an idle session holds it \(the session file local_9 cannot be read\)/
+    text(result),
+    /unsure[^\n]*: kept, it cannot be told whether an idle session holds it \(the session local_3: its file does not say/
   )
+  assert.match(
+    text(result),
+    /idle[^\n]*: removed[^\n]* The idle session local_2 \("Done unit"\) held it and cannot go on in it\./
+  )
+  assert.doesNotMatch(text(result), /No runtime adapter reports idle sessions/)
+})
+
+test('the program and the wrapper of an idle session do not hold its copy, and any other process in the folder does', () => {
+  const state = scratch()
+  const clean = state.add('clean')
+  const busy = state.add('busy')
+  const program = { pid: '10', name: 'claude', command: 'claude --args-from-env' }
+  const wrapper = { pid: '9', name: 'disclaimer', command: '/Helpers/disclaimer -- claude' }
+  const server = { pid: '11', name: 'node', command: 'node server.js' }
+  const judge = ({ folders }) =>
+    folders.map(({ folder }) => verdict(folder, { idle: [{ id: 'local_2', title: '' }], own: ['9', '10'] }))
+  const result = run(state, [clean, busy], {
+    idle: judge,
+    holders: (folder) => (folder === clean ? [wrapper, program] : [wrapper, program, server])
+  })
+  assert.deepEqual(result.removed, [clean])
+  assert.match(text(result), /busy[^\n]*: kept, a running process holds it as its working directory \(node 11\)\./)
+  assert.doesNotMatch(text(result), /disclaimer 9|claude 10/)
+  // without the adapter the same processes keep it
+  const plain = run(state, [busy], { holders: () => [wrapper, program] })
+  assert.match(text(plain), /a running process holds it as its working directory \(disclaimer 9, claude 10\)/)
+  assert.match(text(plain), /No runtime adapter reports idle sessions here/)
 })
 
 test('the command is refused without names, refuses a folder that is no linked copy, and a dry run removes nothing', () => {
@@ -267,14 +297,14 @@ test('the worktree list is read with its branch, lock and detached marks', () =>
 })
 
 test('the first runtime adapter that fills the role gives the reading of idle sessions, and none gives null', () => {
-  const held = () => ({ holds: [], unknown: null })
+  const judge = () => []
   const runtimes = {
     plain: { manifest: { roles: {} }, modules: {} },
     full: {
       manifest: { roles: { 'worktree-holds': { module: 'w.mjs', export: 'make' } } },
-      modules: { 'w.mjs': { make: () => ({ held }) } }
+      modules: { 'w.mjs': { make: () => ({ judge }) } }
     }
   }
-  assert.equal(runtimeHolds({ adapters: { runtimes: ['plain', 'full'] } }, runtimes), held)
+  assert.equal(runtimeHolds({ adapters: { runtimes: ['plain', 'full'] } }, runtimes), judge)
   assert.equal(runtimeHolds({ adapters: { runtimes: ['plain'] } }, runtimes), null)
 })

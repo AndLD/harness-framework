@@ -70,7 +70,27 @@ export function lsofHolders(folder) {
     if (error.status === 1 && typeof error.stdout === 'string' && error.stdout.includes('\np')) output = error.stdout
     else return null
   }
-  return parseHolders(output, real(folder))
+  return withCommands(parseHolders(output, real(folder)))
+}
+
+// The full command line of each process (`ps`), so that the runtime adapter can tell a session's own program from a command it started; the name stands when `ps` fails
+function withCommands(holders) {
+  if (!holders.length) return holders
+  let text = ''
+  try {
+    text = execFileSync('ps', ['-p', holders.map((each) => each.pid).join(','), '-o', 'pid=,command='], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    })
+  } catch (error) {
+    text = typeof error.stdout === 'string' ? error.stdout : ''
+  }
+  const commands = new Map(
+    text
+      .split('\n')
+      .flatMap((line) => (line.trim() ? [[line.trim().split(/\s+/)[0], line.trim().replace(/^\d+\s+/, '')]] : []))
+  )
+  return holders.map((each) => ({ ...each, command: commands.get(each.pid) ?? '' }))
 }
 
 const gitIn = (cwd) => (args) =>
@@ -109,29 +129,30 @@ function envFiles(git, folder) {
 }
 
 // Why a copy must be kept: every check that fails, each as a sentence. An empty list means that the copy passes them all.
-function failures({ entry, main, root, cwd, git, holders, idle }) {
+function failures({ entry, main, root, cwd, git, held, verdict }) {
   const reasons = []
   const folder = real(entry.path)
   if (real(entry.path) === real(main.path)) return ['it is the main working copy']
   if (entry.bare) return ['it is a bare repository']
   if (isInside(folder, real(cwd)) || isInside(folder, real(root))) reasons.push('the command runs in it')
   if (entry.locked) reasons.push(`it is locked${entry.lockReason ? ` (${entry.lockReason})` : ''}`)
-  const held = holders(folder)
+  // The processes that have the folder as their working directory keep it, except the program and the wrapper of a session that is idle (the runtime's word)
   if (held === null)
     reasons.push(
       'it cannot be told whether a process holds the folder (no answer from the process listing), so it is kept'
     )
-  else if (held.length)
-    reasons.push(
-      `a running process holds it as its working directory (${held.map((each) => `${each.name || 'process'} ${each.pid}`).join(', ')})`
-    )
-  if (idle) {
-    const found = idle.holds.filter(
-      (hold) => isInside(real(hold.folder), folder) || isInside(folder, real(hold.folder))
-    )
-    for (const hold of found) reasons.push(hold.reason)
-    if (idle.unknown)
-      reasons.push(`it cannot be told whether an idle session holds it (${idle.unknown}), so it is kept`)
+  else {
+    const own = new Set(verdict?.own ?? [])
+    const other = held.filter((each) => !own.has(String(each.pid)))
+    if (other.length)
+      reasons.push(
+        `a running process holds it as its working directory (${other.map((each) => `${each.name || 'process'} ${each.pid}`).join(', ')})`
+      )
+  }
+  if (verdict) {
+    reasons.push(...verdict.keeps)
+    for (const why of verdict.unknown)
+      reasons.push(`it cannot be told whether an idle session holds it (${why}), so it is kept`)
   }
   try {
     const status = git(['-C', folder, 'status', '--porcelain', '--untracked-files=all']).trim()
@@ -203,8 +224,8 @@ function branchLine({ entry, git, profile }) {
 /**
  * Removes the linked working copies named by `names`, each only when every check passes; the report says what was removed and what was kept and why.
  * @param {{ root: string, profile: object, names: string[], dryRun?: boolean, cwd?: string, git?: Function, holders?: Function, idle?: object | null, free?: Function, now?: Date }} options
- *   `git(args)` runs Git in the main copy; `holders(folder)` lists the processes that hold it (or null); `idle({ folders })` is the runtime adapter's role
- *   `worktree-holds` (`{ holds: [{ folder, reason }], unknown }`), or null when no adapter fills it; `free(path)` reads the free bytes.
+ *   `git(args)` runs Git in the main copy; `holders(folder)` lists the processes that hold it (or null); `idle({ folders: [{ folder, processes }] })` is the runtime adapter's role
+ *   `worktree-holds` (`judge`: for each folder `{ folder, keeps, unknown, idle, own }`), or null when no adapter fills it; `free(path)` reads the free bytes.
  * @returns {{ lines: string[], code: number, removed: string[], kept: string[] }}
  */
 export function clearWorktrees({
@@ -253,26 +274,32 @@ export function clearWorktrees({
     )
     code = 1
   }
-  // Runtime sessions are read once for all the folders
-  const asked = idle ? idle({ folders: known.map((each) => real(each.path)) }) : null
+  // The processes of each folder first, then what the runtime says of its sessions (once for all the folders): an idle session does not hold its folder
+  const processes = new Map(known.map(({ path }) => [path, holders(real(path))]))
+  const judged = idle
+    ? idle({ folders: known.map(({ path }) => ({ folder: real(path), processes: processes.get(path) ?? [] })) })
+    : null
   if (!idle)
     lines.push(
       'No runtime adapter reports idle sessions here: only running processes were checked, not a session that holds a folder while idle.'
     )
   for (const { name, path, entry } of known) {
-    const reasons = failures({ entry, main, root, cwd, git, holders, idle: asked })
+    const verdict = judged?.find((each) => each.folder === real(path)) ?? null
+    const reasons = failures({ entry, main, root, cwd, git, held: processes.get(path), verdict })
     if (reasons.length) {
       kept.push(name)
       lines.push(`${name}: kept, ${reasons.join('; ')}.`)
       continue
     }
+    const sessions = (verdict?.idle ?? []).map((each) => `${each.id}${each.title ? ` ("${each.title}")` : ''}`)
+    const gone = sessions.length ? ` The idle session ${sessions.join(', ')} held it and cannot go on in it.` : ''
     const envs = envFilesOf(git, path)
     const lacking = envs.filter((file) => !existsSync(resolve(main.path, file)))
     const note = lacking.length
       ? ` It had an ignored environment file that the main copy lacks: ${lacking.join(', ')} (never opened; its content is gone with the copy).`
       : ''
     if (dryRun) {
-      lines.push(`${name}: would be removed; it passes every check.${note}`)
+      lines.push(`${name}: would be removed; it passes every check.${gone}${note}`)
       continue
     }
     try {
@@ -284,7 +311,7 @@ export function clearWorktrees({
     }
     removed.push(name)
     const branch = branchLine({ entry, git, profile })
-    lines.push(`${name}: removed${branch ? `; ${branch}` : ''}.${note}`)
+    lines.push(`${name}: removed${branch ? `; ${branch}` : ''}.${gone}${note}`)
   }
   const after = dryRun ? before : free(root)
   lines.push(
@@ -303,14 +330,14 @@ const envFilesOf = (git, folder) => {
 
 /**
  * The runtime adapter's reading of idle sessions, for `clearWorktrees`: the first runtime of the profile whose adapter fills the role `worktree-holds` gives its
- * `held({ folders })`; null when none does. `runtimes` is the adapters by name.
+ * `judge({ folders })`; null when none does. `runtimes` is the adapters by name.
  */
 export function runtimeHolds(profile, runtimes) {
   for (const name of profile?.adapters?.runtimes ?? []) {
     const adapter = runtimes?.[name]
     const entry = adapter?.manifest?.roles?.['worktree-holds']
     const make = entry && adapter.modules?.[entry.module]?.[entry.export]
-    if (typeof make === 'function') return make(profile).held
+    if (typeof make === 'function') return make(profile).judge
   }
   return null
 }
