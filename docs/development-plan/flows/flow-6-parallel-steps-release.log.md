@@ -34,7 +34,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b) · **Decided by:** the owner ("Add and merge").
 
 ### 2026-12-24 16:36 — running
-- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account nil10035@gmail.com, which also ran flow 5 · **Mode:** seamless · **Steps:** 1 to 15, with the stops for the owner at 7, 11 and 14
+- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account account-2, which also ran flow 5 · **Mode:** seamless · **Steps:** 1 to 15, with the stops for the owner at 7, 11 and 14
 - **Usage:** 5-hour 26% (resets 2026-12-24T17:50:00Z) · weekly 4% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-24 16:36 — decision D1: the orchestrator is not restarted between flows 5 and 6
@@ -44,7 +44,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b) · **Decided by:** the owner ("Do this task here").
 
 ### 2026-12-24 16:36 — step 1 started
-- **Executor:** session · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** cold
+- **Executor:** session · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** cold
 - **Usage before:** 5-hour 26% (resets 2026-12-24T17:50:00Z) · weekly 4% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-24 16:49 — step 1 ended: done
@@ -52,7 +52,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Report:** no decision and no deviation. The new `branch update --previous origin/<branch>` ran on the real stacked branch of I-50 without a conflict. The worker met I-57 while it archived (step 3 fixes it).
 
 ### 2026-12-24 16:50 — step 2 started
-- **Executor:** session, reused from step 1 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** warm
+- **Executor:** session, reused from step 1 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** warm
 - **Usage before:** 5-hour 29% (resets 2026-12-24T17:50:00Z) · weekly 5% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-24 16:59 — step 2 ended: done
@@ -72,7 +72,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b) · **Decided by:** the orchestrator, on the owner's word ("Do this task here").
 
 ### 2026-12-24 16:59 — step 3 started
-- **Executor:** session, reused from step 2 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** warm
+- **Executor:** session, reused from step 2 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** warm
 - **Usage before:** 5-hour 32% (resets 2026-12-24T17:50:00Z) · weekly 5% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-24 17:39 — step 3 ended: done
@@ -92,7 +92,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (c), one step over `reuseLimits.steps` · **Decided by:** the orchestrator (seamless mode).
 
 ### 2026-12-24 17:39 — step 4 started
-- **Executor:** session, reused from step 3 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** warm
+- **Executor:** session, reused from step 3 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** warm
 - **Usage before:** 5-hour 38% (resets 2026-12-24T17:50:00Z) · weekly 6% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-24 17:51 — step 4 ended: done
@@ -106,7 +106,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** the same worker, two steps over `reuseLimits.steps` · **Decided by:** the orchestrator (seamless mode).
 
 ### 2026-12-24 17:51 — step 5 started
-- **Executor:** session, reused from step 4 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** warm
+- **Executor:** session, reused from step 4 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 7.2%, weekly 1% · **Start:** warm
 - **Usage before:** 5-hour 41% (resets 2026-12-24T17:50:00Z) · weekly 6% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-24 18:05 — step 5 ended: done
@@ -126,7 +126,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** the same worker, three steps over `reuseLimits.steps` · **Decided by:** the orchestrator (seamless mode).
 
 ### 2026-12-24 18:05 — step 6 started
-- **Executor:** session, reused from step 5 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, weekly 0.3% · **Start:** warm
+- **Executor:** session, reused from step 5 · **Worker:** local_7ad4b4cb-b22c-4d5a-bdae-37790e9d96e8 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, weekly 0.3% · **Start:** warm
 - **Usage before:** 5-hour 45% (resets 2026-12-24T17:50:00Z) · weekly 7% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-24 18:13 — step 6 ended: done
@@ -142,7 +142,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Next:** step 7 (8.1, 8.2, 8.3), on the owner's word (`harness flow dispatch 6 7`); it stops for the owner's review when it ends.
 
 ### 2026-12-25 23:08 — running
-- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account nil10035@gmail.com, as before · **Mode:** seamless · **Steps:** 7, which stops for the owner's review
+- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account account-2, as before · **Mode:** seamless · **Steps:** 7, which stops for the owner's review
 - **Usage:** 5-hour 32% (resets 2026-12-26T00:30:00Z) · weekly 22% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-25 23:08 — decision D2: the hold of I-58 before the parallel steps
@@ -152,7 +152,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b) · **Decided by:** the owner ("set AUTO_MERGE_TOKEN").
 
 ### 2026-12-25 23:08 — step 7 started
-- **Executor:** session · **Worker:** local_5cb74f9d-be43-48f4-9ba0-b15f4a4b4f56 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 6 SP, 5-hour 10.8%, weekly 1.5% · **Start:** cold
+- **Executor:** session · **Worker:** local_5cb74f9d-be43-48f4-9ba0-b15f4a4b4f56 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 6 SP, 5-hour 10.8%, weekly 1.5% · **Start:** cold
 - **Usage before:** 5-hour 32% (resets 2026-12-26T00:30:00Z) · weekly 22% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-25 23:22 — step 7 ended: done
@@ -171,7 +171,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Next:** on the owner's word: close Phase 8 (`finish-phase`), then step 11 (7.1, C3), which stops for the owner too.
 
 ### 2026-12-26 00:33 — running
-- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account nil10035@gmail.com, as before; its context is 20% after a compaction · **Mode:** seamless · **Steps:** 11, which stops for the owner's review
+- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account account-2, as before; its context is 20% after a compaction · **Mode:** seamless · **Steps:** 11, which stops for the owner's review
 - **Usage:** 5-hour 54% (resets 2026-12-26T00:30:00Z) · weekly 25% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-26 00:33 — decision D3: are sections 3.5 to 3.7 of the method accepted
@@ -187,7 +187,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b) · **Decided by:** the orchestrator (seamless mode).
 
 ### 2026-12-26 00:33 — step 11 started
-- **Executor:** session · **Worker:** local_883eca7a-800f-475b-8f2b-b96063b58cf1 · **Account:** nil10035@gmail.com · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 12%, weekly 1.8% · **Start:** cold
+- **Executor:** session · **Worker:** local_883eca7a-800f-475b-8f2b-b96063b58cf1 · **Account:** account-2 · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 12%, weekly 1.8% · **Start:** cold
 - **Usage before:** 5-hour 54% (resets 2026-12-26T00:30:00Z) · weekly 25% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-26 00:42 — step 11 ended: partial
@@ -235,11 +235,11 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b), the repository `AndLD/quaerentor-flow` · **Decided by:** the owner named the repository and the step; the version is the orchestrator's (seamless mode).
 
 ### 2026-12-26 02:32 — running
-- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account nil10035@gmail.com, as before; its context is 49%, and the next step is to go to a new orchestrator or to this one after a compaction · **Mode:** seamless · **Steps:** 11, which stops for the owner's approval of method section 7
+- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account account-2, as before; its context is 49%, and the next step is to go to a new orchestrator or to this one after a compaction · **Mode:** seamless · **Steps:** 11, which stops for the owner's approval of method section 7
 - **Usage:** 5-hour 0% (resets 2026-12-26T05:30:00Z) · weekly 29% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-26 02:32 — step 11 started
-- **Executor:** session · **Worker:** local_883eca7a-800f-475b-8f2b-b96063b58cf1, continued: a partial step goes on in its own session, though the reset lay between · **Account:** nil10035@gmail.com · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 16%, weekly 2.4% · **Start:** cold
+- **Executor:** session · **Worker:** local_883eca7a-800f-475b-8f2b-b96063b58cf1, continued: a partial step goes on in its own session, though the reset lay between · **Account:** account-2 · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 16%, weekly 2.4% · **Start:** cold
 - **Usage before:** 5-hour 0% (resets 2026-12-26T05:30:00Z) · weekly 29% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-26 02:43 — step 11 ended: partial
@@ -258,7 +258,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Next:** on the owner's word: the worker of step 11 turns on auto-merge for #318, then step 12 (7.2) with a fresh worker, started on that same turn of the owner.
 
 ### 2026-12-26 03:37 — running
-- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account nil10035@gmail.com, as before; its context is 53%, over the limit of 50%: it goes on because the owner chose this session, and a compaction is asked for · **Mode:** seamless · **Steps:** from 12
+- **Orchestrator:** the desktop session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of the account account-2, as before; its context is 53%, over the limit of 50%: it goes on because the owner chose this session, and a compaction is asked for · **Mode:** seamless · **Steps:** from 12
 - **Usage:** 5-hour 18% (resets 2026-12-26T05:30:00Z) · weekly 31% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-26 03:37 — decision D3: the new meaning of "Integration" and "Flows" in method section 7 (#318)
@@ -268,7 +268,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a) · **Decided by:** the owner ("Approve and merge"), noted on #318, which merges by auto-merge.
 
 ### 2026-12-26 03:37 — step 12 started
-- **Executor:** session · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** cold
+- **Executor:** session · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** cold
 - **Usage before:** 5-hour 18% (resets 2026-12-26T05:30:00Z) · weekly 31% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-26 04:02 — step 11 ended: done
@@ -288,7 +288,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - The tasks of the trial (7.3) get `Touches:`, since a unit without it runs alone: taken into the brief of step 13. 7.4 builds on the functions of 7.2: taken into its brief.
 
 ### 2026-12-26 04:02 — step 12a started
-- **Executor:** session, continued (warm) · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** warm
+- **Executor:** session, continued (warm) · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** warm
 - **Usage before:** 5-hour 41% (resets 2026-12-26T05:30:00Z) · weekly 34% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-26 04:18 — step 12a ended: done
@@ -300,7 +300,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** nothing is changed before the trial · **Decided by:** the orchestrator (seamless mode).
 
 ### 2026-12-26 04:18 — step 12b started
-- **Executor:** session, continued (warm) · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 3.6%, weekly 0.5% · **Start:** warm
+- **Executor:** session, continued (warm) · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 3.6%, weekly 0.5% · **Start:** warm
 - **Usage before:** 5-hour 47% (resets 2026-12-26T05:30:00Z) · weekly 35% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-26 04:33 — decision D2: the optional runtime role `worktree-holds`, and what an idle session means
@@ -324,7 +324,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** yes, public, named `harness-framework-waves-trial`; it is not archived afterwards, because the owner wants to look at it · **Decided by:** the owner, in the chat. It replaces the plan of the stop above to archive it. Created empty but for a README.
 
 ### 2026-12-26 14:12 — step 13 started
-- **Executor:** session · **Worker:** local_6aba77c4-b3b0-4a35-97f1-2c86c95c73cf · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 3.6%, weekly 0.5%, without the workers of the trial · **Start:** cold
+- **Executor:** session · **Worker:** local_6aba77c4-b3b0-4a35-97f1-2c86c95c73cf · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 3.6%, weekly 0.5%, without the workers of the trial · **Start:** cold
 - **Usage before:** 5-hour 13% (resets 2026-12-26T15:30:00Z) · weekly 50% (resets 2026-12-27T21:00:00Z). The brief stops the trial at 85% of the 5-hour or 60% of the weekly window.
 
 ### 2026-12-26 16:17 — step 13 ended: done
@@ -345,7 +345,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** nothing changes now; the owner decides it at the review of step 14 · **Decided by:** waits for the owner, blocks nothing before step 14.
 
 ### 2026-12-26 16:18 — step 13a started
-- **Executor:** session, reused from step 13 · **Worker:** local_6aba77c4-b3b0-4a35-97f1-2c86c95c73cf · **Account:** the same as step 13 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 6 SP, 5-hour 10.8%, weekly 1.5% · **Start:** warm
+- **Executor:** session, reused from step 13 · **Worker:** local_6aba77c4-b3b0-4a35-97f1-2c86c95c73cf · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 6 SP, 5-hour 10.8%, weekly 1.5% · **Start:** warm
 - **Usage before:** 5-hour 66% (resets 2026-12-26T15:30:00Z) · weekly 57% (resets 2026-12-27T21:00:00Z)
 
 ### 2026-12-26 16:40 — step 13a ended: done
@@ -363,3 +363,11 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Usage:** as above; the gate says GO (80% + 4.1%), close to the threshold of 85%.
 - **Next:** step 13b with a fresh worker: the last one is over the context limit for reuse, and the app starts a new session only on a turn of the owner. It is proposed as a card. The command line is not used to get around that refusal.
 - **Also waits for the owner, blocks nothing:** the account's address in the older logs; the default number of workers (step 14).
+
+### 2026-12-26 18:31 — running
+- **Orchestrator:** the desktop-app session local_eea400c0-f7fc-487e-b3f4-e15cf750e620 of account-2, as before · **Mode:** seamless, by steps · **Usage:** 5-hour 1% (resets 2026-12-26T20:30:00Z) · weekly 59% (resets 2026-12-27T21:00:00Z)
+- **The owner's answer:** the e-mail addresses in the logs become labels, `account-1` and `account-2`, in every log and probe file; nothing else in those entries changed, and the Git history is not rewritten.
+
+### 2026-12-26 18:31 — step 13b started
+- **Executor:** session, started by the owner from the card · **Worker:** local_5ebd580d-c362-4708-8c06-6e8628187893 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 3.4%, weekly 0.7% · **Start:** cold
+- **Usage before:** 5-hour 1% (resets 2026-12-26T20:30:00Z) · weekly 59% (resets 2026-12-27T21:00:00Z)
