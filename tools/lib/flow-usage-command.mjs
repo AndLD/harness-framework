@@ -77,6 +77,51 @@ function estimateLines({ flow, profile, here }) {
   return lines
 }
 
+// How many of the units that can start fit with the ones that run: one line, or null without a reading or without a unit that can start. The units are added in
+// the order they would start, and the count stops at the first the gate does not let through.
+function fitLine({ units, profile, here, reading, now, running = null }) {
+  const price = (step) => estimateStep({ step, profile, usage: here.usage, subscription: here.subscription.id })
+  const busy = running ?? units.running.map((each) => ({ ...each, estimate: price(each.step) }))
+  const ready = units.ready.map((each) => ({ ...each, estimate: price(each.step) }))
+  if (!reading || !ready.length) return null
+  let fit = 0
+  for (let at = 0; at < ready.length; at += 1) {
+    const all = sumEstimates([
+      ...busy.map((each) => each.estimate),
+      ...ready.slice(0, at + 1).map((each) => each.estimate)
+    ])
+    const gate = gateStep({
+      estimate: all,
+      reading,
+      stopAt: here.stopAt,
+      factor: here.factor,
+      now,
+      maxWaitMinutes: here.maxWait
+    })
+    if (gate.decision !== 'go') break
+    fit = at + 1
+  }
+  const names = ready.slice(0, fit).map((each) => each.key)
+  return `Of the ${ready.length} unit(s) that can start now (${ready.map((each) => each.key).join(', ')}), ${fit} fit${fit ? ` (${names.join(', ')})` : ''}, counting the units that run.`
+}
+
+/**
+ * The line of `harness flow waves` that says how many of the units that can start fit the usage of the account (the flags of `flow gate`): empty without a reading.
+ * `units` is `{ running, ready }` as for the gate.
+ */
+export function wavesFitLines({ flow, units, profile, root, runtimes, flags, now }) {
+  const here = situation({ flow, root, profile, runtimes, plan: typeof flags.plan === 'string' ? flags.plan : null })
+  const { reading, errors } = readingFromFlags(flags)
+  if (errors.length) return errors
+  const at = flags.at ?? now ?? new Date()
+  const line = fitLine({ units, profile, here, reading, now: at })
+  return line
+    ? [`Usage read: ${readingText(reading)}.`, line]
+    : reading
+      ? []
+      : ['Give --five-hour and --weekly (the flags of `flow gate`) to count how many of them fit.']
+}
+
 // The estimates of the units that run, and how many of the units that can start fit with them (a gate by waves): lines, and the estimate the gate checks
 function runningLines({ units, estimate, profile, here, reading, flags, now }) {
   const price = (step) => estimateStep({ step, profile, usage: here.usage, subscription: here.subscription.id })
@@ -88,36 +133,8 @@ function runningLines({ units, estimate, profile, here, reading, flags, now }) {
     : ['No other unit runs now.']
   const sum = sumEstimates([estimate, ...running.map((each) => each.estimate)])
   if (sum.unknown) lines.push(`${sum.unknown} estimate(s) could not be made and add nothing to the count.`)
-  const ready = units.ready.map((each) => ({ ...each, estimate: price(each.step) }))
-  if (reading && ready.length && flags.fit !== false) {
-    let fit = 0
-    for (let at = 0; at < ready.length; at += 1) {
-      const all = sumEstimates([
-        ...running.map((each) => each.estimate),
-        ...ready.slice(0, at + 1).map((each) => each.estimate)
-      ])
-      const gate = gateStep({
-        estimate: all,
-        reading,
-        stopAt: here.stopAt,
-        factor: here.factor,
-        now,
-        maxWaitMinutes: here.maxWait
-      })
-      if (gate.decision !== 'go') break
-      fit = at + 1
-    }
-    lines.push(
-      `Of the ${ready.length} unit(s) that can start now (${ready.map((each) => each.key).join(', ')}), ${fit} fit${
-        fit
-          ? ` (${ready
-              .slice(0, fit)
-              .map((each) => each.key)
-              .join(', ')})`
-          : ''
-      }, counting the units that run.`
-    )
-  }
+  const fit = fitLine({ units, profile, here, reading, now, running })
+  if (fit) lines.push(fit)
   return { lines, estimate: sum.known ? sum : estimate }
 }
 

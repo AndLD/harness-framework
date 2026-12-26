@@ -2,26 +2,37 @@
 // the state of a flow, the prompt of a step and how to hand it to a worker. Reading is free; only `sample` (task 5.6) writes a file, the flows' `usage.jsonl`. The seams are the Git command (`git`),
 // the lock of a consuming repository (`lockOf`), the template of the prompts (`template`), the runtime adapters (`runtimes`) and the clock (`now`), so a test
 // replaces them.
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { planFacts } from './flow-check.mjs'
 import { checkFlowsWithUsage } from './flow-usage-check.mjs'
 import { dispatchStep, orchestratorContext, runtimeExecutors } from './flow-executors.mjs'
 import { readPromptTemplate, renderPrompt } from './flow-prompt.mjs'
-import { flowTruth, gatherFacts, logEntries } from './flow-status.mjs'
+import { flowTruth, gatherFacts, logEntries, planUnitFacts } from './flow-status.mjs'
 import { HOME_REPO, stepById } from './flow-steps.mjs'
 import { readFlowsWithParts as readFlowsOf } from './flow-parts.mjs'
 import { auditCommand } from './flow-audit.mjs'
-import { narrowStep, runFlagProblems, unitIdsOf, wavesSettings, wavesView } from './flow-waves.mjs'
-import { modeLine, startLines, unitLines } from './flow-waves-command.mjs'
+import {
+  narrowStep,
+  needsCircles,
+  runFlagProblems,
+  unitIdsOf,
+  unitsOf,
+  waveHints,
+  wavesSettings,
+  wavesView
+} from './flow-waves.mjs'
+import { hintLines, mapLine, modeLine, startLines, unitLines } from './flow-waves-command.mjs'
+import { wantsWavesBlock, wavesBlock, WAVES_START, withSettings, withWavesBlock } from './flow-waves-map.mjs'
+import { RUN_MODES } from './flow-waves-settings.mjs'
 import { reportCheckCommand } from './step-report.mjs'
-import { calibrateCommand, dispatchUsageLines, usageCommand } from './flow-usage-command.mjs'
+import { calibrateCommand, dispatchUsageLines, usageCommand, wavesFitLines } from './flow-usage-command.mjs'
 import { repoRows, localRepoPaths } from './flow-repos.mjs'
 import { hostModule } from './host.mjs'
 import { inFramework, LOCK_FILE, readLock } from './lock.mjs'
 
 const USAGE =
-  'usage: harness flow check | status <n> [--orchestrator <percent>] | next <n> [the run flags] | prompt <n> <step> [--unit <id>] | dispatch <n> <step> [--unit <id>] [--context <percent>] [--orchestrator <percent>] [--account <id>] [--at <YYYY-MM-DD HH:MM>] | audit <n> [--orchestrator <id>[,<id>]] [--top <n>] [--json] | report-check <file> | calibrate [--min <n>] [--subscription <id>] | estimate <n> [--plan <name>] | gate <n> <step> [--unit <id>] [--five-hour <pct>[@<reset>]] [--weekly <pct>[@<reset>]] [--cost <usd>] [--plan <name>] | sample <n> <flow-start|step-start|step-end|flow-end> [<step>] [--unit <id>] [--plan <name>] [the reading flags] [--tokens <n>] [--model <name>] [--start cold|warm] — the run flags of status, next, gate and dispatch: [--run steps|waves] [--workers <n>] [--rolling | --strict]'
+  'usage: harness flow check | status <n> [--orchestrator <percent>] | next <n> [the run flags] | waves <n> [--switch waves|steps] [--rolling on|off] [the reading flags of gate] | prompt <n> <step> [--unit <id>] | dispatch <n> <step> [--unit <id>] [--context <percent>] [--orchestrator <percent>] [--account <id>] [--at <YYYY-MM-DD HH:MM>] | audit <n> [--orchestrator <id>[,<id>]] [--top <n>] [--json] | report-check <file> | calibrate [--min <n>] [--subscription <id>] | estimate <n> [--plan <name>] | gate <n> <step> [--unit <id>] [--five-hour <pct>[@<reset>]] [--weekly <pct>[@<reset>]] [--cost <usd>] [--plan <name>] | sample <n> <flow-start|step-start|step-end|flow-end> [<step>] [--unit <id>] [--plan <name>] [the reading flags] [--tokens <n>] [--model <name>] [--start cold|warm] — the run flags of status, next, gate and dispatch: [--run steps|waves] [--workers <n>] [--rolling | --strict]'
 
 const pad = (number) => String(number).padStart(2, '0')
 /** The time now as the log writes it, `YYYY-MM-DD HH:MM`, local. */
@@ -170,6 +181,81 @@ export function briefDispatch(lines) {
   return kept
 }
 
+// The hints about units that are not done: a unit already done needs no area and no Needs any more
+function openHints(hints, view) {
+  const open = new Set(view.units.filter((unit) => unit.state !== 'done').map((unit) => unit.key))
+  return {
+    noArea: hints.noArea.filter((key) => open.has(key)),
+    wider: hints.wider.filter((each) => open.has(each.unit)),
+    mentioned: hints.mentioned.filter((each) => open.has(each.unit))
+  }
+}
+
+// `harness flow waves <n>`: the mode, the limit, the units that run, those that can start and those that wait with the reason, the hints about the needs and the areas;
+// with `--switch waves|steps` or `--rolling on|off` it sets that in the flow's settings block and changes nothing else (the map is written by `harness plan summary`)
+function wavesCommand({ words, flags, flow, dir, facts, logText, root, profile, runtimes, now, settings, plan }) {
+  const rollingWord = flags.rolling ? words[2] : undefined
+  if (words.length === 3 && !flags.rolling) return { lines: [USAGE], code: 2 }
+  if (rollingWord !== undefined && !['on', 'off'].includes(rollingWord)) return fail('--rolling takes on or off.')
+  if (flags.switch !== undefined && !RUN_MODES.includes(flags.switch))
+    return fail(`--switch is one of ${RUN_MODES.join(', ')}.`)
+  const change = { run: flags.switch, rolling: rollingWord === undefined ? undefined : rollingWord === 'on' }
+  if (change.run !== undefined || change.rolling !== undefined) {
+    const path = join(root, dir, flow.file)
+    const edited = withSettings(readFileSync(path, 'utf8'), change)
+    if (edited.error) return fail(`${dir}/${flow.file}: ${edited.error}.`)
+    writeFileSync(path, edited.text)
+    return {
+      lines: [
+        `Set ${[change.run !== undefined ? `run to "${change.run}"` : null, change.rolling !== undefined ? `waves.rolling to ${change.rolling}` : null].filter(Boolean).join(' and ')} in the settings block of ${dir}/${flow.file}; nothing else changed.`,
+        'Log the change in a "running" entry (its Run field) and run `harness plan summary` to write or update the map of waves.'
+      ],
+      code: 0
+    }
+  }
+  // Waves are read whatever the mode is; by steps the lists say what waves would do
+  const shown = { ...settings, run: 'waves' }
+  const view = wavesView({ flow, facts, logText, settings: shown })
+  const unitFacts = { ...facts, ...planUnitFacts(plan) }
+  const units = unitsOf(flow, unitFacts, settings.pins)
+  const textOf = (id) => {
+    const file = unitFacts.files?.get(id)
+    return file && existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf8') : null
+  }
+  const lines = [
+    `Flow ${flow.number} — ${flow.title}: ${modeLine(settings)}`,
+    ...(settings.run === 'waves' ? [] : ['It runs by steps; the lists below say what it would do by waves.']),
+    ...startLines({
+      flow,
+      plan: view.plan,
+      settings: shown,
+      harness: `node ${inFramework(profile, 'tools/harness.mjs')}`
+    }),
+    ...wavesFitLines({
+      flow,
+      units: {
+        running: view.plan.running.map((each) => ({ key: each.key, step: narrowStep(each.step, each.id, facts) })),
+        ready: view.plan.start.map((each) => ({ key: each.key, step: narrowStep(each.step, each.id, facts) }))
+      },
+      profile,
+      root,
+      runtimes,
+      flags,
+      now
+    }),
+    ...hintLines({ hints: openHints(waveHints(units, textOf), view), circles: needsCircles(units) })
+  ]
+  const text = readFileSync(join(root, dir, flow.file), 'utf8')
+  const wanted = wantsWavesBlock(flow, profile)
+  const state = !text.includes(WAVES_START)
+    ? 'absent'
+    : withWavesBlock(text, wavesBlock(flow, unitFacts)) === text
+      ? 'current'
+      : 'stale'
+  lines.push(mapLine({ state, wanted }))
+  return { lines, code: 0 }
+}
+
 /**
  * Runs one `harness flow` command.
  * @param {{ words: string[], flags?: object, root: string, profile: object, git?: Function, lockOf?: Function, template?: string, runtimes?: object, now?: string, remote?: object }} options
@@ -188,7 +274,16 @@ export function flowCommand({ words, flags = {}, root, profile, git, lockOf, tem
   if (action === 'calibrate' && words.length === 1) return calibrateCommand({ flags, root, profile, runtimes })
   if (action === 'audit' && words.length === 2 && /^\d+$/.test(number ?? ''))
     return auditCommand({ number, flags, root, profile, runtimes })
-  const lengths = { status: [2], next: [2], estimate: [2], prompt: [3], dispatch: [3], gate: [3], sample: [3, 4] }
+  const lengths = {
+    status: [2],
+    next: [2],
+    waves: [2, 3],
+    estimate: [2],
+    prompt: [3],
+    dispatch: [3],
+    gate: [3],
+    sample: [3, 4]
+  }
   if (!lengths[action]?.includes(words.length) || !/^\d+$/.test(number ?? '')) {
     return { lines: [USAGE], code: 2 }
   }
@@ -203,10 +298,11 @@ export function flowCommand({ words, flags = {}, root, profile, git, lockOf, tem
   if (flow.problems.length)
     return fail(`${read.dir}/${flow.file}: ${flow.problems.join('; ')}; run \`harness flow check\`.`)
   const remoteSeen = remoteFacts({ root, profile, flow, remote })
+  const plan = planFacts({ root, profile })
   const facts = gatherFacts({
     root,
     profile,
-    plan: planFacts({ root, profile }),
+    plan,
     git,
     lockOf: lockOf ?? remoteSeen.lockOf,
     pullRequestsOf: remoteSeen.pullRequestsOf
@@ -223,6 +319,21 @@ export function flowCommand({ words, flags = {}, root, profile, git, lockOf, tem
   const unit = typeof flags.unit === 'string' && flags.unit.trim() ? flags.unit.trim() : null
   const harnessCommand = `node ${inFramework(profile, 'tools/harness.mjs')}`
 
+  if (action === 'waves')
+    return wavesCommand({
+      words,
+      flags,
+      flow,
+      dir: read.dir,
+      facts,
+      logText,
+      root,
+      profile,
+      runtimes,
+      now,
+      settings,
+      plan
+    })
   if (unit && !['gate', 'sample', 'prompt', 'dispatch'].includes(action))
     return fail('--unit names the task or issue of a step: prompt, dispatch, gate and sample take it.')
   const unitStep = action === 'sample' ? words[3] : step

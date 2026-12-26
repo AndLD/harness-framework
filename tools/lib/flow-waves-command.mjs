@@ -43,3 +43,31 @@ export function startLines({ flow, plan, settings, harness }) {
     )
   return lines
 }
+
+/** The hints of `harness flow waves`: units without areas, the needs of a step that are wider than a task's, an id a text mentions and its `Needs` leaves out. */
+export function hintLines({ hints, circles }) {
+  const lines = []
+  for (const circle of circles)
+    lines.push(`A circle in the Needs: ${[...circle, circle[0]].join(' → ')}; the map cannot place these units.`)
+  if (hints.noArea.length)
+    lines.push(`Without Touches: (each runs alone, and nothing runs beside it): ${hints.noArea.join(', ')}.`)
+  for (const each of hints.wider)
+    lines.push(
+      `Hint: ${each.unit} sits in a step that needs step ${each.step} as a whole, while its own Needs name ${each.named.join(', ')} of ${each.all.join(', ')}; the step's Needs are wider than the task's.`
+    )
+  for (const each of hints.mentioned)
+    lines.push(
+      `Hint: the text of ${each.unit} mentions ${each.ids.join(', ')}, which its Needs leave out; a hint, not a refusal.`
+    )
+  return lines
+}
+
+/** The line that says whether the flow's file holds a map of waves that agrees with its scope: `current`, `stale`, `absent` (and whether it is wanted). */
+export const mapLine = ({ state, wanted }) =>
+  state === 'current'
+    ? 'The map of waves in the flow file agrees with its scope.'
+    : state === 'stale'
+      ? 'The map of waves in the flow file is stale: run `harness plan summary`.'
+      : wanted
+        ? 'The flow file has no map of waves yet: run `harness plan summary`.'
+        : 'The flow file has no map of waves (the flow runs by steps and asked for none).'
