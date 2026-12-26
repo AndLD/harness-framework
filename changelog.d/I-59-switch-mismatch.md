@@ -1,0 +1,1 @@
+Changed: `harness flow waves`, `status` and `next` say, in the line that gives the mode, when the settings block of the flow and its newest "running" entry give a different `run`, `rolling` or `workers` (the entry wins until a newer one is logged), so that a `--switch` that no entry records no longer reads as done.

@@ -61,5 +61,6 @@ It is read to find out whether a new report is a problem that was fixed already.
 | [I-55](./I-55.md) | The framework's own plan records count as code, so a flow's record runs the whole CI | checks | 2 | [#280](https://github.com/AndLD/harness-framework/issues/280) |
 | [I-56](./I-56.md) | An old development version is named the current release after its final version is released | checks | 1 | [#276](https://github.com/AndLD/harness-framework/issues/276) |
 | [I-57](./I-57.md) | `harness check links` crashes when a tracked file was moved or deleted and the change is not staged | checks | 1 | — |
+| [I-59](./I-59.md) | `harness flow waves --switch` leaves the next reading on the old mode, with no word that the settings and the log disagree | procedures | 1 | — |
 <!-- issue-queue:end -->
 | [I-38](./I-38.md) | The session start carries the text of users' reports, and no test plants a payload | procedures | 2 | the [first security review](../../../quality-reviews/security/2026-11-08.md), findings S-20261108-01 and S-20261108-02 |

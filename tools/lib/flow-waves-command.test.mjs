@@ -270,3 +270,27 @@ test('flow check refuses a bad setting, a pin that names nothing, and a unit tha
   assert.equal(call(['check'], project()).code, 0)
   assert.equal(call(['check'], project({ settings: '{ "mode": "seamless" }' })).code, 0)
 })
+
+test('a switch that no "running" entry records is said on every reading of the mode (I-59)', () => {
+  // The settings were switched to steps, the newest "running" entry still says waves, and it wins
+  const scratch = project({
+    settings: '{ "mode": "seamless", "run": "steps" }',
+    log: LOG().replace('**Steps:** 1 to 2', '**Steps:** 1 to 2 · **Run:** by waves, strict · **Workers:** 3')
+  })
+  for (const action of ['waves', 'status', 'next']) {
+    const out = text(call([action, '1'], scratch))
+    assert.match(out, /Run: by waves, strict, 3 workers \(the "running" entry of the log\)\./, action)
+    assert.match(
+      out,
+      /The entry wins, so run: the settings say steps, the newest "running" entry says waves: log a "running" entry/,
+      action
+    )
+  }
+  // Agreeing settings, and the owner's word, add nothing
+  const agree = project({
+    settings: '{ "mode": "seamless", "run": "waves" }',
+    log: LOG().replace('**Steps:** 1 to 2', '**Steps:** 1 to 2 · **Run:** by waves, strict')
+  })
+  assert.doesNotMatch(text(call(['waves', '1'], agree)), /The entry wins/)
+  assert.doesNotMatch(text(call(['waves', '1'], scratch, { flags: { run: 'steps' } })), /The entry wins/)
+})
