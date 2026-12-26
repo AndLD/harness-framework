@@ -1,0 +1,1 @@
+Changed: the step prompt tells a worker that its report is its last message and that it starts no background wait after it, and `harness flow dispatch` says, for a worker on the command line, where to find the report when the last message is a notice (the last message of its transcript that starts with `Status:`).
