@@ -283,6 +283,22 @@ export function mismatchOf(marked, computed) {
   return `marked ${marked || 'empty'}, the repository shows ${computed}`
 }
 
+const OWNER = 'waits for the owner'
+
+/**
+ * The units that wait for the owner, from the entries of a log: the newest decision entry that names a unit reads "waits for the owner" (a later one with another
+ * choice ends the wait). The one reading of it, by waves and by steps alike (I-60).
+ */
+export function waitingUnits(entries) {
+  const newest = new Map()
+  for (const entry of entries) {
+    if (entry.kind === 'decision' && entry.unit) newest.set(entry.unit, entry.choice ?? '')
+  }
+  return new Set(
+    [...newest].filter(([, choice]) => choice.trim().toLowerCase().startsWith(OWNER)).map(([unit]) => unit)
+  )
+}
+
 /**
  * The truth of a flow: `{ steps, mismatches, claim, open, next, finished }`. Each step is `{ id, kind, marked, computed, evidence, state, mismatch }`; `next` is
  * the first step that is not done and whose `Needs` are, or null; `finished` when every step is done. `entries` are those of `logEntries`. `waves` is `null` for a
@@ -291,11 +307,14 @@ export function mismatchOf(marked, computed) {
  */
 export function flowTruth(flow, facts, entries = [], waves = null) {
   const log = logTruth(entries, waves)
+  const waiting = waitingUnits(entries)
   const steps = flow.steps.map((step) => {
     const read = stepTruth(step, facts, waves)
     // By waves, a step is 🟡 while a unit of it runs, ⏸ when nothing of it runs and a unit waits for the owner, ✅ when its last unit is done (`stepStateByUnits`)
     const byUnits = waves?.stepStates?.get(step.id) ?? null
-    const computed = byUnits ?? read.state
+    // By steps a step that holds a unit waiting for the owner is ⏸ as well, not a step to start: the log says so before any State column does (I-60)
+    const held = !waves && read.state !== DONE && stepIds(step, facts).some((id) => waiting.has(id)) ? WAITING[0] : null
+    const computed = byUnits ?? held ?? read.state
     const evidence = byUnits ? `${read.evidence}; by its units: ${byUnits}` : read.evidence
     return {
       id: step.id,
