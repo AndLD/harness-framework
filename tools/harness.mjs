@@ -23,7 +23,7 @@
 //                                                                 layers, links, paths, core, plan, flows, changelog, probes, product-knowledge
 //   harness check all [--verbose]                                             every check, then the project's own (`checks.project`)
 //   harness plan summary [--check]                                write (or compare) the summary of the plan index
-//   harness flow check | status <n> | next <n> | prompt <n> <step>   the flows of the plan (the procedure run-flow): check them (`check flows`), recompute the state of
+//   harness flow check | status <n> | next <n> | prompt <n> <step> [--unit <id>]   the flows of the plan (the procedure run-flow): check them (`check flows`), recompute the state of
 //     | dispatch <n> <step> [--context <percent>] [--account <id>] [--at <time>]     a flow's steps from the repository, print its next step with its prompt, the prompt of a step, or
 //                                                                 how to hand a step to a worker: its executor, a fresh or the previous worker (reuse), the means
 //     | audit <n> [--orchestrator <id>[,<id>]] [--top <n>] [--json]   where the tokens of a flow went, by tool, command, step and session, from the runtime's transcripts
@@ -102,12 +102,12 @@ const USAGE = `usage: harness <command>
   review measure
   check <${Object.keys(CHECKS).join('|')}|all> [--verbose]
   plan summary [--check]
-  flow check | status <n> | next <n> | prompt <n> <step> | dispatch <n> <step> [--context <percent>] [--account <id>] [--at <time>] [--brief]
+  flow check | status <n> | next <n> | prompt <n> <step> [--unit <id>] | dispatch <n> <step> [--unit <id>] [--context <percent>] [--account <id>] [--at <time>] [--brief]
   flow audit <n> [--orchestrator <id>[,<id>]] [--top <n>] [--json]
   flow report-check <file>
   flow calibrate [--min <n>] [--subscription <id>]
-  flow estimate <n> [--plan <name>] | gate <n> <step> [--five-hour <pct>[@<reset>]] [--weekly <pct>[@<reset>]] [--cost <usd>] [--plan <name>] [--at <time>]
-  flow sample <n> <flow-start|step-start|step-end|flow-end> [<step>] [the reading flags] [--tokens <n>] [--model <name>] [--start cold|warm]
+  flow estimate <n> [--plan <name>] | gate <n> <step> [--unit <id>] [--five-hour <pct>[@<reset>]] [--weekly <pct>[@<reset>]] [--cost <usd>] [--plan <name>] [--at <time>]
+  flow sample <n> <flow-start|step-start|step-end|flow-end> [<step>] [--unit <id>] [the reading flags] [--tokens <n>] [--model <name>] [--start cold|warm]
   plan-write on|off|state [--folders <a,b>] [--scope project|local|user]
   plan split <phase>
   plan promote <B-n> --phase <n> [--agent <marker>] [--size <n>] --approved
@@ -126,6 +126,9 @@ const USAGE = `usage: harness <command>
   adapter test <path> [--only <pattern>]`
 
 const FLAGS_WITH_VALUE = new Set([
+  '--run',
+  '--workers',
+  '--unit',
   '--range',
   '--from',
   '--to',
@@ -169,6 +172,8 @@ const FLAGS_WITH_VALUE = new Set([
 // Flags that may be given several times; their values are collected in a list
 const REPEATED_FLAGS = new Set(['--set'])
 const BOOLEAN_FLAGS = new Set([
+  '--rolling',
+  '--strict',
   '--audit',
   '--local',
   '--check',

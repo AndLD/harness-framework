@@ -28,6 +28,7 @@ the version"), the pull requests it opened and their state, never by the task id
 
 Build these tasks and issues, in this order. Do the first one that is not done; a done one is only a prerequisite.
 {idList}
+You build {unit} only, a unit of the step's scope ({unitOf}): the other tasks and issues of it are other workers' units, which run beside you or later. Touch nothing that is theirs.
 Follow the procedure `start-task` for each, and finish each by its definition of done.
 
 ## cut
