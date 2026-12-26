@@ -302,3 +302,27 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-26 04:18 — step 12b started
 - **Executor:** session, continued (warm) · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 3.6%, weekly 0.5% · **Start:** warm
 - **Usage before:** 5-hour 47% (resets 2026-12-26T05:30:00Z) · weekly 35% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-26 04:33 — decision D2: the optional runtime role `worktree-holds`, and what an idle session means
+- **Options:** (a) as built: a session that is not archived keeps its folder; (b) only a working session keeps it, an idle one does not, and what cannot be told is kept; (c) no role, processes only.
+- **Own analysis:** (b). The worker of a finished unit is an idle session that is not archived, so with (a) the command would clear nothing. The role is a minor addition to contract 2, as the optional roles before it.
+- **Worker's recommendation:** the role as D1, and to look in the trial at how many folders idle sessions keep.
+- **Choice:** (b); sent back to the worker of step 12b, on the task 7.5 · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-26 04:44 — step 12b ended: done
+- **Usage after:** 5-hour 54% (resets 2026-12-26T05:30:00Z) · weekly 36% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +7%, weekly +1%, with the correction, the orchestrator's own work and perhaps another project's; estimated 5-hour 3.6%, weekly 0.5% · **Pull requests merged:** #326 (7.4, of step 12a), #328 (7.5); the correction, #329, has auto-merge on and its last check running · **Ids done:** 7.4, 7.5 · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c, context 44% after the step
+- **Report:** `harness worktree clear` with a dry run, on named folders only; an idle session no longer keeps its folder, a working one does. What it can miss is in the log of 7.5. It ran on scratch folders only.
+- **Deviation:** the worker tried one local commit with the hooks switched off (`core.hooksPath=/dev/null`); auto mode refused it, the commit was made again with the hooks, and nothing was pushed that way. The brief of step 13 says that hooks are never switched off.
+
+### 2026-12-26 04:44 — stop: waits for the owner
+- **Digest:** 7.1, 7.2, 7.4 and 7.5 are built. The trial (step 13) is next.
+- **Usage:** as in the step above; the gate says GO for step 13, whose estimate (2 SP) does not count the workers that the trial itself starts.
+- **Next:** the trial needs two things from the owner. A repository on the host with branch protection and CI, since the plan holds too few independent tasks for real work: a small public one, because the rulesets are not there for a private one on this plan; it is archived after the trial. And a turn of the owner, on which the app starts a new session: the worker of step 12b has run three steps and is over the context limit for reuse.
+
+### 2026-12-26 14:12 — decision D4: a public repository for the trial
+- **Question:** may the trial use a repository on the owner's account, and what happens to it afterwards?
+- **Choice:** yes, public, named `harness-framework-waves-trial`; it is not archived afterwards, because the owner wants to look at it · **Decided by:** the owner, in the chat. It replaces the plan of the stop above to archive it. Created empty but for a README.
+
+### 2026-12-26 14:12 — step 13 started
+- **Executor:** session · **Worker:** local_6aba77c4-b3b0-4a35-97f1-2c86c95c73cf · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 3.6%, weekly 0.5%, without the workers of the trial · **Start:** cold
+- **Usage before:** 5-hour 13% (resets 2026-12-26T15:30:00Z) · weekly 50% (resets 2026-12-27T21:00:00Z). The brief stops the trial at 85% of the 5-hour or 60% of the weekly window.
