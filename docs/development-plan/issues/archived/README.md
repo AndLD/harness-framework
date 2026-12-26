@@ -63,5 +63,6 @@ It is read to find out whether a new report is a problem that was fixed already.
 | [I-57](./I-57.md) | `harness check links` crashes when a tracked file was moved or deleted and the change is not staged | checks | 1 | — |
 | [I-59](./I-59.md) | `harness flow waves --switch` leaves the next reading on the old mode, with no word that the settings and the log disagree | procedures | 1 | — |
 | [I-60](./I-60.md) | By steps, `harness flow next` names a step whose unit waits for the owner, and a worker is started on it | procedures | 1 | — |
+| [I-61](./I-61.md) | One pull request merged with no `Plan:` line fails the documentation check of every other open pull request, and the prompt of a worker does not say where the line goes | Git rules | 2 | — |
 <!-- issue-queue:end -->
 | [I-38](./I-38.md) | The session start carries the text of users' reports, and no test plants a payload | procedures | 2 | the [first security review](../../../quality-reviews/security/2026-11-08.md), findings S-20261108-01 and S-20261108-02 |
