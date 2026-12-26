@@ -89,7 +89,8 @@ test('the settings of a run come from the owner, then the log, the flow, the pro
     workers: 3,
     pins: {},
     maxLoad: undefined,
-    source: 'the settings'
+    source: 'the settings',
+    differs: []
   })
   const settings = wavesSettings({ flow: own, profile })
   assert.deepEqual([settings.run, settings.rolling, settings.workers, settings.maxLoad], ['steps', true, 2, 2])
@@ -102,6 +103,12 @@ test('the settings of a run come from the owner, then the log, the flow, the pro
     [logged.run, logged.rolling, logged.workers, logged.source],
     ['waves', false, 4, 'the "running" entry of the log']
   )
+  // The newest entry wins over the settings, and the settings block says otherwise: the difference is kept for the line that reads the mode (I-59)
+  assert.deepEqual(logged.differs, [
+    { key: 'run', settings: 'steps', entry: 'waves' },
+    { key: 'rolling', settings: true, entry: false },
+    { key: 'workers', settings: 2, entry: 4 }
+  ])
   const word = wavesSettings({ flow: own, profile, logText, flags: { run: 'steps', workers: '1', rolling: true } })
   assert.deepEqual([word.run, word.rolling, word.workers, word.source], ['steps', true, 1, 'the owner’s word'])
   assert.deepEqual(runningEntryOf('## Entries\n\n### 2026-12-26 10:00 — running\n- **Orchestrator:** s1\n'), {

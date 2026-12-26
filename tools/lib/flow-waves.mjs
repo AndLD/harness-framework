@@ -54,7 +54,15 @@ export function wavesSettings({ flow, profile, flags = {}, logText = '' }) {
   const workersFlag = flags.workers === undefined ? undefined : Number(flags.workers)
   const rollingFlag = flags.rolling ? true : flags.strict ? false : undefined
   const run = first(flags.run, logged.run, own.run, project.run, WAVES_DEFAULTS.run)
+  // What the settings alone say, for the note when the newest "running" entry (which wins over them) says otherwise (I-59)
+  const said = {
+    run: first(own.run, project.run, WAVES_DEFAULTS.run),
+    rolling: first(own.waves?.rolling, project.waves?.rolling, WAVES_DEFAULTS.rolling),
+    workers: first(own.waves?.workers, project.waves?.workers, WAVES_DEFAULTS.workers)
+  }
+  const differs = ['run', 'rolling', 'workers'].filter((key) => logged[key] !== undefined && logged[key] !== said[key])
   return {
+    differs: differs.map((key) => ({ key, settings: said[key], entry: logged[key] })),
     run,
     rolling: first(rollingFlag, logged.rolling, own.waves?.rolling, project.waves?.rolling, WAVES_DEFAULTS.rolling),
     workers: first(workersFlag, logged.workers, own.waves?.workers, project.waves?.workers, WAVES_DEFAULTS.workers),

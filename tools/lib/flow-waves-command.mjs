@@ -6,7 +6,16 @@ const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`
 
 /** The line that says how the flow runs: the mode, the limit and where they came from. */
 export const modeLine = (settings) =>
-  `Run: ${runField(settings)}${settings.run === 'waves' ? `, ${plural(settings.workers, 'worker')}` : ''} (${settings.source}).`
+  `Run: ${runField(settings)}${settings.run === 'waves' ? `, ${plural(settings.workers, 'worker')}` : ''} (${settings.source}).${disagreement(settings)}`
+
+// One more sentence when the settings block and the newest "running" entry give different values: the entry wins until a newer one is logged (I-59)
+function disagreement(settings) {
+  if (settings.source !== 'the "running" entry of the log' || !settings.differs?.length) return ''
+  const words = settings.differs.map(
+    ({ key, settings: said, entry }) => `${key}: the settings say ${said}, the newest "running" entry says ${entry}`
+  )
+  return ` The entry wins, so ${words.join('; ')}: log a "running" entry for the mode you mean, or make the settings agree.`
+}
 
 const unitText = (unit) => `${unit.key}${unit.id ? ` (step ${unit.stepId})` : ` [${unit.kind}]`}`
 
