@@ -294,3 +294,25 @@ test('a switch that no "running" entry records is said on every reading of the m
   assert.doesNotMatch(text(call(['waves', '1'], agree)), /The entry wins/)
   assert.doesNotMatch(text(call(['waves', '1'], scratch, { flags: { run: 'steps' } })), /The entry wins/)
 })
+
+test('by steps a step that holds a unit waiting for the owner is ⏸, as it is by waves (I-60)', () => {
+  const entries = `
+### 2026-12-26 10:05 — decision D3: which way
+- **Unit:** 1.1 · **Choice:** waits for the owner
+`
+  const held = project({ log: LOG(entries) })
+  const steps = text(call(['next', '1'], held, { flags: { run: 'steps' } }))
+  assert.match(steps, /^Next step of flow 1: 1 \[tasks\], state ⏸\./)
+  assert.match(
+    text(call(['status', '1'], held, { flags: { run: 'steps' } })),
+    /step 1 \[tasks\] marked ⬜, repository ⏸/
+  )
+  // Another unit's decision, or none, leaves the step as it was; a later choice ends the wait
+  const other = LOG(entries.replace('1.1', '3.9'))
+  assert.match(text(call(['next', '1'], project({ log: other }), { flags: { run: 'steps' } })), /state ⬜\./)
+  const ended = LOG(`${entries}
+### 2026-12-26 10:20 — decision D3: which way, again
+- **Unit:** 1.1 · **Choice:** go on
+`)
+  assert.match(text(call(['next', '1'], project({ log: ended }), { flags: { run: 'steps' } })), /state ⬜\./)
+})

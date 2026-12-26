@@ -3,7 +3,7 @@
 // (`gatherFacts`) and on the text of the flow's log, so that `harness flow status`, `next`, `gate` and `dispatch` read the units one way, and the generated map of the
 // waves and its command (task 7.4) read them from here.
 import { entryBody, entryField, logHeadings } from './flow-check.mjs'
-import { flowTruth, idState, logEntries, stepIds } from './flow-status.mjs'
+import { flowTruth, idState, logEntries, stepIds, waitingUnits } from './flow-status.mjs'
 import { RUN_FIELD } from './flow-waves-settings.mjs'
 
 export { pinProblems, RUN_FIELD, RUN_MODES, runFlagProblems, wavesSettingsProblems } from './flow-waves-settings.mjs'
@@ -12,7 +12,6 @@ export { pinProblems, RUN_FIELD, RUN_MODES, runFlagProblems, wavesSettingsProble
 export const WAVES_DEFAULTS = Object.freeze({ run: 'steps', rolling: false, workers: 3 })
 /** The kinds of step that run alone and that no later unit overtakes: a cut takes what the integration branch holds, and a decision may change what follows. */
 export const HARD_KINDS = Object.freeze(['cut', 'consumer-take', 'decision'])
-const OWNER = 'waits for the owner'
 const DONE_MARK = '✅'
 const PLAN_ID = /\b(?:\d+\.\d+[a-z]?|[IB]-\d+)\b/g
 
@@ -97,13 +96,7 @@ export function logUnits(entries) {
       started.add(unitKey(entry.step, entry.unit))
     } else if (entry.kind === 'ended') open.delete(unitKey(entry.step, entry.unit))
   }
-  const newest = new Map()
-  for (const entry of entries) {
-    if (entry.kind === 'decision' && entry.unit) newest.set(entry.unit, entry.choice ?? '')
-  }
-  const waiting = new Set(
-    [...newest].filter(([, choice]) => choice.trim().toLowerCase().startsWith(OWNER)).map(([unit]) => unit)
-  )
+  const waiting = waitingUnits(entries)
   return { open, started, waiting }
 }
 
