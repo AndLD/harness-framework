@@ -44,6 +44,7 @@
 //   harness coverage check-changed [--skip-missing] <base> [<package>...]   the files changed since <base> meet the coverage gate
 //   harness coverage merge <artifacts> [--out <dir>] [<package>...]         merge the coverage shards of CI and hold the total to the gate
 //   harness coverage summarize [--skip-missing] [<package>...]              write the neutral summary of the last local run of a package (a tool that does not write it)
+//   harness worktree clear <folder>... [--dry-run]                remove the linked working copies named, each only when every check passes (not main, not locked, held by no process or idle session, nothing uncommitted or unpushed)
 //   harness branch update [--previous <branch>]                   bring the integration branch into the branch of a stacked task after the squash merge of the one under it
 //   harness host protect [--repo <owner/name>]                    set the protection of the production and the integration branch on the host
 //   harness adapter test <path> [--only <pattern>]                run the conformance suite of its axis on the adapter folder at <path>
@@ -60,6 +61,7 @@ import { CHECKS, checkAll, report, runCheck } from './lib/checks.mjs'
 import { checkChanged, mergeShards, summarizePackages } from './lib/coverage.mjs'
 import { flowCommand } from './lib/flow-command.mjs'
 import { ADAPTER_RUNTIMES } from './lib/runtimes.mjs'
+import { clearWorktrees, runtimeHolds } from './lib/worktree-clear.mjs'
 import { guardCommit, guardPush } from './lib/git-guards.mjs'
 import { adopt } from './lib/adopt.mjs'
 import { init } from './lib/init.mjs'
@@ -121,6 +123,7 @@ const USAGE = `usage: harness <command>
   coverage check-changed [--skip-missing] <base> [<package>...]
   coverage merge <artifacts> [--out <dir>] [<package>...]
   coverage summarize [--skip-missing] [<package>...]
+  worktree clear <folder>... [--dry-run]
   branch update [--previous <branch>]
   host protect [--repo <owner/name>]
   adapter test <path> [--only <pattern>]`
@@ -459,6 +462,18 @@ export async function run(argv, { out = console.log, err = console.error, input 
       })
       messages.forEach((line) => out(line))
       problems.forEach((line) => err(line))
+      return code
+    }
+    if (words[0] === 'worktree' && words[1] === 'clear') {
+      const profile = loadProfile(root)
+      const { lines, code } = clearWorktrees({
+        root,
+        profile,
+        names: words.slice(2),
+        dryRun: flags.dryRun,
+        idle: runtimeHolds(profile, ADAPTER_RUNTIMES)
+      })
+      lines.forEach((line) => (code === 0 ? out(line) : err(line)))
       return code
     }
     if (command === 'branch update') {
