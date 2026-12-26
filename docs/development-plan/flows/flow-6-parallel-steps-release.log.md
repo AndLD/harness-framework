@@ -382,3 +382,16 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Own analysis:** (a). The note covers the list, names no project and no address, and promises no speed-up. The CI job in it equals the template line by line.
 - **Worker's recommendation:** tag at `6217160`, so that #339 is in it; and merge #340. The merge is not done: it is the final cut, after the owner's review.
 - **Choice:** (a) · **Decided by:** the orchestrator (seamless mode). **Done:** the annotated tag `0.7.0-dev.1` on `6217160`.
+
+### 2026-12-26 18:47 — decision D3: the final cut of `0.7.0` and the default number of workers (step 14)
+- **Options:** (a) cut `0.7.0` with a default of 2 workers by waves in `run-flow` and the profile, as the template has it; (b) cut it with 3, and the template back to 3; (c) hold the version for a longer trial.
+- **Own analysis:** (a). Nothing found in the trial is open but I-58, which is older. Two places name two numbers, and the trial gives no reason for the third worker on small units that need each other; a project with many independent units sets 3 for itself. (c) would cost a day of usage to answer a question of speed that no rule depends on.
+- **Worker's recommendation** (steps 13): 2.
+- **Choice:** waits for the owner: the flow stops here in any mode ("Stops for: owner review").
+
+### 2026-12-26 18:47 — stop: the owner's review of step 14
+- **Digest:** `0.7.0-dev.1` is tagged at `6217160` with every check green; #340 stays open for the final version. The trial and its five defects are done.
+- **Decided alone, for review later:** D2: the five defects before the version (step 13a); the off-plan check stays as it is (I-61). D1: the cut of `0.7.0-dev.1`.
+- **Not proven:** a gain in time by waves; the edited CI job on the host of a project that takes the version (step 16 is the first); that a pull request the update workflow brings up to date is no longer held (I-58).
+- **Usage:** 5-hour 6% · weekly 60%, as read at the end of step 13b.
+- **Next:** the owner's answer, then step 15 with a fresh worker, then step 16.
