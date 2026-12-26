@@ -236,7 +236,7 @@ test('flow dispatch hands a step to a fresh worker, then continues the warm one 
 
   const ran = `${LOG.replace('### 2026-11-04 10:01 — step 1 started\n', '')}
 ### 2026-11-04 10:01 — step 1 started
-- **Executor:** session · **Worker:** w-1 · **Account:** one@example.com · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, —
+- **Executor:** session · **Worker:** w-1 · **Account:** team-one · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, —
 
 ### 2026-11-04 10:20 — step 1 ended: done
 - **Usage after:** —
@@ -260,13 +260,25 @@ test('flow dispatch hands a step to a fresh worker, then continues the warm one 
   assert.match(warm, /demo: run `demo start flow-1-step-2 - - "\$\(node tools\/harness\.mjs flow prompt 1 2\)"`/)
   assert.match(warm, /then log: - \*\*Executor:\*\* session · \*\*Worker:\*\* <the id the start returns>/)
 
-  const same = dispatch(['dispatch', '1', '2'], { context: '12', account: 'one@example.com' }).lines.join('\n')
-  assert.match(same, /Account: one@example\.com\./)
+  const same = dispatch(['dispatch', '1', '2'], { context: '12', account: 'team-one' }).lines.join('\n')
+  assert.match(same, /Account: team-one\./)
   assert.match(same, /warm: the same repository; the same account;/)
-  assert.match(same, /reused from step 1 · \*\*Worker:\*\* w-1 · \*\*Account:\*\* one@example\.com/)
-  const other = dispatch(['dispatch', '1', '2'], { context: '12', account: 'two@example.com' }).lines.join('\n')
-  assert.match(other, /Worker: a fresh one \(not w-1: another account \(one@example\.com, then two@example\.com\)\)/)
+  assert.match(same, /reused from step 1 · \*\*Worker:\*\* w-1 · \*\*Account:\*\* team-one/)
+  const other = dispatch(['dispatch', '1', '2'], { context: '12', account: 'team-two' }).lines.join('\n')
+  assert.match(other, /Worker: a fresh one \(not w-1: another account \(team-one, then team-two\)\)/)
   assert.doesNotMatch(other, /If the continue fails/)
+
+  // An account that the runtime names by an address is printed and logged as a label, and an older entry that holds the address still compares (I-63)
+  const address = ['an-account', 'example.invalid'].join('@')
+  const labelled = dispatch(['dispatch', '1', '2'], { context: '12', account: address }).lines.join('\n')
+  assert.match(labelled, /Account: account-[0-9a-f]{8}\./)
+  assert.doesNotMatch(labelled, /example\.invalid|an-account@/)
+  assert.match(labelled, /another account \(team-one, then account-[0-9a-f]{8}\)/)
+  scratch.write('harness-profile.local.json', JSON.stringify({ accounts: { [address]: 'team-one' } }))
+  const named = dispatch(['dispatch', '1', '2'], { context: '12', account: address }).lines.join('\n')
+  assert.match(named, /Account: team-one\./)
+  assert.match(named, /warm: the same repository; the same account;/)
+  scratch.write('harness-profile.local.json', '{}')
 
   const cold = dispatch(['dispatch', '1', '2'], { context: '55', at: '2026-11-04 12:00' }).lines.join('\n')
   assert.match(
