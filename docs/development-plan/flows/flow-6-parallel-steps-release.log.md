@@ -326,3 +326,24 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-26 14:12 — step 13 started
 - **Executor:** session · **Worker:** local_6aba77c4-b3b0-4a35-97f1-2c86c95c73cf · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 3.6%, weekly 0.5%, without the workers of the trial · **Start:** cold
 - **Usage before:** 5-hour 13% (resets 2026-12-26T15:30:00Z) · weekly 50% (resets 2026-12-27T21:00:00Z). The brief stops the trial at 85% of the 5-hour or 60% of the weekly window.
+
+### 2026-12-26 16:17 — step 13 ended: done
+- **Usage after:** 5-hour 66% (resets 2026-12-26T15:30:00Z) · weekly 57% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +53%, weekly +7%, with the trial's workers, the orchestrator and the owner's other work; estimated 5-hour 3.6%, weekly 0.5% without the trial's workers, so it is no sample for the calibration and no escalation (D1) · **Pull requests merged:** #331 · **Ids done:** 7.3 · **Worker:** local_6aba77c4-b3b0-4a35-97f1-2c86c95c73cf, context 38% after the step
+- **Report:** two live runs, eight units each, nothing lost. Strict with 2 workers took 1.11 times the computed time of its units one by one, rolling with 3 workers 0.86; the baseline leaves out the merges, and mode, workers and shape differ, so neither figure proves a gain or which cause it has. The figures are in the README of the trial repository and in 7.3.log.md.
+- **Checked by the orchestrator:** #331 merged with `develop` green; the trial repository is public, not archived, 30 pull requests merged and 3 open; its history holds two commits with the owner's own e-mail.
+- **Deviation:** the worker ran again 9 update runs that GitHub held for a person's approval (`action_required`), in the trial repository only. It told so itself. The next brief says that such a hold is reported, not cleared.
+
+### 2026-12-26 16:17 — decision D2: the defects the trial found, before or after the version
+- **Options:** (a) all four (I-59, I-60, I-61, I-62) before `0.7.0-dev.1`, in a step of their own; (b) only I-59 and I-60, the defects of the new tools; (c) none, after `0.7.0`.
+- **Own analysis:** (a). I-59 and I-60 are defects of what this version brings; I-61 stopped every open pull request in 5 of 14 merges, and by waves several are open at once; I-62 made the orchestrator continue workers for nothing. A consumer that takes `0.7.0` to run by waves meets all four. 5 SP in all.
+- **Worker's recommendation:** I-61 and I-62 before cheap workers run by waves; a token for the update workflow (set here since 2026-12-25, I-58 stays open); a default of 2 workers.
+- **Choice:** (a), as the new step 13a before the cut, which becomes 13b, with I-63 (the log publishes the account's e-mail address), found while the report was read · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-26 16:18 — decision D3: the default number of workers
+- **Options:** (a) 3, the owner's choice; (b) 2, the worker's.
+- **Own analysis:** (a) until the owner says otherwise. Three workers ran together 15% of the time, but the limit was lowered and the flow switched to steps in the middle, the tasks were a few minutes long, and it was one run. The template says 2 since #331 and the profile's default is 3: the two should agree.
+- **Choice:** nothing changes now; the owner decides it at the review of step 14 · **Decided by:** waits for the owner, blocks nothing before step 14.
+
+### 2026-12-26 16:18 — step 13a started
+- **Executor:** session, reused from step 13 · **Worker:** local_6aba77c4-b3b0-4a35-97f1-2c86c95c73cf · **Account:** the same as step 13 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 6 SP, 5-hour 10.8%, weekly 1.5% · **Start:** warm
+- **Usage before:** 5-hour 66% (resets 2026-12-26T15:30:00Z) · weekly 57% (resets 2026-12-27T21:00:00Z)

@@ -20,4 +20,5 @@ A request for something new, which is not a defect, is an item of the [backlog](
 | [I-60](./I-60.md) | By steps, `harness flow next` names a step whose unit waits for the owner, and a worker is started on it | procedures | C1 | 1 | ⬜ | — |
 | [I-61](./I-61.md) | One pull request merged with no `Plan:` line fails the documentation check of every other open pull request, and the prompt of a worker does not say where the line goes | Git rules | C2 | 2 | ⬜ | — |
 | [I-62](./I-62.md) | A worker on the command line may end with a message that is not its step report, and the orchestrator has no other source | runtime adapters | C1 | 1 | ⬜ | — |
+| [I-63](./I-63.md) | The log of a flow names the account by its e-mail address, which a public repository then publishes | procedures | C1 | 1 | ⬜ | — |
 <!-- issue-queue:end -->
