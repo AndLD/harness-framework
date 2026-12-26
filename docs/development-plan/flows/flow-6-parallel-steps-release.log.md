@@ -290,3 +290,15 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-26 04:02 — step 12a started
 - **Executor:** session, continued (warm) · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** warm
 - **Usage before:** 5-hour 41% (resets 2026-12-26T05:30:00Z) · weekly 34% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-26 04:18 — step 12a ended: done
+- **Usage after:** 5-hour 47% (resets 2026-12-26T05:30:00Z) · weekly 35% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +6%, weekly +1%, with the orchestrator's own work and perhaps another project's; estimated 5-hour 5.4%, weekly 0.8% · **Pull requests merged:** #324 (7.2, of step 12); #326 (7.4) is built, with auto-merge on and its last check running · **Ids done:** 7.2; 7.4 when it merges · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c, context 36% after the step
+- **Report:** the block "Waves" of a flow file, built from the scope, and `harness flow waves` with `--switch` and `--rolling`; 998 tests pass. No flow of this repository runs by waves, so none changed. No deviation.
+
+### 2026-12-26 04:18 — decision D1: the recommendations of step 12a
+- **For the brief of the trial (step 13):** `Touches:` on its tasks; a switch in the middle of a run, since the newest "running" entry overrides the settings that `--switch` writes, so the trial shows whether a person is misled by it; and whether the hint about ids that a text mentions is too noisy.
+- **Choice:** nothing is changed before the trial · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-26 04:18 — step 12b started
+- **Executor:** session, continued (warm) · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 3.6%, weekly 0.5% · **Start:** warm
+- **Usage before:** 5-hour 47% (resets 2026-12-26T05:30:00Z) · weekly 35% (resets 2026-12-27T21:00:00Z)
