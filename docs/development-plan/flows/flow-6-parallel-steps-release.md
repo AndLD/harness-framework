@@ -36,7 +36,7 @@ What the triage of 2026-12-23 found, and the features the owner chose from it on
 | 12b | tasks | home | 7.5 | 12a | — | 2 | 0.5% | C2 | ✅ |
 | 13 | tasks | home | 7.3 | 12b | — | 2 | 0.5% | C2 | ✅ |
 | 13a | tasks | home | I-59, I-60, I-61, I-62, I-63 | 13 | — | 6 | 1.6% | C2 | ✅ |
-| 13b | cut | home | `0.7.0-dev.1` | 13a | — | 1 | 0.7% | C2 | ⬜ |
+| 13b | cut | home | `0.7.0-dev.1` | 13a | — | 1 | 0.7% | C2 | 🟡 |
 | 14 | decision | home | the final cut of `0.7.0`, after the trial of 7.3 and a reading of the note of `0.7.0-dev.1` as a project that has only the note | 13b | owner review | 1 | 0.3% | — | ⬜ |
 | 15 | cut | home | `0.7.0` | 14 | — | 1 | 0.7% | C2 | ⬜ |
 | 16 | consumer-take | quaerentor | `0.7.0` | 15 | — | 2 | 0.5% | C2 | ⬜ |
