@@ -371,3 +371,27 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-26 18:31 — step 13b started
 - **Executor:** session, started by the owner from the card · **Worker:** local_5ebd580d-c362-4708-8c06-6e8628187893 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 3.4%, weekly 0.7% · **Start:** cold
 - **Usage before:** 5-hour 1% (resets 2026-12-26T20:30:00Z) · weekly 59% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-26 18:42 — step 13b ended: done
+- **Usage after:** 5-hour 6% (resets 2026-12-26T20:30:00Z) · weekly 60% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +5%, weekly +1%, with the orchestrator's own work; estimated 5-hour 3.4%, weekly 0.7% · **Pull requests:** #340, `release/0.7.0` into `main`, open for the final version · **Worker:** local_5ebd580d-c362-4708-8c06-6e8628187893, two turns (the second for #339), context 17% after the step
+- **Report:** the note was tried on a scratch project from `v0.6.1`: the sync, the three edits of the CI job, a flow by waves, the refusal of `pre-push` and the rollback. Not tried: the edited workflow on a real host, a project with its own adapters or its own tools for waves, real workers, `Touches:` on a task (the trial of 7.3 ran the last two).
+
+### 2026-12-26 18:42 — decision D1: the cut of `0.7.0-dev.1`
+- **What the version changes** (the orchestrator's own list, from the fragments, before it read the note): the CI job `documentation` is copied by hand; open branches of tasks without a `Plan:` line; `custom`, `flows.run` and `flows.waves` go before a rollback; the rows of old development versions; the Model cell with two models; the account's label in a flow's log; what replaces a project's own tools for waves; two optional roles of adapters; three sections on tests with nothing required.
+- **Options:** (a) tag it at the head of `release/0.7.0` (`6217160`) once its checks are green, and keep #340 open for the final version; (b) send the note back.
+- **Own analysis:** (a). The note covers the list, names no project and no address, and promises no speed-up. The CI job in it equals the template line by line.
+- **Worker's recommendation:** tag at `6217160`, so that #339 is in it; and merge #340. The merge is not done: it is the final cut, after the owner's review.
+- **Choice:** (a) · **Decided by:** the orchestrator (seamless mode). **Done:** the annotated tag `0.7.0-dev.1` on `6217160`.
+
+### 2026-12-26 18:47 — decision D3: the final cut of `0.7.0` and the default number of workers (step 14)
+- **Options:** (a) cut `0.7.0` with a default of 2 workers by waves in `run-flow` and the profile, as the template has it; (b) cut it with 3, and the template back to 3; (c) hold the version for a longer trial.
+- **Own analysis:** (a). Nothing found in the trial is open but I-58, which is older. Two places name two numbers, and the trial gives no reason for the third worker on small units that need each other; a project with many independent units sets 3 for itself. (c) would cost a day of usage to answer a question of speed that no rule depends on.
+- **Worker's recommendation** (steps 13): 2.
+- **Choice:** waits for the owner: the flow stops here in any mode ("Stops for: owner review").
+
+### 2026-12-26 18:47 — stop: the owner's review of step 14
+- **Digest:** `0.7.0-dev.1` is tagged at `6217160` with every check green; #340 stays open for the final version. The trial and its five defects are done.
+- **Decided alone, for review later:** D2: the five defects before the version (step 13a); the off-plan check stays as it is (I-61). D1: the cut of `0.7.0-dev.1`.
+- **Not proven:** a gain in time by waves; the edited CI job on the host of a project that takes the version (step 16 is the first); that a pull request the update workflow brings up to date is no longer held (I-58).
+- **Usage:** 5-hour 6% · weekly 60%, as read at the end of step 13b.
+- **Next:** the owner's answer, then step 15 with a fresh worker, then step 16.
