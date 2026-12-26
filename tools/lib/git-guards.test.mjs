@@ -4,7 +4,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
-import { commitRefusal, guardCommit, guardPush, pushRefusal } from './git-guards.mjs'
+import { commitRefusal, guardCommit, guardPush, planLineRefusal, pushRefusal } from './git-guards.mjs'
 
 const PROTECTED = ['main', 'develop']
 const ZERO = '0'.repeat(40)
@@ -155,7 +155,7 @@ test('a push from a linked worktree runs the gate without the Git variables of t
     spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd: worktree, encoding: 'utf8' })
   writeFileSync(join(worktree, 'b.txt'), 'b')
   inWorktree('add', 'b.txt')
-  inWorktree('commit', '--quiet', '-m', 'change')
+  inWorktree('commit', '--quiet', '-m', 'change', '-m', 'Plan: I-1')
 
   const pushed = inWorktree('push', '--quiet', 'origin', 'bugfix/I-1-x')
   assert.equal(pushed.status, 0, pushed.stderr)
@@ -188,4 +188,52 @@ test('a hook installed from the main checkout runs the tools of the linked workt
   assert.match(run(worktree, 'pre-push').stderr, /tools of worktree/)
   assert.match(run(worktree, 'pre-commit').stderr, /tools of worktree/)
   assert.match(run(main, 'pre-push').stderr, /tools of main/)
+})
+
+test('the commits of a task’s branch must carry its Plan line; a merge, a branch with no id and a longer id do not count (I-61)', () => {
+  const commit = (short, message) => ({ short, message })
+  const ok = commit('a1', 'feat: x\n\nPlan: 2.1')
+  assert.equal(planLineRefusal({ branch: 'feature/2.1-x', commits: [ok] }), null)
+  assert.equal(planLineRefusal({ branch: 'bugfix/I-59-x', commits: [commit('b', 'x\n\nPlan: I-59')] }), null)
+  assert.equal(planLineRefusal({ branch: 'feature/2.1a-x', commits: [commit('b', 'x\n\nPlan: 2.1a, 2.1')] }), null)
+  assert.equal(planLineRefusal({ branch: 'docs/flow-6-step-13-end', commits: [commit('c', 'no line')] }), null)
+  assert.equal(planLineRefusal({ branch: 'feature/2.1-x', commits: [] }), null)
+  const refused = planLineRefusal({
+    branch: 'feature/2.1-x',
+    commits: [ok, commit('b2', 'claim'), commit('c3', 'x\n\nPlan: 2.11'), commit('d4', 'Plan: I-2.1')]
+  })
+  assert.match(refused, /^The commits b2, c3, d4 of feature\/2\.1-x have no "Plan: 2\.1" line/)
+  assert.match(refused, /fails the off-plan check of every other pull request/)
+})
+
+test('the pre-push guard reads the commits a push adds on a task’s branch, and lets a push with the line through', () => {
+  const { root, git } = repository('develop')
+  const remote = mkdtempSync(join(tmpdir(), 'git-guards-remote-'))
+  dirs.push(remote)
+  execFileSync('git', ['init', '--quiet', '--bare', remote])
+  writeFileSync(join(root, 'a.txt'), 'a')
+  git('add', '.')
+  git('commit', '--quiet', '-m', 'root')
+  git('remote', 'add', 'origin', remote)
+  git('push', '--quiet', '--no-verify', 'origin', 'develop')
+  git('fetch', '--quiet', 'origin')
+  git('checkout', '--quiet', '-b', 'feature/1.1-x')
+  git('commit', '--quiet', '--allow-empty', '-m', 'chore(plan): claim task 1.1')
+  const sha = () => git('rev-parse', 'HEAD').stdout.trim()
+  const zero = '0'.repeat(40)
+  const push = (remoteSha) =>
+    guardPush({ stdin: `refs/heads/feature/1.1-x ${sha()} refs/heads/feature/1.1-x ${remoteSha}`, profile, root })
+  const refused = push(zero)
+  assert.equal(refused.code, 1)
+  assert.match(refused.message, /no "Plan: 1\.1" line/)
+  git('commit', '--quiet', '--amend', '--allow-empty', '-m', 'chore(plan): claim task 1.1', '-m', 'Plan: 1.1')
+  assert.equal(push(zero).code, 0)
+  // A push to a remote branch that exists reads only what it adds
+  const tip = sha()
+  git('commit', '--quiet', '--allow-empty', '-m', 'second commit with no line')
+  assert.equal(push(tip).code, 1)
+  assert.equal(push(zero).code, 1)
+  // With no integration branch on the remote the guard cannot say, and lets the push through
+  git('update-ref', '-d', 'refs/remotes/origin/develop')
+  assert.equal(push(zero).code, 0)
 })

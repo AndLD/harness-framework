@@ -410,7 +410,7 @@ export async function run(argv, { out = console.log, err = console.error, input 
     if (words[0] === 'guard' && words.length === 2 && ['pre-commit', 'pre-push'].includes(words[1])) {
       const profile = loadProfile(root)
       const { code, message } =
-        words[1] === 'pre-commit' ? guardCommit({ root, profile }) : guardPush({ stdin: readStdin(), profile })
+        words[1] === 'pre-commit' ? guardCommit({ root, profile }) : guardPush({ stdin: readStdin(), profile, root })
       if (message) {
         err(message)
       }

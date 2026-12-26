@@ -1,0 +1,1 @@
+Added: `pre-push` refuses the push of a task's branch (`<type>/<id>-<slug>`) while a commit it adds has no `Plan: <id>` line, and the step prompt says that every commit message of a task, the claim's too, carries it (a squash merge keeps the messages, not the body of the pull request).

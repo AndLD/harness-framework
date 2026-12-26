@@ -67,6 +67,7 @@ Run plain commands, so that a strict permission mode of the agent runtime can ch
 
 Git rules for this step, from {entryFile}:
 - Claim each task before you work on it: push its branch from the integration branch ({integration}) as it is on the remote, with an empty commit, and open a draft pull request for it.
+- Every commit message of a task carries the line `Plan: <task id>`, the claim's empty commit too: a squash merge keeps the messages of the commits and not the body of the pull request, and a merged pull request with no such line fails the off-plan check of every other open pull request until a record merges. The push of a task's branch is refused while a commit lacks it.
 - A task that needs the previous one branches from its branch (one level, no deeper) while that pull request is open; after its squash merge, retarget the pull request to {integration} and run `harness branch update`.
 - When a task's definition of done holds, enable the host's auto-merge (squash) on its pull request, check after every push that it is still on, and merge a green pull request that is still open yourself.
 - Never touch {production} except through a release pull request, never force-push, never delete a remote branch, never use an administrator's bypass.
