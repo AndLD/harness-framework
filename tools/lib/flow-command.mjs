@@ -12,6 +12,8 @@ import { flowTruth, gatherFacts, logEntries } from './flow-status.mjs'
 import { HOME_REPO, stepById } from './flow-steps.mjs'
 import { readFlowsWithParts as readFlowsOf } from './flow-parts.mjs'
 import { auditCommand } from './flow-audit.mjs'
+import { narrowStep, runFlagProblems, unitIdsOf, wavesSettings, wavesView } from './flow-waves.mjs'
+import { modeLine, startLines, unitLines } from './flow-waves-command.mjs'
 import { reportCheckCommand } from './step-report.mjs'
 import { calibrateCommand, dispatchUsageLines, usageCommand } from './flow-usage-command.mjs'
 import { repoRows, localRepoPaths } from './flow-repos.mjs'
@@ -19,7 +21,7 @@ import { hostModule } from './host.mjs'
 import { inFramework, LOCK_FILE, readLock } from './lock.mjs'
 
 const USAGE =
-  'usage: harness flow check | status <n> [--orchestrator <percent>] | next <n> | prompt <n> <step> | dispatch <n> <step> [--context <percent>] [--orchestrator <percent>] [--account <id>] [--at <YYYY-MM-DD HH:MM>] | audit <n> [--orchestrator <id>[,<id>]] [--top <n>] [--json] | report-check <file> | calibrate [--min <n>] [--subscription <id>] | estimate <n> [--plan <name>] | gate <n> <step> [--five-hour <pct>[@<reset>]] [--weekly <pct>[@<reset>]] [--cost <usd>] [--plan <name>] | sample <n> <flow-start|step-start|step-end|flow-end> [<step>] [--plan <name>] [the reading flags] [--tokens <n>] [--model <name>] [--start cold|warm]'
+  'usage: harness flow check | status <n> [--orchestrator <percent>] | next <n> [the run flags] | prompt <n> <step> [--unit <id>] | dispatch <n> <step> [--unit <id>] [--context <percent>] [--orchestrator <percent>] [--account <id>] [--at <YYYY-MM-DD HH:MM>] | audit <n> [--orchestrator <id>[,<id>]] [--top <n>] [--json] | report-check <file> | calibrate [--min <n>] [--subscription <id>] | estimate <n> [--plan <name>] | gate <n> <step> [--unit <id>] [--five-hour <pct>[@<reset>]] [--weekly <pct>[@<reset>]] [--cost <usd>] [--plan <name>] | sample <n> <flow-start|step-start|step-end|flow-end> [<step>] [--unit <id>] [--plan <name>] [the reading flags] [--tokens <n>] [--model <name>] [--start cold|warm] — the run flags of status, next, gate and dispatch: [--run steps|waves] [--workers <n>] [--rolling | --strict]'
 
 const pad = (number) => String(number).padStart(2, '0')
 /** The time now as the log writes it, `YYYY-MM-DD HH:MM`, local. */
@@ -94,12 +96,27 @@ function unfinishedNeeds(flow, read, facts, root) {
   })
 }
 
+// The unit `id` of a step that is built by tasks (`unitIdsOf`), or null when the step is not found or has no such unit
+const unitOf = (flow, stepId, id, facts) => {
+  const target = stepById(flow.steps, stepId ?? '')
+  return target && unitIdsOf(target, facts)?.includes(id) ? id : null
+}
+const unitProblem = (flow, stepId, id, facts) => {
+  const target = stepById(flow.steps, stepId ?? '')
+  const ids = target ? unitIdsOf(target, facts) : null
+  return !target
+    ? `Flow ${flow.number} has no step ${stepId}.`
+    : ids
+      ? `Step ${stepId} has no unit ${id}; its units are ${ids.join(', ')}.`
+      : `Step ${stepId} is one unit: only a step of tasks without a "Stops for" has units.`
+}
+
 const stepLine = (each) => {
   const shown = each.computed === null ? `${each.marked || '?'} (the repository cannot say)` : each.computed
   return `  step ${each.id} [${each.kind}] marked ${each.marked || 'empty'}, repository ${shown}: ${each.evidence}`
 }
 
-function statusLines(flow, truth, blocked) {
+function statusLines(flow, truth, blocked, waves = null) {
   const lines = [
     `Flow ${flow.number} — ${flow.title}: mode ${flow.settings.mode}, ${flow.releases.map((release) => `\`${release}\``).join(', ') || 'no release'}.`
   ]
@@ -114,7 +131,14 @@ function statusLines(flow, truth, blocked) {
   if (blocked.length)
     lines.push(`Waits for flow ${blocked.join(', flow ')}, which ${blocked.length > 1 ? 'are' : 'is'} not finished.`)
   else if (truth.finished) lines.push('The flow is finished: every step is done.')
-  else if (truth.next)
+  else if (waves) {
+    lines.push(
+      modeLine(waves.settings),
+      'Units, from the repository and the log:',
+      ...unitLines(waves.view),
+      ...startLines({ flow, plan: waves.view.plan, settings: waves.settings, harness: waves.harness })
+    )
+  } else if (truth.next)
     lines.push(
       `Next step: ${truth.next.id} [${truth.next.kind}] ${truth.next.step.scope} (state ${truth.next.state}). \`harness flow prompt ${flow.number} ${truth.next.id}\` prints its prompt.`
     )
@@ -188,11 +212,37 @@ export function flowCommand({ words, flags = {}, root, profile, git, lockOf, tem
     pullRequestsOf: remoteSeen.pullRequestsOf
   })
   const repoPaths = localRepoPaths(root, flow.settings)
-  const truth = flowTruth(flow, facts, logEntries(logTextOf(root, read.dir, flow)))
+  const logText = logTextOf(root, read.dir, flow)
+  const runProblems = runFlagProblems(flags)
+  if (runProblems.length) return fail(`${runProblems.join('; ')}.`)
+  // The mode of the run: the owner's word, the newest "running" entry of the log, the settings (task 7.2). By steps nothing below reads a unit.
+  const settings = wavesSettings({ flow, profile, flags, logText })
+  const view = settings.run === 'waves' ? wavesView({ flow, facts, logText, settings }) : null
+  const truth = view?.truth ?? flowTruth(flow, facts, logEntries(logText))
   const blocked = unfinishedNeeds(flow, read, facts, root)
+  const unit = typeof flags.unit === 'string' && flags.unit.trim() ? flags.unit.trim() : null
+  const harnessCommand = `node ${inFramework(profile, 'tools/harness.mjs')}`
 
-  if (['estimate', 'gate', 'sample'].includes(action))
-    return usageCommand({ action, words: words.slice(2), flow, dir: read.dir, flags, root, profile, runtimes, now })
+  if (unit && !['gate', 'sample', 'prompt', 'dispatch'].includes(action))
+    return fail('--unit names the task or issue of a step: prompt, dispatch, gate and sample take it.')
+  const unitStep = action === 'sample' ? words[3] : step
+  if (unit && !unitOf(flow, unitStep, unit, facts)) return fail(unitProblem(flow, unitStep, unit, facts))
+  if (['estimate', 'gate', 'sample'].includes(action)) {
+    const steps = (units) => units.map((each) => ({ key: each.key, step: narrowStep(each.step, each.id, facts) }))
+    return usageCommand({
+      action,
+      words: words.slice(2),
+      flow,
+      dir: read.dir,
+      flags,
+      root,
+      profile,
+      runtimes,
+      now,
+      units: view ? { running: steps(view.plan.running), ready: steps(view.plan.start) } : undefined,
+      narrow: (whole, id) => narrowStep(whole, id, facts)
+    })
+  }
   const orchestrator = flags.orchestrator === undefined ? null : Number(String(flags.orchestrator).replace(/%$/, ''))
   if (orchestrator !== null && !(orchestrator >= 0 && orchestrator <= 100))
     return fail('--orchestrator is a percent from 0 to 100.')
@@ -200,16 +250,21 @@ export function flowCommand({ words, flags = {}, root, profile, git, lockOf, tem
     const { executors } = runtimeExecutors(profile, runtimes)
     const own = orchestratorContext({ flow, context: orchestrator, executor: executors.session })
     return {
-      lines: [...statusLines(flow, truth, blocked), ...recordLines({ flow, profile, remote }), ...own.lines],
+      lines: [
+        ...statusLines(flow, truth, blocked, view && { view, settings, harness: harnessCommand }),
+        ...recordLines({ flow, profile, remote }),
+        ...own.lines
+      ],
       code: 0
     }
   }
   if (action === 'dispatch') {
-    const target = stepById(flow.steps, step)
-    if (!target)
+    const whole = stepById(flow.steps, step)
+    if (!whole)
       return fail(
         `Flow ${flow.number} has no step ${step}; its steps are ${flow.steps.map((each) => each.id).join(', ')}.`
       )
+    const target = narrowStep(whole, unit, facts)
     const context = flags.context === undefined ? null : Number(String(flags.context).replace(/%$/, ''))
     if (context !== null && !(context >= 0 && context <= 100)) return fail('--context is a percent from 0 to 100.')
     const { lines, plan } = dispatchStep({
@@ -217,19 +272,32 @@ export function flowCommand({ words, flags = {}, root, profile, git, lockOf, tem
       step: target,
       profile,
       runtimes,
-      logText: logTextOf(root, read.dir, flow),
+      logText,
       context,
       account: typeof flags.account === 'string' && flags.account.trim() ? flags.account.trim() : null,
       now: flags.at ?? now ?? logTime(),
       facts,
       harness: `node ${inFramework(profile, 'tools/harness.mjs')}`,
       repoPaths,
-      orchestrator
+      orchestrator,
+      byWaves: settings.run === 'waves'
     })
     const harness = `node ${inFramework(profile, 'tools/harness.mjs')}`
     const usage = dispatchUsageLines({ flow, step: target, profile, root, runtimes, harness, warm: plan.reuse })
     const all = [...lines, ...usage]
     return { lines: flags.brief ? briefDispatch(all) : all, code: 0 }
+  }
+  if (action === 'next' && view && !blocked.length && !truth.finished) {
+    return {
+      lines: [
+        `Flow ${flow.number}: ${modeLine(settings)}`,
+        ...startLines({ flow, plan: view.plan, settings, harness: harnessCommand }),
+        ...(view.plan.start.length || view.plan.running.length || view.plan.waiting.length
+          ? []
+          : ['No unit can start and none runs: every unit left waits on one that is not done.'])
+      ],
+      code: view.plan.start.length || view.plan.running.length || view.plan.waiting.length ? 0 : 1
+    }
   }
   if (action === 'next') {
     if (blocked.length)
@@ -244,6 +312,7 @@ export function flowCommand({ words, flags = {}, root, profile, git, lockOf, tem
   const { prompt, problems } = renderPrompt({
     flow,
     step: target,
+    unit,
     facts,
     repoPaths,
     template: template ?? readPromptTemplate(root, profile),

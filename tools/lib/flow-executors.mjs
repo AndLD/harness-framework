@@ -166,12 +166,17 @@ export function workerEntries(logText) {
     const what = found[3]
     const kind = what.startsWith('step') ? (what.includes(' started') ? 'started' : 'ended') : what.split(/[ :]/)[0]
     const entry = { kind, step: found[4] ?? found[5] ?? null, at: `${found[1]} ${found[2]}` }
-    if (kind !== 'started') return [entry]
+    if (kind !== 'started') {
+      // An "ended" entry names its unit by waves (the flow-log template); the other kinds are the orchestrator's own
+      const unit = kind === 'ended' ? named(entryField(entryBody(text, heading), 'Unit')) : null
+      return [unit ? { ...entry, unit } : entry]
+    }
     const body = entryBody(text, heading)
     return [
       {
         ...entry,
         ...readExecutorField(entryField(body, 'Executor')),
+        unit: named(entryField(body, 'Unit')),
         worker: named(entryField(body, 'Worker')),
         account: named(entryField(body, 'Account')),
         model: entryField(body, 'Model')
@@ -185,17 +190,33 @@ export function workerEntries(logText) {
  * (the started entries of the same worker), the time of its last turn (the end of its newest step, else its start), and whether a stop or a decision for the
  * owner came after it (the flow waited for the owner or for a usage reset, so the prompt cache cannot be counted on). Null when there is none.
  */
-export function previousWorker(logText, stepId) {
+export function previousWorker(logText, stepId, { unit = null, byWaves = false } = {}) {
   const entries = workerEntries(logText)
+  // By waves the unit is a task or an issue of the step: another unit of the same step may continue a worker, and a worker whose unit has not ended is still
+  // running, so it is never offered (task 7.2). By steps a "started" entry that no "ended" entry follows is left as it always was.
+  const same = (entry) => entry.step === stepId && (!byWaves || entry.unit === unit)
+  const running = new Set()
+  if (byWaves) {
+    for (const entry of entries) {
+      const key = `${entry.step}/${entry.unit ?? ''}`
+      if (entry.kind === 'started') running.add(key)
+      else if (entry.kind === 'ended') running.delete(key)
+    }
+  }
   // A step the orchestrator ran itself (a cut at its own level) names no worker and does not end the previous worker's line
-  const index = entries.findLastIndex((entry) => entry.kind === 'started' && entry.step !== stepId && entry.worker)
+  const index = entries.findLastIndex(
+    (entry) =>
+      entry.kind === 'started' && !same(entry) && entry.worker && !running.has(`${entry.step}/${entry.unit ?? ''}`)
+  )
   if (index < 0) return null
   const last = entries[index]
   const ran = entries
     .filter((entry) => entry.kind === 'started' && entry.worker === last.worker)
-    .map((entry) => entry.step)
+    .map((entry) => (byWaves ? `${entry.step}/${entry.unit ?? ''}` : entry.step))
   const after = entries.slice(index + 1)
-  const ended = after.find((entry) => entry.kind === 'ended' && entry.step === last.step)
+  const ended = after.find(
+    (entry) => entry.kind === 'ended' && entry.step === last.step && (!byWaves || entry.unit === last.unit)
+  )
   return {
     id: last.worker,
     kind: last.executor,
@@ -204,7 +225,19 @@ export function previousWorker(logText, stepId) {
     model: last.model,
     steps: [...new Set(ran)],
     lastAt: ended?.at ?? last.at,
-    paused: after.some((entry) => entry.kind === 'stop')
+    paused: after.some((entry) => entry.kind === 'stop'),
+    ...(byWaves
+      ? {
+          unit: last.unit,
+          // The worker is busy with another unit that has not ended: it cannot continue this one
+          busy: entries.some(
+            (entry) =>
+              entry.kind === 'started' &&
+              entry.worker === last.worker &&
+              running.has(`${entry.step}/${entry.unit ?? ''}`)
+          )
+        }
+      : {})
   }
 }
 
@@ -214,6 +247,7 @@ const minutesBetween = (from, to) =>
 
 // Whether two steps are related: the next needs the previous, they name the same release, or their ids lie in one release of the releases file
 function related(previous, next, facts) {
+  if (next.id === previous.id) return 'both are units of the same step'
   if (next.needs.includes(previous.id)) return 'the step needs the previous one'
   const shared = next.versions.find((version) => previous.versions.includes(version))
   if (shared) return `both are steps of \`${shared}\``
@@ -252,6 +286,7 @@ export function decideReuse({ flow, step, executor, kind, worker, context, accou
   const no = (...reasons) => ({ reuse: false, reasons, keptModel: null })
   if (settings.reuse !== 'auto') return no(`the flow's setting reuse is "${settings.reuse}"`)
   if (!worker) return no('no previous worker is named in the log')
+  if (worker.busy) return no(`the worker ${worker.id} still runs a unit that has not ended`)
   if (worker.kind !== kind)
     return no(`the previous worker is a ${worker.kind ?? 'unknown'} one, this step goes to a ${kind} one`)
   if (!(executor.continue?.({ worker: worker.id, prompt: PROMPT_SLOT }) ?? []).length)
@@ -442,11 +477,14 @@ export function dispatchStep({
   facts,
   harness,
   repoPaths = {},
-  orchestrator = null
+  orchestrator = null,
+  byWaves = false
 }) {
   const { runtime, executors } = runtimeExecutors(profile, runtimes)
   const picked = pickStepExecutor({ flow, step, executors, repoPaths })
-  const worker = previousWorker(logText, step.id)
+  // A step narrowed to a unit (`narrowStep`) carries its id in `unit`; the worker is that of the step the unit belongs to
+  const unit = step.unit ?? null
+  const worker = previousWorker(logText, step.id, { unit, byWaves })
   const decision = decideReuse({
     flow,
     step,
@@ -462,9 +500,9 @@ export function dispatchStep({
   const model = decision.keptModel ?? stepModel(step, profile).text
   const parts = splitModel(model)
   const fallbackModel = stepModel(step, profile).text
-  const promptCommand = `${harness} flow prompt ${flow.number} ${step.id}`
+  const promptCommand = `${harness} flow prompt ${flow.number} ${step.id}${unit ? ` --unit ${unit}` : ''}`
   const repo = repoPaths[step.repo] ?? '.'
-  const name = `flow-${flow.number}-step-${step.id}`
+  const name = `flow-${flow.number}-step-${step.id}${unit ? `-${unit}` : ''}`
   const permissions = workerPermissions(flow, profile)
   const startFresh = (text, executor = picked.executor) => {
     const split = splitModel(text)
@@ -495,7 +533,7 @@ export function dispatchStep({
   // The permission mode the worker starts in is the flow's setting (task 2.11), logged beside the model when the flow sets one
   const modeField = permissions?.mode ? ` · **Permissions:** ${permissions.mode}` : ''
   const logLine = (executorText, workerText, modelText, accountText = account ?? '—') =>
-    `- **Executor:** ${executorText} · **Worker:** ${workerText} · **Account:** ${accountText} · **Model:** ${modelText ?? '—'}${modeField} · **Estimate:** ${step.sp || '—'} SP, ${step.usage || '—'}`
+    `- ${unit ? `**Unit:** ${unit} · ` : ''}**Executor:** ${executorText} · **Worker:** ${workerText} · **Account:** ${accountText} · **Model:** ${modelText ?? '—'}${modeField} · **Estimate:** ${step.sp || '—'} SP, ${step.usage || '—'}`
   const field = (reusedFrom = null) =>
     executorField({ kind: picked.kind, planned: picked.planned, reason: picked.reason, reusedFrom })
   // The next executor of the order, for this step only, when the start of this one is refused or fails
@@ -527,7 +565,7 @@ export function dispatchStep({
       ]
     : []
   const lines = [
-    `Step ${step.id} of flow ${flow.number} [${step.kind}]: the ${picked.kind} executor (${picked.source}) of ${runtime ? `the runtime ${runtime}` : 'the framework (no runtime adapter offers executors)'}: ${picked.executor.means}.`,
+    `${unit ? `Unit ${unit} of step ${step.id}` : `Step ${step.id}`} of flow ${flow.number} [${step.kind}]: the ${picked.kind} executor (${picked.source}) of ${runtime ? `the runtime ${runtime}` : 'the framework (no runtime adapter offers executors)'}: ${picked.executor.means}.`,
     ...(picked.note ? [`Note: ${picked.note}.`] : []),
     `Model: ${model ?? "the orchestrator's choice (the Model column is a dash)"}.`,
     decision.reuse

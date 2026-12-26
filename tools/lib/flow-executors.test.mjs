@@ -494,3 +494,46 @@ test("the cache hint says whether the next step starts inside the previous worke
   const lines = dispatchOrdered({ step: STEPS[1], logText: '', orchestrator: 70 }).lines.join('\n')
   assert.match(lines, /Orchestrator context: 70% of its window, at or above its limit of 50%/)
 })
+
+// By waves (task 7.2): units of one step, side by side, each its own entries
+const WAVES_LOG = `## Entries
+
+### 2026-12-26 10:00 — running
+- **Orchestrator:** s1
+
+### 2026-12-26 10:01 — step 1 started
+- **Unit:** 1.1 · **Executor:** session · **Worker:** w-1 · **Model:** Sonnet 5.5 at high effort
+
+### 2026-12-26 10:02 — step 1 started
+- **Unit:** 1.2 · **Executor:** session · **Worker:** w-2 · **Model:** Sonnet 5.5 at high effort
+
+### 2026-12-26 10:30 — step 1 ended: done
+- **Unit:** 1.1 · **Usage after:** x
+`
+
+test('by waves a worker whose unit has not ended is never offered, and a worker that has ended may continue another unit of the step', () => {
+  const next = previousWorker(WAVES_LOG, '1', { unit: '1.3', byWaves: true })
+  assert.equal(next.id, 'w-1')
+  assert.equal(next.unit, '1.1')
+  assert.equal(next.busy, false)
+  assert.equal(next.lastAt, '2026-12-26 10:30')
+  assert.deepEqual(next.steps, ['1/1.1'])
+  // the unit being dispatched is its own, and the only other worker still runs its unit: nobody can be continued
+  assert.equal(previousWorker(WAVES_LOG, '1', { unit: '1.1', byWaves: true }), null)
+  // a worker that took another unit after its first ended is busy with it, and so is not offered for a third
+  const reused = `${WAVES_LOG}
+### 2026-12-26 10:31 — step 1 started
+- **Unit:** 1.3 · **Executor:** session, reused from step 1 · **Worker:** w-1 · **Model:** Sonnet 5.5 at high effort
+`
+  const busy = previousWorker(reused, '1', { unit: '1.4', byWaves: true })
+  assert.equal(busy.id, 'w-1')
+  assert.equal(busy.busy, true)
+  const running = WAVES_LOG.replace(/### 2026-12-26 10:30[\s\S]*$/, '')
+  assert.equal(previousWorker(running, '1', { unit: '1.3', byWaves: true }), null)
+})
+
+test('by steps the same log reads as it always did: the newest started entry of another step', () => {
+  assert.equal(previousWorker(WAVES_LOG, '1'), null)
+  assert.equal(previousWorker(WAVES_LOG, '2').id, 'w-2')
+  assert.equal('busy' in previousWorker(WAVES_LOG, '2'), false)
+})

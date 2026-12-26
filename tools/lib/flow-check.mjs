@@ -18,6 +18,8 @@ import { modelProblems, stepParts } from './flow-models.mjs'
 import { readFlowsOf, withFlowsTable } from './flows.mjs'
 import { readReleases } from './releases.mjs'
 import { planPhases, readBacklogOf, readQueueOf } from './plan.mjs'
+import { pinProblems, RUN_FIELD, wavesSettingsProblems } from './flow-waves-settings.mjs'
+import { stepIds } from './flow-status.mjs'
 
 export const LOG_TITLE = /^# Flow (\d+) — (.+) — log$/m
 // An entry of the log: `### 2026-11-04 10:30 — running`, `… — step 3 started`, `… — step 3 ended: done`, `… — decision D2: …`, `… — stop: …`
@@ -128,6 +130,7 @@ function settingsProblems(settings) {
     if (!(stop[window] > 0 && stop[window] <= 100))
       problems.push(`the usage threshold ${window} must be a percent from 1 to 100`)
   }
+  problems.push(...wavesSettingsProblems(settings))
   problems.push(...repoSettingsProblems(settings))
   return problems
 }
@@ -231,8 +234,50 @@ function stepsProblems(flow, facts) {
   return problems
 }
 
+// The `Unit:` of a "started" or "ended" entry (task 7.2) names one task or issue of the step it belongs to; a step run as a whole leaves the field out
+function unitFieldProblems(expected, flow, heading, body, stepId, facts) {
+  const unit = entryField(body, 'Unit')
+  if (unit === null || /^(?:—|–|-)$/.test(unit)) return []
+  const step = stepById(flow.steps, stepId)
+  const ids = step && facts ? stepIds(step, facts) : []
+  return ids.includes(unit)
+    ? []
+    : [
+        `${expected}: the entry "${heading.slice(4, 60)}" names the unit ${unit}, which is no task or issue of step ${stepId}${ids.length ? ` (${ids.join(', ')})` : ''}`
+      ]
+}
+
+// The `Run:` and `Workers:` of a "running" entry (the flow-log template): how the orchestrator runs the flow
+function runningFieldProblems(expected, heading, body) {
+  const problems = []
+  const run = entryField(body, 'Run')
+  if (run !== null && !Object.values(RUN_FIELD).includes(run))
+    problems.push(
+      `${expected}: the entry "${heading.slice(4, 60)}" has Run "${run}", not one of ${Object.values(RUN_FIELD).join(' | ')}`
+    )
+  const workers = entryField(body, 'Workers')
+  if (workers !== null && !/^(?:—|–|-)$/.test(workers) && !/^[1-9]\d*$/.test(workers))
+    problems.push(
+      `${expected}: the entry "${heading.slice(4, 60)}" has Workers "${workers}", not a whole number from 1`
+    )
+  return problems
+}
+
+// The `Unit:` of a decision entry names what waits for it: a task or an issue of the plan, or a step of the flow (`step 3`)
+function decisionUnitProblems(expected, flow, heading, body, facts) {
+  const unit = entryField(body, 'Unit')
+  if (unit === null || /^(?:—|–|-)$/.test(unit)) return []
+  const step = unit.match(/^step (\d+[a-z]?)$/)?.[1]
+  const known = step ? flow.steps.some((each) => each.id === step) : (facts?.knownIds?.has(unit) ?? true)
+  return known
+    ? []
+    : [
+        `${expected}: the entry "${heading.slice(4, 60)}" names the unit ${unit}, which is no task, issue or step of the flow`
+      ]
+}
+
 // The parts of the log: it exists beside the flow, has its title, an "Entries" section whose headings are well formed and name steps of the flow
-function logProblems(flow, logText) {
+function logProblems(flow, logText, facts) {
   const expected = flow.file.replace(/\.md$/, '.log.md')
   const link = flow.text.match(/\*\*Log:\*\*\s*\[[^\]]*\]\(([^)]+)\)/)?.[1]
   const problems = []
@@ -259,6 +304,13 @@ function logProblems(flow, logText) {
     } else if (entry[4]) {
       const problem = fallbackProblem(expected, flow, heading, entryBody(logText, heading), entry[4])
       if (problem) problems.push(problem)
+      problems.push(...unitFieldProblems(expected, flow, heading, entryBody(logText, heading), entry[4], facts))
+    } else if (entry[5]) {
+      problems.push(...unitFieldProblems(expected, flow, heading, entryBody(logText, heading), entry[5], facts))
+    } else if (heading.includes(' — running')) {
+      problems.push(...runningFieldProblems(expected, heading, entryBody(logText, heading)))
+    } else if (heading.includes(' — decision ')) {
+      problems.push(...decisionUnitProblems(expected, flow, heading, entryBody(logText, heading), facts))
     } else if (heading.includes(' — handoff: ')) {
       const missing = HANDOFF_FIELDS.filter(
         (name) => !new RegExp(`\\*\\*${name}:\\*\\*\\s*\\S`).test(entryBody(logText, heading))
@@ -302,7 +354,8 @@ export function flowProblems({ dir, readme, flows }, facts, logs) {
       ...flowNeedsProblems(flow, flows),
       ...settingsProblems(flow.settings),
       ...stepsProblems(flow, facts),
-      ...logProblems(flow, logs[flow.file] ?? null)
+      ...pinProblems(flow, facts.knownIds ?? new Set()),
+      ...logProblems(flow, logs[flow.file] ?? null, facts)
     ]
     problems.push(...own.map((problem) => `${dir}/${flow.file}: ${problem}`))
   }
@@ -353,6 +406,7 @@ export function checkFlows({ root, profile }) {
   return {
     problems: [
       ...permissionsProblems(profile.flows?.permissions, 'the profile role flows.permissions'),
+      ...wavesSettingsProblems({ run: profile.flows?.run, waves: profile.flows?.waves }, 'the profile role flows'),
       ...flowProblems(read, { ...planFacts({ root, profile }), profile }, logs)
     ],
     message: `Checked ${read.flows.length} flow(s): their parts, their steps, what they need and their logs.`
