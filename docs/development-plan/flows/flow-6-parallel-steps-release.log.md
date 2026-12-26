@@ -270,3 +270,23 @@ Entries are written from the entry templates of the [flow-log template](../../..
 ### 2026-12-26 03:37 — step 12 started
 - **Executor:** session · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** cold
 - **Usage before:** 5-hour 18% (resets 2026-12-26T05:30:00Z) · weekly 31% (resets 2026-12-27T21:00:00Z)
+
+### 2026-12-26 04:02 — step 11 ended: done
+- **Pull requests merged:** #318 (7.1), after the owner's approval · **Ids done:** 7.1 · **Usage after:** as at the start of step 12
+
+### 2026-12-26 04:02 — step 12 ended: done
+- **Usage after:** 5-hour 41% (resets 2026-12-26T05:30:00Z) · weekly 34% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +23%, weekly +3%, polluted: workers of another project ran on the same account in that time; estimated 5-hour 5.4%, weekly 0.8% · **Pull requests merged:** none yet; #324 (7.2) is built, with auto-merge on and its last check running · **Ids done:** 7.2 when it merges · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c, context 29% after the step
+- **Report:** the flow tools read units, their needs, areas and states; 986 tests pass. Beside the scope, both small: a line in the step-prompt template and a bullet in `run-flow`. A run by waves is not proven before 7.3.
+
+### 2026-12-26 04:02 — decision D1: is step 12, over twice its estimate, an escalation
+- **Options:** (a) stop for the owner; (b) go on, the sample being polluted.
+- **Own analysis:** (b): four workers of another project ran on this account during the step, so the use of the window is not the step's; the worker's own context grew by 29% of its window, as other steps of its size. The sample stays out of the calibration by hand if it is proposed from.
+- **Worker's recommendation:** none.
+- **Choice:** (b) · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-26 04:02 — decision D1: the recommendations of step 12
+- The tasks of the trial (7.3) get `Touches:`, since a unit without it runs alone: taken into the brief of step 13. 7.4 builds on the functions of 7.2: taken into its brief.
+
+### 2026-12-26 04:02 — step 12a started
+- **Executor:** session, continued (warm) · **Worker:** local_8a12c283-cdec-4fc6-86a4-cc51be9d358c · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 5.4%, weekly 0.8% · **Start:** warm
+- **Usage before:** 5-hour 41% (resets 2026-12-26T05:30:00Z) · weekly 34% (resets 2026-12-27T21:00:00Z)
