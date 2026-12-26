@@ -166,7 +166,11 @@ export function workerEntries(logText) {
     const what = found[3]
     const kind = what.startsWith('step') ? (what.includes(' started') ? 'started' : 'ended') : what.split(/[ :]/)[0]
     const entry = { kind, step: found[4] ?? found[5] ?? null, at: `${found[1]} ${found[2]}` }
-    if (kind !== 'started') return [entry]
+    if (kind !== 'started') {
+      // An "ended" entry names its unit by waves (the flow-log template); the other kinds are the orchestrator's own
+      const unit = kind === 'ended' ? named(entryField(entryBody(text, heading), 'Unit')) : null
+      return [unit ? { ...entry, unit } : entry]
+    }
     const body = entryBody(text, heading)
     return [
       {

@@ -195,7 +195,7 @@ function sampleLines({ flow, step, event, profile, here, flags, now, path }) {
         .filter((id) => delta[id] !== undefined)
         .map((id) => `${id === 'fiveHour' ? '5-hour' : 'weekly'} +${delta[id]}%`)
       lines.push(
-        `Measured use of step ${step.id}: ${used.join(', ') || 'none'}${delta.cut.length ? `; the ${delta.cut.join(' and ')} window reset in between, so that part is cut and counts for nothing` : ''}; estimated ${estimateText(estimate)}. A step over twice its estimate is an escalation (the procedure run-flow, step 7).`
+        `Measured use of ${unit ? `unit ${unit} of step ${step.id}` : `step ${step.id}`}: ${used.join(', ') || 'none'}${delta.cut.length ? `; the ${delta.cut.join(' and ')} window reset in between, so that part is cut and counts for nothing` : ''}; estimated ${estimateText(estimate)}. A step over twice its estimate is an escalation (the procedure run-flow, step 7).`
       )
     }
   }

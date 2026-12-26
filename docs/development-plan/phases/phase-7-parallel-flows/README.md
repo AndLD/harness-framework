@@ -12,7 +12,7 @@ A flow runs one step at a time even when the account has usage to spare and its 
 | # | Task | Agent | SP | Status |
 | - | ---- | ----- | -- | ------ |
 | [7.1](./7.1.md) | The rules of waves in a flow, strict or rolling: tasks and steps side by side, up to a limit of workers | C3 | 4 | ✅ |
-| [7.2](./7.2.md) | The flow tools with several units running | C2 | 3 | ⬜ |
+| [7.2](./7.2.md) | The flow tools with several units running | C2 | 3 | ✅ |
 | [7.3](./7.3.md) | A trial of strict and rolling waves with two and three workers | C2 | 2 | ⬜ |
 | [7.4](./7.4.md) | The map of a flow's waves, generated, and the command `harness flow waves` | C2 | 3 | ⬜ |
 | [7.5](./7.5.md) | Clear the working copy of a finished unit safely, so that waves do not fill the disk | C2 | 2 | ⬜ |

@@ -317,3 +317,44 @@ test('flow calibrate reads usage.jsonl through the command line, proposes, write
   assert.doesNotMatch(call(['calibrate'], scratch, { subscription: 'max5x' }).lines.join('\n'), /pro · sonnet/)
   assert.equal(call(['calibrate', '1'], scratch).code, 2)
 })
+
+test('units that ran side by side measured one window: neither counts for the percent, and the report says so', () => {
+  const at = (minute) => `2026-11-05T09:${String(minute).padStart(2, '0')}:00Z`
+  const side = (event, unit, minute, percent, extra = {}) => ({
+    v: 1,
+    at: at(minute),
+    flow: 1,
+    event,
+    step: '1',
+    unit,
+    kind: 'tasks',
+    sp: 2,
+    model: 'Sonnet 5.5 at high effort',
+    subscription: 'pro',
+    fiveHour: { percent, resetsAt: '2026-11-05T23:00:00Z' },
+    ...extra
+  })
+  const samples = [
+    side('step-start', '1.1', 0, 10),
+    side('step-start', '1.2', 5, 12),
+    side('step-end', '1.1', 30, 30, { tokens: 1000 }),
+    side('step-end', '1.2', 40, 38),
+    side('step-start', '1.3', 50, 38),
+    side('step-end', '1.3', 55, 42)
+  ]
+  const { steps, unpaired } = measuredSteps(samples)
+  assert.equal(unpaired, 0)
+  assert.deepEqual(
+    steps.map((step) => step.delta),
+    [
+      { cut: [], shared: ['1/1/1.2'] },
+      { cut: [], shared: ['1/1/1.1'] },
+      { cut: [], fiveHour: 4 }
+    ]
+  )
+  assert.equal(steps[0].tokens, 1000)
+  const report = calibrationReport({ samples, usage, runtime: 'claude-code', file: 'usage.jsonl' })
+  assert.match(report.lines[0], /2 that ran side by side with another/)
+  // one overlapping measuring after another's end is no overlap: the same units one at a time are measured alone
+  assert.equal(measuredSteps(samples.filter((sample) => sample.unit === '1.3')).steps[0].delta.shared, undefined)
+})
