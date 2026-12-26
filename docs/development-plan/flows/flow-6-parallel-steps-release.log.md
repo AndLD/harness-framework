@@ -318,3 +318,11 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Digest:** 7.1, 7.2, 7.4 and 7.5 are built. The trial (step 13) is next.
 - **Usage:** as in the step above; the gate says GO for step 13, whose estimate (2 SP) does not count the workers that the trial itself starts.
 - **Next:** the trial needs two things from the owner. A repository on the host with branch protection and CI, since the plan holds too few independent tasks for real work: a small public one, because the rulesets are not there for a private one on this plan; it is archived after the trial. And a turn of the owner, on which the app starts a new session: the worker of step 12b has run three steps and is over the context limit for reuse.
+
+### 2026-12-26 14:12 — decision D4: a public repository for the trial
+- **Question:** may the trial use a repository on the owner's account, and what happens to it afterwards?
+- **Choice:** yes, public, named `harness-framework-waves-trial`; it is not archived afterwards, because the owner wants to look at it · **Decided by:** the owner, in the chat. It replaces the plan of the stop above to archive it. Created empty but for a README.
+
+### 2026-12-26 14:12 — step 13 started
+- **Executor:** session · **Worker:** local_6aba77c4-b3b0-4a35-97f1-2c86c95c73cf · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 3.6%, weekly 0.5%, without the workers of the trial · **Start:** cold
+- **Usage before:** 5-hour 13% (resets 2026-12-26T15:30:00Z) · weekly 50% (resets 2026-12-27T21:00:00Z). The brief stops the trial at 85% of the 5-hour or 60% of the weekly window.
