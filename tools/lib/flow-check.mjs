@@ -19,7 +19,8 @@ import { readFlowsOf, withFlowsTable } from './flows.mjs'
 import { readReleases } from './releases.mjs'
 import { planPhases, readBacklogOf, readQueueOf } from './plan.mjs'
 import { pinProblems, RUN_FIELD, wavesSettingsProblems } from './flow-waves-settings.mjs'
-import { stepIds } from './flow-status.mjs'
+import { planUnitFacts, stepIds } from './flow-status.mjs'
+import { needsCircles, unitsOf } from './flow-waves.mjs'
 
 export const LOG_TITLE = /^# Flow (\d+) — (.+) — log$/m
 // An entry of the log: `### 2026-11-04 10:30 — running`, `… — step 3 started`, `… — step 3 ended: done`, `… — decision D2: …`, `… — stop: …`
@@ -234,6 +235,16 @@ function stepsProblems(flow, facts) {
   return problems
 }
 
+// The needs of the units of a flow that runs by waves hold no circle: the map cannot place units that wait for each other (task 7.4)
+function circleProblems(flow, facts) {
+  if (!facts.phases || (flow.settings.run ?? facts.profile?.flows?.run) !== 'waves') return []
+  const units = unitsOf(flow, { ...facts, ...planUnitFacts(facts) })
+  return needsCircles(units).map(
+    (circle) =>
+      `the units ${circle.join(' → ')} → ${circle[0]} wait for each other (a circle in their Needs); the map of waves cannot place them`
+  )
+}
+
 // The `Unit:` of a "started" or "ended" entry (task 7.2) names one task or issue of the step it belongs to; a step run as a whole leaves the field out
 function unitFieldProblems(expected, flow, heading, body, stepId, facts) {
   const unit = entryField(body, 'Unit')
@@ -355,6 +366,7 @@ export function flowProblems({ dir, readme, flows }, facts, logs) {
       ...settingsProblems(flow.settings),
       ...stepsProblems(flow, facts),
       ...pinProblems(flow, facts.knownIds ?? new Set()),
+      ...circleProblems(flow, facts),
       ...logProblems(flow, logs[flow.file] ?? null, facts)
     ]
     problems.push(...own.map((problem) => `${dir}/${flow.file}: ${problem}`))

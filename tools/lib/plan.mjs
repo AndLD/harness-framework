@@ -18,6 +18,8 @@ import {
 } from './issue-queue.mjs'
 import { ensureBacklog } from './backlog-setup.mjs'
 import { ensureFlows, flowsLink, flowsProblems, readFlowsOf, withFlowsTable } from './flows.mjs'
+import { planUnitFacts } from './flow-status.mjs'
+import { wavesBlock, WAVES_START, wantsWavesBlock, withWavesBlock } from './flow-waves-map.mjs'
 import { inFramework } from './lock.mjs'
 import { orderOfDevelopment, readPhases } from './next-task.mjs'
 import { RELEASES_END, RELEASES_START, readReleases, releaseOrder, releasesLine } from './releases.mjs'
@@ -432,7 +434,7 @@ function releasesOf({ root, profile, indexText }) {
  * The flows of a plan whose profile has the role `paths.flows` (task 5.2): their problems, and the sentence of the releases block that links their index. The
  * index is rewritten from the flow files, or with `check` only compared. Flows deliver releases, so the role needs `paths.releases`.
  */
-function flowsOf({ root, profile, releases, check }) {
+function flowsOf({ root, profile, releases, check, phases, queue }) {
   const dir = profile.paths.flows
   if (!dir) return { problems: [], link: null }
   if (!profile.paths.releases) {
@@ -463,7 +465,33 @@ function flowsOf({ root, profile, releases, check }) {
       problems.push(`${dir}/README.md: the flows table disagrees with the flow files; run \`harness plan summary\``)
     else writeFileSync(join(root, dir, 'README.md'), expected)
   }
+  problems.push(...wavesBlocks({ root, profile, dir, read, releases, phases, queue, check }))
   return { problems, link: flowsLink(profile.paths.planIndex, dir) }
+}
+
+// The map of waves in each flow file that asks for one (task 7.4): rewritten from the scope of the flow, or with `check` only compared. A flow that runs by
+// steps and never asked for waves has no block, and its file is not touched.
+function wavesBlocks({ root, profile, dir, read, releases, phases, queue, check }) {
+  const problems = []
+  const facts = {
+    phases,
+    queue,
+    releaseRows: releases.text ? readReleases(releases.text).rows : [],
+    ...planUnitFacts({ phases, queue })
+  }
+  for (const flow of read.flows) {
+    if (flow.problems.length || !wantsWavesBlock(flow, profile)) continue
+    const path = join(root, dir, flow.file)
+    const text = readFileSync(path, 'utf8')
+    const expected = withWavesBlock(text, wavesBlock(flow, facts))
+    if (expected === text) continue
+    if (check)
+      problems.push(
+        `${dir}/${flow.file}: the map of waves ${text.includes(WAVES_START) ? 'disagrees with the steps and the tasks' : 'is missing'}; run \`harness plan summary\``
+      )
+    else writeFileSync(path, expected)
+  }
+  return problems
 }
 
 /**
@@ -522,7 +550,7 @@ export function planSummary({ root, profile, check = false }) {
   problems.push(...releases.problems)
   problems.push(...orderProblems({ root, profile, indexText: current, releasesText: releases.text }))
   problems.push(...needProblems(phases, queue, backlog))
-  const flows = flowsOf({ root, profile, releases, check })
+  const flows = flowsOf({ root, profile, releases, check, phases, queue })
   problems.push(...flows.problems)
   const link = relative(dirname(planIndex), phasesDir).split('\\').join('/')
   const lineOf = (each) => {
