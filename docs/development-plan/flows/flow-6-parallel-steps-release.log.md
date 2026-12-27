@@ -395,3 +395,14 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Not proven:** a gain in time by waves; the edited CI job on the host of a project that takes the version (step 16 is the first); that a pull request the update workflow brings up to date is no longer held (I-58).
 - **Usage:** 5-hour 6% · weekly 60%, as read at the end of step 13b.
 - **Next:** the owner's answer, then step 15 with a fresh worker, then step 16.
+
+### 2026-12-27 03:27 — running
+- **Session:** local_eea400c0-f7fc-487e-b3f4-e15cf750e620, the same orchestrator, context 23% · **Mode:** seamless · **Steps:** 15 and 16 · **Account:** account-2
+
+### 2026-12-27 03:27 — decision D3: step 14, the owner releases `0.7.0` and keeps 3 workers
+- **Owner's words:** "Release, keep 3".
+- **Choice:** option (b) of the entry of 2026-12-26 18:47: cut `0.7.0` with a default of 3 workers by waves; the flow template goes from 2 back to 3, so that one number stands everywhere, and keeps what the trial measured as advice. This is not the orchestrator's pick (2). · **Decided by:** the owner.
+
+### 2026-12-27 03:30 — step 15 started
+- **Executor:** session · **Worker:** local_562249a9-02f6-478c-b0cd-dbe7a23a1c4a · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 3.4%, weekly 0.7% · **Start:** cold
+- **Usage before:** 5-hour 23% (resets 2026-12-27T01:30:00Z) · weekly 66% (resets 2026-12-27T21:00:00Z); the 5-hour window resets as the step starts, so its sample for that window counts for nothing.
