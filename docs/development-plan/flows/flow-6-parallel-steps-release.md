@@ -39,6 +39,6 @@ What the triage of 2026-12-23 found, and the features the owner chose from it on
 | 13b | cut | home | `0.7.0-dev.1` | 13a | — | 1 | 0.7% | C2 | ✅ |
 | 14 | decision | home | the final cut of `0.7.0`, after the trial of 7.3 and a reading of the note of `0.7.0-dev.1` as a project that has only the note | 13b | owner review | 1 | 0.3% | — | ✅ |
 | 15 | cut | home | `0.7.0` | 14 | — | 1 | 0.7% | C2 | ✅ |
-| 16 | consumer-take | quaerentor | `0.7.0` | 15 | — | 2 | 0.5% | C2 | 🟡 |
+| 16 | consumer-take | quaerentor | `0.7.0` | 15 | — | 2 | 0.5% | C2 | ⏸ |
 
 State: ⬜ not started · 🟡 running · ⏸ waits for the owner · ⛔ blocked · ✅ done. The State column is a cache of the repository's state; the log is the record.

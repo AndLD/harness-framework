@@ -422,3 +422,22 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Executor:** cli, the fallback of session: a step in another repository runs on the command line, since a session cannot be counted on to start there without the owner's message · **Worker:** 3cc4a8ff-c8df-4fc0-b0ec-0f9590fab2b3 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 5.2%, weekly 0.5% · **Start:** cold
 - **Usage before:** 5-hour 3% (resets 2026-12-27T06:30:00Z) · weekly 67% (resets 2026-12-27T21:00:00Z)
 - **Before the start:** no worker of that project's own flow was running, its flow waits for the owner and it had no open pull request. The worker has a working copy of its own and leaves its pull request to the owner.
+
+### 2026-12-27 04:12 — step 16 ended: blocked
+- **Usage after:** 5-hour 28% (resets 2026-12-27T06:30:00Z) · weekly 70% (resets 2026-12-27T21:00:00Z) · **Measured:** 5-hour +25%, weekly +3%, with six workers of that project's own flow in the same windows, so it is no sample of the step; estimated 5-hour 5.2%, weekly 0.5% · **Pull requests:** none · **Worker:** 3cc4a8ff-c8df-4fc0-b0ec-0f9590fab2b3, 25 minutes
+- **Report:** the take is committed on a local branch in a working copy of its own (three commits, not pushed): the version, the CI changes of 0.6.1 and 0.7.0, the project's own tools for waves replaced, its flow by waves, strict, with 6 workers (the project's own limit until now). `check all` fails in 3 of 19 checks, so `pre-push` refuses the push. The orchestrator read the same three failures: 28 entries of the flow's log, 15 paths in archived issues, one link in a handoff.
+- **Blocked:** auto mode refused the worker's edit of the old log entries. It was not tried another way.
+- **Found by the orchestrator:** at about 03:52, after this step had started, that project's own session started six fixes of its next version with its present tools for waves. The take cannot be merged under running workers (the note, required action 5).
+- **What the note missed** (the worker's list; the first is confirmed in `tools/lib/flow-check.mjs`): a log written before 0.7.0 whose `Unit:` holds a step or a list of units is refused; `by marker` cannot be read for a finished step scoped by a version; removed tools leave paths and links in archived pages; `sync --local` keeps the skill of a removed procedure; a unit held only by the State ⏸ reads as ready by waves.
+
+### 2026-12-27 04:14 — decision D3: how the consumer gets past the records that 0.7.0 refuses (step 16)
+- **Options:** (a) correct those records once in the consumer; (b) relax the check in the framework, cut `0.7.1` and take that; (c) keep the consumer on `0.6.0`.
+- **Own analysis** (before the worker's recommendations): (a), after that project's running version is out. Only a project that wrote `Unit:` by tools of its own meets the refusal, so (b) costs a version for one log. Rename the field in the 28 entries to `Units` and not drop it, so that no entry loses which units it names; take the backticks off the 15 paths and mend the link. The holds of that project become decision entries that say "waits for the owner", so that nothing held starts by itself.
+- **Worker's recommendations:** drop the field in the entries; report what the note missed to the framework; write the holds before that flow runs again. The orchestrator keeps the rename over the drop, takes the other two, and files the gaps in the issue queue when the step ends and the list is final.
+- **Choice:** waits for the owner: the records are that repository's, and auto mode refused their edit.
+
+### 2026-12-27 04:15 — stop: step 16 waits for the consumer's running version and for the owner
+- **Digest:** `0.7.0` is released (#340, `v0.7.0`), merged back (#343) and recorded (#344). Step 16 is blocked: the take is ready but for old records, not pushed.
+- **Decided alone, for review later:** nothing beyond the entries above.
+- **Usage:** 5-hour 28% · weekly 70%.
+- **Next:** when that project's running version is released and none of its workers runs, and with the owner's yes to correct the records: continue the worker 3cc4a8ff-c8df-4fc0-b0ec-0f9590fab2b3 (or a fresh one) to bring its branch up to date with `develop`, regenerate the map, correct the records, push and open the pull request for the owner. Then close Phase 7 and the flow.
