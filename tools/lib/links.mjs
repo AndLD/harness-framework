@@ -11,11 +11,22 @@ import { headingAnchors, linkTargets, unindexedEntries } from './markdown.mjs'
 const git = (root, ...args) =>
   execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
 
-/** The tracked Markdown files of the project, without the vendored copy. */
+/** The tracked Markdown files of the project that are on the disk, without the vendored copy: a file moved or deleted and not staged is still listed by Git. */
 export function markdownFiles(root) {
   return git(root, 'ls-files', '*.md')
     .split('\n')
-    .filter((file) => file && !file.startsWith(`${VENDOR_DIR}/`))
+    .filter((file) => file && !file.startsWith(`${VENDOR_DIR}/`) && existsSync(join(root, file)))
+}
+
+/** How many Markdown files Git does not track yet (and does not ignore): they are not checked, and a person's unfinished notes are not reported. */
+export function untrackedMarkdownCount(root) {
+  try {
+    return git(root, 'ls-files', '--others', '--exclude-standard', '*.md')
+      .split('\n')
+      .filter((file) => file && !file.startsWith(`${VENDOR_DIR}/`)).length
+  } catch {
+    return 0 // not a Git repository
+  }
 }
 
 /** The paths among `paths` (relative to `root`) that Git ignores, asked in one call. */
@@ -60,7 +71,7 @@ export function indexProblems({ root, indexedFolders, tracked }) {
 
 /**
  * The problems of the links of `files` (paths relative to `root`), and of the index rule for `indexedFolders`.
- * @returns {{ problems: string[], count: number }}
+ * @returns {{ problems: string[], count: number, untracked: number }} `untracked`: the Markdown files that Git does not track yet, which are not checked
  */
 export function checkLinks({ root, files = markdownFiles(root), indexedFolders = [] }) {
   const anchors = new Map()
@@ -94,8 +105,10 @@ export function checkLinks({ root, files = markdownFiles(root), indexedFolders =
     }
   }
   if (indexedFolders.length) {
-    const tracked = git(root, 'ls-files').split('\n').filter(Boolean)
+    const tracked = git(root, 'ls-files')
+      .split('\n')
+      .filter((path) => path && existsSync(join(root, path)))
     problems.push(...indexProblems({ root, indexedFolders, tracked }))
   }
-  return { problems, count: files.length }
+  return { problems, count: files.length, untracked: untrackedMarkdownCount(root) }
 }

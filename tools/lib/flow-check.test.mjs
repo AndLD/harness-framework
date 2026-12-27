@@ -332,3 +332,19 @@ ${body}
     /handoff entry .* lacks "\*\*Decisions:\*\*", "\*\*Next step:\*\*", "\*\*Waiting for:\*\*"/
   )
 })
+
+test('an entry written from 2026-12-27 on names its account by a label, never an address; older entries are left as they are (I-63)', () => {
+  const address = ['an-account', 'example.invalid'].join('@')
+  const started = (day, account) =>
+    logText(`### ${day} 00:41 — step 1 started
+- **Executor:** session · **Worker:** w-1 · **Account:** ${account} · **Model:** Opus 5.5 at high effort · **Estimate:** 3 SP, —
+`)
+  const check = (day, account) => one(flowText(), { logs: { 'flow-1-ship.md': started(day, account) } })
+  assert.deepEqual(check('2026-12-26', address), [], 'an entry of the days before is the owner’s to keep')
+  assert.deepEqual(check('2026-12-27', 'team-first'), [])
+  assert.deepEqual(check('2026-12-27', '—'), [])
+  const [problem, ...rest] = check('2026-12-27', address)
+  assert.deepEqual(rest, [])
+  assert.match(problem, /names the account by an address: write a label/)
+  assert.ok(!problem.includes(address), 'the message does not repeat the address')
+})

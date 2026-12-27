@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { changedPaths, ciChanges, isDocumentation, isDocumentationOnly } from './changes.mjs'
+import { changedPaths, ciChanges, documentationPaths, isDocumentation, isDocumentationOnly } from './changes.mjs'
 
 test('by default only Markdown files are documentation, anywhere', () => {
   for (const path of ['README.md', 'AGENTS.md', 'api/results/README.md', 'docs/plan/phase-1.md']) {
@@ -69,4 +69,22 @@ test('ci changes lists the change from the merge base, writes the step output, a
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
+})
+
+test('the measurements of the flows are documentation by default, a list of the project replaces the default, and only that file counts', () => {
+  const flows = { paths: { flows: 'docs/development-plan/flows' } }
+  const patterns = documentationPaths(flows)
+  assert.ok(isDocumentation('docs/development-plan/flows/usage.jsonl', patterns))
+  assert.ok(isDocumentation('docs/development-plan/flows/flow-1.md', patterns))
+  assert.ok(!isDocumentation('docs/development-plan/flows/other.jsonl', patterns), 'the file, and not the folder')
+  assert.ok(!isDocumentation('docs/other/usage.jsonl', patterns))
+  assert.deepEqual(documentationPaths({}), ['**/*.md'], 'a project with no flows folder keeps the default')
+  const own = documentationPaths({ ...flows, checks: { documentationPaths: ['docs/**'] } })
+  assert.deepEqual(own, ['docs/**'], 'the project replaces the default')
+})
+
+test("this repository's own profile, with the defaults of the schema filled in, counts the file of the flows as documentation", async () => {
+  const { loadProfile } = await import('./profile.mjs')
+  const profile = loadProfile(new URL('../..', import.meta.url).pathname)
+  assert.ok(isDocumentation(`${profile.paths.flows}/usage.jsonl`, documentationPaths(profile)))
 })

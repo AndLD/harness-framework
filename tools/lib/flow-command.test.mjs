@@ -236,7 +236,7 @@ test('flow dispatch hands a step to a fresh worker, then continues the warm one 
 
   const ran = `${LOG.replace('### 2026-11-04 10:01 — step 1 started\n', '')}
 ### 2026-11-04 10:01 — step 1 started
-- **Executor:** session · **Worker:** w-1 · **Account:** one@example.com · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, —
+- **Executor:** session · **Worker:** w-1 · **Account:** team-one · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, —
 
 ### 2026-11-04 10:20 — step 1 ended: done
 - **Usage after:** —
@@ -260,13 +260,25 @@ test('flow dispatch hands a step to a fresh worker, then continues the warm one 
   assert.match(warm, /demo: run `demo start flow-1-step-2 - - "\$\(node tools\/harness\.mjs flow prompt 1 2\)"`/)
   assert.match(warm, /then log: - \*\*Executor:\*\* session · \*\*Worker:\*\* <the id the start returns>/)
 
-  const same = dispatch(['dispatch', '1', '2'], { context: '12', account: 'one@example.com' }).lines.join('\n')
-  assert.match(same, /Account: one@example\.com\./)
+  const same = dispatch(['dispatch', '1', '2'], { context: '12', account: 'team-one' }).lines.join('\n')
+  assert.match(same, /Account: team-one\./)
   assert.match(same, /warm: the same repository; the same account;/)
-  assert.match(same, /reused from step 1 · \*\*Worker:\*\* w-1 · \*\*Account:\*\* one@example\.com/)
-  const other = dispatch(['dispatch', '1', '2'], { context: '12', account: 'two@example.com' }).lines.join('\n')
-  assert.match(other, /Worker: a fresh one \(not w-1: another account \(one@example\.com, then two@example\.com\)\)/)
+  assert.match(same, /reused from step 1 · \*\*Worker:\*\* w-1 · \*\*Account:\*\* team-one/)
+  const other = dispatch(['dispatch', '1', '2'], { context: '12', account: 'team-two' }).lines.join('\n')
+  assert.match(other, /Worker: a fresh one \(not w-1: another account \(team-one, then team-two\)\)/)
   assert.doesNotMatch(other, /If the continue fails/)
+
+  // An account that the runtime names by an address is printed and logged as a label, and an older entry that holds the address still compares (I-63)
+  const address = ['an-account', 'example.invalid'].join('@')
+  const labelled = dispatch(['dispatch', '1', '2'], { context: '12', account: address }).lines.join('\n')
+  assert.match(labelled, /Account: account-[0-9a-f]{8}\./)
+  assert.doesNotMatch(labelled, /example\.invalid|an-account@/)
+  assert.match(labelled, /another account \(team-one, then account-[0-9a-f]{8}\)/)
+  scratch.write('harness-profile.local.json', JSON.stringify({ accounts: { [address]: 'team-one' } }))
+  const named = dispatch(['dispatch', '1', '2'], { context: '12', account: address }).lines.join('\n')
+  assert.match(named, /Account: team-one\./)
+  assert.match(named, /warm: the same repository; the same account;/)
+  scratch.write('harness-profile.local.json', '{}')
 
   const cold = dispatch(['dispatch', '1', '2'], { context: '55', at: '2026-11-04 12:00' }).lines.join('\n')
   assert.match(
@@ -333,4 +345,40 @@ test('the session start names a flow that is running or waits, and its next step
     ]
   })
   assert.deepEqual(done, [])
+})
+
+test('flow status names each open record pull request of the flow and why it does not merge, and says when none is open or the host cannot be read', () => {
+  const scratch = project()
+  const remote = (found) => ({ openPullRequests: ({ flow }) => ({ ...found, flow }) })
+  const held = call(['status', '1'], scratch, {
+    remote: remote({
+      pullRequests: [
+        {
+          number: 12,
+          title: 'docs(plan): flow 1, step 1 is done',
+          text: 'it is in conflict with its base: the host starts no checks on it'
+        },
+        {
+          number: 13,
+          title: 'docs(plan): flow 1, step 2 is done',
+          text: 'every check is green, and the host holds it for a person'
+        }
+      ]
+    })
+  })
+  const text = held.lines.join('\n')
+  assert.match(
+    text,
+    /Open record pull requests of the flow \(one record is opened only after the previous one has merged\):/
+  )
+  assert.match(text, /#12 docs\(plan\): flow 1, step 1 is done: it is in conflict with its base/)
+  assert.match(text, /#13 .*holds it for a person/)
+  assert.match(
+    call(['status', '1'], scratch, { remote: remote({ pullRequests: [] }) }).lines.join('\n'),
+    /No record pull request of the flow is open\./
+  )
+  assert.match(
+    call(['status', '1'], scratch, { remote: remote({ pullRequests: [], error: 'no gh' }) }).lines.join('\n'),
+    /could not be read: no gh/
+  )
 })

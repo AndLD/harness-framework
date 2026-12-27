@@ -59,6 +59,20 @@ jobs:
         id: changes
         run: node tools/harness.mjs ci changes "${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}" "${{ github.sha }}"
 
+  documentation:
+    # The documentation checks run on every change: a change of documentation only skips the code jobs, and these checks must not be skipped with them
+    name: documentation checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+      - name: Run the documentation checks
+        run: node tools/harness.mjs check all
+
   static:
     name: static checks
     needs: changes
@@ -82,7 +96,7 @@ jobs:
 
   verify:
     # A required check. It waits for every job above and reports green when they passed, or were skipped because the change is documentation only
-    needs: [changes, static]
+    needs: [changes, documentation, static]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -94,7 +108,7 @@ jobs:
           code=$(echo "$NEEDS" | jq -r '.changes.outputs.code')
           unexpected=$(echo "$NEEDS" | jq -r --arg code "$code" '
             to_entries[]
-            | select(.value.result != (if .key == "changes" or $code == "true" then "success" else "skipped" end))
+            | select(.value.result != (if .key == "changes" or .key == "documentation" or $code == "true" then "success" else "skipped" end))
             | "\(.key) \(.value.result)"')
           if [ -n "$unexpected" ]; then
             echo "Unexpected result: $unexpected"

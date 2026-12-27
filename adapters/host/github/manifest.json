@@ -62,7 +62,7 @@
       "export": "listReports"
     },
     "remote-state": {
-      "fills": "a file of another repository's default branch (`gh api repos/<slug>/contents/<path>`) and its pull requests (`gh pr list --repo <slug> --search`), read without a clone; a failure is returned, not thrown",
+      "fills": "a file of another repository's default branch (`gh api repos/<slug>/contents/<path>`) and its pull requests (`gh pr list --repo <slug> --search`), read without a clone, and the open record pull requests of a flow with why each does not merge (conflict, a run waiting, a red or missing check, behind, held for a person's approval after the bot's update); a failure is returned, not thrown",
       "module": "remote.mjs",
       "export": "remoteFile"
     },

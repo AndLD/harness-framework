@@ -146,6 +146,11 @@ test('a worker on the command line starts with the model and the effort in the f
     PROMPT
   ])
   assert.match(cli.report({ worker: 'abc' })[0].from, /`result` field/)
+  // A worker that a background check woke after its report ends with a notice: the report is then in its transcript (I-62)
+  assert.match(
+    cli.report({ worker: 'abc' })[0].from,
+    /starts with `Status:`[\s\S]*last assistant message of its session that starts with `Status:`[\s\S]*abc|<worker>\.jsonl/
+  )
   assert.match(cli.context({ worker: 'abc' })[0].from, /contextWindow/)
   assert.equal(cli.wakeups, false)
 })

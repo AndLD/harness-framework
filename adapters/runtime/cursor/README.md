@@ -39,7 +39,7 @@ Cursor's documentation no longer describes `.cursor/commands`; an explicit proce
 | Session context (branch, phase in progress, next step) | `session-start` on `sessionStart`, as `additional_context` (not in Cursor's cloud agents) | the Claude Code hook, run by Cursor |
 | Never read secrets (`access.denyRead`) | the `.cursorignore` block: the agent is blocked, its terminal and MCP tools are not | the same |
 
-The guards answer in JSON (`permission: "deny"` with `agent_message`) and exit with code 2, which Cursor treats as a block. They do not set `failClosed`: a hook that crashes lets the call proceed, and the
+The guards answer in JSON (`permission: "deny"` with `agent_message`) and exit with code 2, which Cursor treats as a block. They do not set `failClosed`: a hook whose process dies lets the call proceed (a guard that cannot read its event, or whose decision fails, refuses it and says why), and the
 Git hooks and CI still hold the rules, as in the Claude Code preset. No model map is given (Cursor offers many vendors' models, so the project sets `plan.complexity.models`), and there are no pull-request
 tools: the agent checks the required checks with the host's command before it merges.
 

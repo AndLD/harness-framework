@@ -185,7 +185,7 @@ test('an open phase becomes a folder: the phase index, a file per task, the logs
   )
 
   execFileSync('git', ['add', '-A'], { cwd: root })
-  assert.deepEqual(checkLinks({ root }), { problems: [], count: checkLinks({ root }).count }, 'no link is left broken')
+  assert.deepEqual(checkLinks({ root }).problems, [], 'no link is left broken')
   assert.deepEqual(planSummary({ root, profile, check: true }).problems, [])
 })
 

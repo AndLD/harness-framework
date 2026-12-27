@@ -73,3 +73,5 @@ A migration changes files across the project (the vendored copy, the entry file,
 - [0.6.0](./0.6.0.md)
 - [0.6.1-dev.1](./0.6.1-dev.1.md)
 - [0.6.1](./0.6.1.md)
+- [0.7.0-dev.1](./0.7.0-dev.1.md)
+- [0.7.0](./0.7.0.md)

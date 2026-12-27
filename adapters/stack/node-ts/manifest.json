@@ -75,6 +75,9 @@
       "module": "scaffold.mjs",
       "export": "scaffoldFiles"
     },
+    "property-testing": {
+      "fills": "fast-check, run inside Jest: a property test states the rule over generated inputs, with a fixed `seed` (and `numRuns`) in its parameters, and a failing input it prints is kept as an example"
+    },
     "quiet-commands": {
       "fills": "npm's `--silent` for lint, and the `summary` reporter of the test runner with its console output silenced (the coverage reporters narrowed to the neutral summary and a one-line total); the gate's test steps use the same options. `typecheckQuiet` and `formatQuiet` are `npm run --silent typecheck` and `npm run --silent format -- --log-level warn`. The test defaults are for a single package: from a workspaces root, where the root script is `npm run test --workspaces`, npm takes the flags after `--` and Jest never sees them, so the project sets `testQuiet` to `npm run --silent test --workspaces --if-present -- --reporters=summary --silent` and `testCoverageQuiet` the same way"
     },

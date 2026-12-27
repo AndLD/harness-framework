@@ -427,3 +427,12 @@ test('the session start message names a flow under way, between the queue lines 
   )
   assert.match(message, /No phase is in progress\.\nFlow in progress: 1 — Ship .*\nReports: 1 open\nRead the method/)
 })
+
+test('the scripts of the shell and edit guards refuse an event they cannot read, and the format hook lets it through (I-49)', () => {
+  for (const script of ['guard-shell', 'guard-edit']) {
+    const refused = hook(script, 'garbage')
+    assert.equal(refused.code, 2, script)
+    assert.match(refused.err, /guard could not decide \(its input is not JSON\), so the call is refused/)
+  }
+  assert.deepEqual(hook('format-edited', 'garbage'), { code: 0, out: '', err: '' })
+})

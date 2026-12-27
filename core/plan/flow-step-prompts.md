@@ -28,6 +28,7 @@ the version"), the pull requests it opened and their state, never by the task id
 
 Build these tasks and issues, in this order. Do the first one that is not done; a done one is only a prerequisite.
 {idList}
+You build {unit} only, a unit of the step's scope ({unitOf}): the other tasks and issues of it are other workers' units, which run beside you or later. Touch nothing that is theirs.
 Follow the procedure `start-task` for each, and finish each by its definition of done.
 
 ## cut
@@ -66,6 +67,7 @@ Run plain commands, so that a strict permission mode of the agent runtime can ch
 
 Git rules for this step, from {entryFile}:
 - Claim each task before you work on it: push its branch from the integration branch ({integration}) as it is on the remote, with an empty commit, and open a draft pull request for it.
+- Every commit message of a task carries the line `Plan: <task id>`, the claim's empty commit too: a squash merge keeps the messages of the commits and not the body of the pull request, and a merged pull request with no such line fails the off-plan check of every other open pull request until a record merges. The push of a task's branch is refused while a commit lacks it.
 - A task that needs the previous one branches from its branch (one level, no deeper) while that pull request is open; after its squash merge, retarget the pull request to {integration} and run `harness branch update`.
 - When a task's definition of done holds, enable the host's auto-merge (squash) on its pull request, check after every push that it is still on, and merge a green pull request that is still open yourself.
 - Never touch {production} except through a release pull request, never force-push, never delete a remote branch, never use an administrator's bypass.
@@ -98,3 +100,4 @@ Next step: one line
 Recommendations (a line of its own, last, even when there are none)
 - one line each, with why: the orchestrator reads them after it has made its own pick.
 What does not fit goes into the task's log (`<id>.log.md`), and the report links it; the orchestrator reads the report whole and the log only when it needs it.
+The report is your last message: end every wait before you write it, and start no wait or check in the background after it (a notice that wakes you later would take its place as the last message, and the orchestrator would not find the report).

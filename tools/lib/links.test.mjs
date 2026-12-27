@@ -1,7 +1,7 @@
 // The link check on a throwaway Git repository: broken links, and the index rule of an indexed folder.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { after, test } from 'node:test'
@@ -62,4 +62,32 @@ test('the index rule goes with broken links in one result', () => {
     'docs/plain/README.md: broken link "./gone.md" (no such file docs/plain/gone.md)',
     'docs/plain/README.md: does not link "loose.md"; add it to the index'
   ])
+})
+
+test('a tracked file that is moved or deleted and not staged does not crash the check; the links that are broken are reported, and the files Git does not track are counted', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'harness-links-moved-'))
+  try {
+    const write = (path, text) => {
+      mkdirSync(dirname(join(folder, path)), { recursive: true })
+      writeFileSync(join(folder, path), text)
+    }
+    write('docs/README.md', '# Docs\n\n[a](./a.md)\n[b](./b.md)\n[gone](./gone.md)\n')
+    write('docs/a.md', '# A\n')
+    write('docs/b.md', '# B\n')
+    write('docs/gone.md', '# Gone\n')
+    execFileSync('git', ['init', '-q'], { cwd: folder })
+    execFileSync('git', ['add', '-A'], { cwd: folder })
+    renameSync(join(folder, 'docs/a.md'), join(folder, 'docs/archived-a.md')) // moved, not staged
+    rmSync(join(folder, 'docs/gone.md')) // deleted, not staged
+    write('docs/notes.md', '# Unfinished notes\n\n[nowhere](./nowhere.md)\n') // not tracked yet
+    const result = checkLinks({ root: folder, indexedFolders: ['docs'] })
+    assert.deepEqual(result.problems, [
+      'docs/README.md: broken link "./a.md" (no such file docs/a.md)',
+      'docs/README.md: broken link "./gone.md" (no such file docs/gone.md)'
+    ])
+    assert.equal(result.count, 2, 'the two files that are tracked and on the disk')
+    assert.equal(result.untracked, 2, 'the moved file and the notes')
+  } finally {
+    rmSync(folder, { recursive: true, force: true })
+  }
 })

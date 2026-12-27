@@ -371,6 +371,36 @@
       "description": "The defaults of the flows of the plan (issue I-27), for a project with `paths.flows`. A flow's own setting of the same name wins; the core names no value, since the words are the runtime's.",
       "default": {},
       "properties": {
+        "run": {
+          "type": "string",
+          "enum": ["steps", "waves"],
+          "default": "steps",
+          "description": "How a flow runs when its settings block has no `run` of its own: `steps`, one step after another, or `waves`, its tasks and steps side by side up to the limit of workers (the procedure `run-flow`, \"Waves\"). The owner's word for a run (\"by waves\", \"by steps\") wins over both."
+        },
+        "waves": {
+          "type": "object",
+          "description": "How a flow runs by waves, when its settings block leaves a key out of its own `waves` (the procedure `run-flow`, \"Waves\"). A flow's `waves.pins` has no default here.",
+          "default": {},
+          "properties": {
+            "rolling": {
+              "type": "boolean",
+              "default": false,
+              "description": "`false`: strict waves, a wave starts when the one before it is done. `true`: a free worker takes the next ready unit, also from a later wave."
+            },
+            "workers": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 3,
+              "description": "The limit of workers by waves: how many units run at the same time. After each merge every open pull request runs its checks again, so more workers wait on checks more than they work."
+            },
+            "maxLoad": {
+              "type": "number",
+              "minimum": 0,
+              "description": "The load of the machine (the one-minute load average per processor) above which a worker waits before a push. Optional: absent, nobody waits."
+            }
+          },
+          "additionalProperties": false
+        },
         "permissions": {
           "type": "object",
           "description": "What the workers of a flow may do, when the flow's settings block has no `permissions` of its own: the same shape (`{ \"mode\": \"<a mode of the runtime>\", \"allow\": [\"<a tool by name>\"] }`, in the runtime's own words). Absent: a flow without the setting starts its workers in the runtime's strictest mode. What a worker may do is the owner's decision, so no adapter sets it.",
@@ -1024,8 +1054,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Globs of the files that count as documentation: a change of nothing else skips the code checks in CI and in the push gate (`harness ci changes`).",
-          "default": ["**/*.md"]
+          "description": "Globs of the files that count as documentation: a change of nothing else skips the code checks in CI and in the push gate (`harness ci changes`), and the documentation checks run on it. Not set: every Markdown file and `usage.jsonl` of the flows folder (no `default` here, so the tools can tell a list that a project set from the default); a list set here replaces that, so add the file to it."
         },
         "security": {
           "type": "boolean",
@@ -1049,6 +1078,10 @@
           "description": "Folders whose README.md is their index: it must link every file and subfolder of the folder that Git tracks, so a new document cannot be left out (`harness check links`). A subfolder named like a document belongs to that document."
         }
       }
+    },
+    "custom": {
+      "type": "object",
+      "description": "Settings that the project defines itself. The framework never reads, changes or checks the content of this object (any keys, any values), a sync and a migration leave it as it is, and `harness profile get custom.<name>` prints a value of it (an object as JSON). A value that a later version of the framework adopts is moved by the migration of that version. A framework older than the version that has this key refuses a profile that uses it, so a rollback takes the key out first."
     },
     "productKnowledge": {
       "type": "object",

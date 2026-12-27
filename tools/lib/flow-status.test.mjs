@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { parseStep } from './flow-steps.mjs'
 import {
+  branchIds,
   flowTruth,
   gatherFacts,
   logEntries,
@@ -324,4 +325,43 @@ test('the entries of a log are read with their kind, step and time; a line that 
     ]
   )
   assert.deepEqual(logEntries(null), [])
+})
+
+test('by waves a unit has started by its branch, its status or its log entry; a merged Plan: line alone says nothing', () => {
+  const sole = parseFlow(
+    'flow-1-ship.md',
+    flow().text.replace('| 1 | tasks | home | `1.0.0` |', '| 1 | tasks | home | 1.1, 2.1 |')
+  )
+  const step = sole.steps[0]
+  const waves = (started = []) => ({ started: new Set(started) })
+  const merged = { ...facts({ merged: ['1.1'] }), branches: new Set() }
+  assert.equal(stepTruth(step, merged, waves()).state, '⬜')
+  assert.equal(stepTruth(step, merged).state, '🟡')
+  assert.equal(stepTruth(step, { ...merged, branches: new Set(['2.1']) }, waves()).state, '🟡')
+  assert.equal(stepTruth(step, merged, waves(['2.1'])).state, '🟡')
+  assert.equal(stepTruth(step, { ...merged, statuses: new Map([['2.1', '🟡']]) }, waves()).state, '🟡')
+})
+
+test('the branches of the repository name the ids that have started: a task or an issue by its branch name', () => {
+  const git = () =>
+    'origin/develop\norigin/feature/7.2-flow-tools\nbugfix/I-51-estimate\norigin/docs/7.1-rules\nchore/no-id\n'
+  assert.deepEqual([...branchIds(git)], ['7.2', 'I-51', '7.1'])
+  assert.equal(
+    branchIds(() => {
+      throw new Error('no git')
+    }),
+    null
+  )
+})
+
+test('by waves a unit the log left open is a mismatch only when no orchestrator holds the flow any more', () => {
+  const open = [{ step: '1', unit: '1.1', at: '2026-12-26 10:00' }]
+  const running = [{ kind: 'running', step: null, unit: null, at: '2026-12-26 09:00' }]
+  const stopped = [...running, { kind: 'stop', step: null, unit: null, at: '2026-12-26 11:00' }]
+  const sole = flow()
+  assert.deepEqual(flowTruth(sole, facts(), running, { started: new Set(), openUnits: open }).mismatches, [])
+  assert.match(
+    flowTruth(sole, facts(), stopped, { started: new Set(), openUnits: open }).mismatches.join(),
+    /step 1, unit 1\.1: the log has "step 1 started" \(2026-12-26 10:00\) and no end after it/
+  )
 })

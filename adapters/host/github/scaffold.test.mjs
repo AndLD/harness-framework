@@ -25,7 +25,7 @@ test('the CI workflow puts the jobs of the stacks in place of the comment of the
   const files = scaffoldFiles(profile, { jobs: [ciJobs(profile)] })
   const ci = files.find(({ path }) => path === '.github/workflows/ci.yml').content
   assert.doesNotMatch(ci, /The jobs of the stack adapter/)
-  assert.match(ci, /needs: \[changes, static, web\]/)
+  assert.match(ci, /needs: \[changes, documentation, static, web\]/)
 
   const root = mkdtempSync(join(tmpdir(), 'github-scaffold-'))
   dirs.push(root)

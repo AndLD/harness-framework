@@ -99,17 +99,56 @@ async function run(decide, input, kind = 'shell') {
   return { code, out: out.join(''), err: err.join('') }
 }
 
-test('runHook answers, and a hook that throws or cannot read its event lets the call proceed', async () => {
+test('runHook answers, and the format hook that throws or cannot read its event lets the call proceed', async () => {
   const refused = await run(() => ({ block: 'No.' }), sample('claude-code', 'bash-ls.json'))
   assert.deepEqual([refused.code, refused.err], [2, 'No.\n'])
-  assert.deepEqual(
-    await run(
-      () => {
-        throw new Error('boom')
-      },
-      sample('claude-code', 'bash-ls.json')
-    ),
-    { code: 0, out: '', err: '' }
+  const boom = () => {
+    throw new Error('boom')
+  }
+  assert.deepEqual(await run(boom, sample('claude-code', 'after-edit.json'), 'edit-after'), {
+    code: 0,
+    out: '',
+    err: ''
+  })
+  assert.deepEqual(await run(() => ({ block: 'No.' }), 'not json', 'edit-after'), { code: 0, out: '', err: '' })
+})
+
+test('a guard that throws, or cannot read its event, refuses the call and says why (I-49)', async () => {
+  const boom = () => {
+    throw new Error('boom')
+  }
+  const shell = await run(boom, sample('claude-code', 'bash-ls.json'), 'shell')
+  assert.equal(shell.code, 2)
+  assert.match(shell.err, /^The shell guard could not decide \(boom\), so the call is refused/)
+  const edit = await run(boom, sample('claude-code', 'write-env.json'), 'edit-before')
+  assert.equal(edit.code, 2)
+  assert.match(edit.err, /^The edit guard could not decide \(boom\)/)
+  // an event that cannot be read: not JSON, not an object, a shell event with no command, an edit with no path
+  const unreadable = [
+    ['not json', 'shell', /its input is not JSON/],
+    ['42', 'edit-before', /its input is not an event/],
+    [JSON.stringify({ hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: {} }), 'shell', /holds no command/],
+    [
+      JSON.stringify({ hook_event_name: 'PreToolUse', tool_name: 'Write', tool_input: {} }),
+      'edit-before',
+      /holds no file path/
+    ],
+    [JSON.stringify({ tool_input: {} }), 'shell', /holds no command/]
+  ]
+  for (const [input, kind, why] of unreadable) {
+    const refused = await run(() => ({}), input, kind)
+    assert.equal(refused.code, 2, input)
+    assert.match(refused.err, why)
+  }
+  // Cursor is answered in its own form
+  const cursor = await run(
+    () => ({}),
+    JSON.stringify({ cursor_version: '1', hook_event_name: 'beforeShellExecution' }),
+    'shell'
   )
-  assert.deepEqual(await run(() => ({ block: 'No.' }), 'not json'), { code: 0, out: '', err: '' })
+  assert.equal(JSON.parse(cursor.out).permission, 'deny')
+  // an event that is not for the guard goes through, whatever the guard is
+  const other = JSON.stringify({ hook_event_name: 'PreToolUse', tool_name: 'Read', tool_input: { file_path: '/x' } })
+  assert.deepEqual(await run(boom, other, 'shell'), { code: 0, out: '', err: '' })
+  assert.deepEqual(await run(boom, other, 'edit-before'), { code: 0, out: '', err: '' })
 })

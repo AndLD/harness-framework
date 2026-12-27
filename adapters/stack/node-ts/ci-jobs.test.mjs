@@ -40,10 +40,10 @@ test('the jobs of the stack and the frame of the host make one workflow that pas
   writeFileSync(join(root, '.github', 'workflows', 'ci.yml'), workflow)
   assert.deepEqual(
     readJobNames(root).map(({ id }) => id),
-    ['pr-title', 'changes', 'static', 'api', 'web', 'verify']
+    ['pr-title', 'changes', 'documentation', 'static', 'api', 'web', 'verify']
   )
   assert.deepEqual(checkValues({ root, profile, files: ['.github/workflows/ci.yml'] }).problems, [])
-  assert.match(workflow, /needs: \[changes, static, api, web\]/)
+  assert.match(workflow, /needs: \[changes, documentation, static, api, web\]/)
   assert.match(workflow, /harness\.mjs coverage merge coverage-artifacts/)
 })
 

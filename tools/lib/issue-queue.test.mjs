@@ -212,8 +212,9 @@ test('the numbers, tables and summary line of a queue', () => {
     queueProblems(
       { ...queue, readme: 'x', archiveReadme: null, names: [], archiveNames: [] },
       { exists: () => true }
-    ).filter((p) => /table must sit/.test(p)).length,
-    1
+    ).filter((p) => /table/.test(p)).length,
+    0,
+    'an index without the markers is neither compared nor an error'
   )
   assert.equal(
     readQueue({ dir: 'q', list: () => [], readText: () => '' }),
@@ -380,4 +381,17 @@ test('a project with a layer map of its own gets the phase folders and the issue
     'plan/README.md'
   ])
   assert.doesNotMatch((await migration({ root, profile })).join('\n'), /Added/, 'a second run adds nothing')
+})
+
+test('an index of the queue without the markers is neither written nor compared, and the issues are still archived', () => {
+  const { root, profile, write, read } = project()
+  const plain = '# Issue queue\n\nThe project keeps this page by hand.\n'
+  write('plan/issues/README.md', plain)
+  write('plan/issues/archived/README.md', '# Archived\n\nBy hand too.\n')
+  write('plan/issues/I-1.md', issueFile('I-1', 'First', { status: '✅', log: 'I-1.log.md' }))
+  assert.deepEqual(planSummary({ root, profile }).problems, [])
+  assert.equal(read('plan/issues/README.md'), plain)
+  assert.equal(read('plan/issues/archived/README.md'), '# Archived\n\nBy hand too.\n')
+  assert.ok(existsSync(join(root, 'plan/issues/archived/I-1.md')), 'the finished issue is archived all the same')
+  assert.deepEqual(planSummary({ root, profile, check: true }).problems, [])
 })

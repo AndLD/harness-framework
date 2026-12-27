@@ -103,11 +103,14 @@ export function readReleases(text) {
 export const releaseOrder = (text) => readReleases(text).rows.flatMap((row) => tokensOf(row.tasks))
 
 /**
- * The current release (the first one being developed, or with a development version cut) and the next one (the first one planned after it, or the first one
- * planned when none is current); each `null` when there is none.
+ * The current release (the first one being developed, or with a development version cut that no released row follows: a 🏷 row with a ✅ row after it is
+ * history) and the next one (the first one planned after it, or the first one planned when none is current); each `null` when there is none.
  */
 export function currentAndNext(rows) {
-  const current = rows.findIndex((row) => row.status === '🟡' || row.status === '🏷')
+  const current = rows.findIndex(
+    (row, index) =>
+      row.status === '🟡' || (row.status === '🏷' && !rows.slice(index + 1).some((later) => later.status === '✅'))
+  )
   const next = rows.findIndex((row, index) => index > current && row.status === '⬜')
   return { current: rows[current] ?? null, next: rows[next] ?? null }
 }

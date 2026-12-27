@@ -54,11 +54,11 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a) · **Decided by:** the owner ("we gonna run flow 4 bypassing the weekly limit. We can set limit to 97%").
 
 ### 2026-11-08 09:59 — running
-- **Orchestrator:** the desktop session local_5388b1de-b1e0-4916-bc0b-0821efb3fed4 of the owner's account andrey.larionov.me@gmail.com ("Run flow 4") · **Mode:** seamless · **Steps:** 1 to 7
+- **Orchestrator:** the desktop session local_5388b1de-b1e0-4916-bc0b-0821efb3fed4 of the owner's account account-1 ("Run flow 4") · **Mode:** seamless · **Steps:** 1 to 7
 - **Usage:** 5-hour 3% (resets 2026-11-08T12:50:00Z) · weekly 55% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 09:59 — step 1 started
-- **Executor:** session · **Worker:** local_3b6de3fc-b672-47c5-9ef3-10f2489cca3b · **Account:** andrey.larionov.me@gmail.com · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 5 SP, 13.5%
+- **Executor:** session · **Worker:** local_3b6de3fc-b672-47c5-9ef3-10f2489cca3b · **Account:** account-1 · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 5 SP, 13.5%
 - **Usage before:** 5-hour 3% (resets 2026-11-08T12:50:00Z) · weekly 55% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 10:10 — step 1 ended: done
@@ -67,7 +67,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Recommendations of the worker, read after the report:** an orchestrator's off-plan pull request carries its record (the check off-plan holds it; #223 merged without one before this flow started), and task 2.8 follows the probe format of section 3 literally, since 2.2 reads it; the second goes to step 2. #227 was green and still open after its checks, so the orchestrator merged it (squash, no bypass).
 
 ### 2026-11-08 10:13 — step 2 started
-- **Executor:** session, reused from step 1 · **Worker:** local_3b6de3fc-b672-47c5-9ef3-10f2489cca3b · **Account:** andrey.larionov.me@gmail.com · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 5 SP, 13.5%
+- **Executor:** session, reused from step 1 · **Worker:** local_3b6de3fc-b672-47c5-9ef3-10f2489cca3b · **Account:** account-1 · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 5 SP, 13.5%
 - **Usage before:** 5-hour 12% (resets 2026-11-08T12:50:00Z) · weekly 56% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 10:35 — step 2 ended: done
@@ -76,7 +76,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Recommendations of the worker, read after the report:** task 2.9 uses the same format and the trait list of `core/reviews/security/probes/README.md` (goes to step 3); a person with security expertise reviews the catalogue before `0.6.0` is called more than a draft, because the agents' independent pass found 8 of 90 probes wrong or overclaimed and it can only compare against sources. The second is what the release promises (D3 by the table): kept for the decision of step 7 and the digest to the owner. #229 was green and still open after its checks, so the orchestrator merged it (squash, no bypass).
 
 ### 2026-11-08 10:36 — step 3 started
-- **Executor:** session, reused from step 2 · **Worker:** local_3b6de3fc-b672-47c5-9ef3-10f2489cca3b · **Account:** andrey.larionov.me@gmail.com · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 5 SP, 13.5%
+- **Executor:** session, reused from step 2 · **Worker:** local_3b6de3fc-b672-47c5-9ef3-10f2489cca3b · **Account:** account-1 · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 5 SP, 13.5%
 - **Usage before:** 5-hour 47% (resets 2026-11-08T12:50:00Z) · weekly 61% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 11:15 — step 3 ended: done
@@ -85,7 +85,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Recommendations of the worker, read after the report:** task 2.2 starts from the 28 probes marked scriptable and reads the fields by their labels (goes to step 4); the owner keeps S5 and S6 out of the first reviews of real products until the catalogue has had a human review, because the independent pass disputed 15 of 81 items, 9 of them scenarios, most of which could have broken the rules of engagement as first written. The second joins the recommendation of step 2 for the decision of step 7 and the digest to the owner.
 
 ### 2026-11-08 11:30 — step 4 started
-- **Executor:** session · **Worker:** local_bb6216f4-0182-419d-b659-6cc2ccd9e24b · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 4.8%
+- **Executor:** session · **Worker:** local_bb6216f4-0182-419d-b659-6cc2ccd9e24b · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 4.8%
 - **Usage before:** 5-hour 60% (resets 2026-11-08T12:50:00Z) · weekly 63% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 11:54 — step 4 ended: done
@@ -119,7 +119,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Next:** after the reset and the owner's word, step 5 (task 2.4): `harness flow next 4`; a new orchestrator session reads this entry and the flow file.
 
 ### 2026-11-08 12:12 — running
-- **Orchestrator:** the desktop session local_5388b1de-b1e0-4916-bc0b-0821efb3fed4 of the owner's account andrey.larionov.me@gmail.com ("Continue now"; the claim of 09:59 ended with the "stop: usage" entry above) · **Mode:** seamless · **Steps:** 5 to 7
+- **Orchestrator:** the desktop session local_5388b1de-b1e0-4916-bc0b-0821efb3fed4 of the owner's account account-1 ("Continue now"; the claim of 09:59 ended with the "stop: usage" entry above) · **Mode:** seamless · **Steps:** 5 to 7
 - **Usage:** 5-hour 75% (resets 2026-11-08T12:50:00Z) · weekly 65% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 12:12 — decision D2: step 5 starts past the gate's WAIT, and the flow goes on after the overrun of step 4
@@ -129,7 +129,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b) · **Decided by:** the owner ("Continue now").
 
 ### 2026-11-08 12:12 — step 5 started
-- **Executor:** session · **Worker:** local_d5f9fff1-98b6-453c-b344-b2d3de0875fe · **Account:** andrey.larionov.me@gmail.com · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 8.1%
+- **Executor:** session · **Worker:** local_d5f9fff1-98b6-453c-b344-b2d3de0875fe · **Account:** account-1 · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 8.1%
 - **Usage before:** 5-hour 75% (resets 2026-11-08T12:50:00Z) · weekly 65% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 12:23 — step 5 ended: done
@@ -158,7 +158,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Next:** check that #236 has merged and set step 5 to ✅; after the reset, step 6 (task 2.10), which stops for the owner's review: `harness flow next 4`.
 
 ### 2026-11-08 12:29 — running
-- **Orchestrator:** the desktop session local_5388b1de-b1e0-4916-bc0b-0821efb3fed4 of the owner's account andrey.larionov.me@gmail.com ("Start it now"; the claim ended with the "stop: usage" entry above) · **Mode:** seamless · **Steps:** 6
+- **Orchestrator:** the desktop session local_5388b1de-b1e0-4916-bc0b-0821efb3fed4 of the owner's account account-1 ("Start it now"; the claim ended with the "stop: usage" entry above) · **Mode:** seamless · **Steps:** 6
 - **Usage:** 5-hour 85% (resets 2026-11-08T12:50:00Z) · weekly 66% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 12:29 — decision D0: the CI of #236 is run again after a 504 of the host
@@ -174,7 +174,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b) · **Decided by:** the owner ("Start it now"), for this step only.
 
 ### 2026-11-08 12:29 — step 6 started
-- **Executor:** session · **Worker:** local_bec9bf04-20c4-4615-8e0b-ef4e4b0f189f · **Account:** andrey.larionov.me@gmail.com · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 8.1%
+- **Executor:** session · **Worker:** local_bec9bf04-20c4-4615-8e0b-ef4e4b0f189f · **Account:** account-1 · **Model:** Opus 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 8.1%
 - **Usage before:** 5-hour 85% (resets 2026-11-08T12:50:00Z) · weekly 66% (resets 2026-11-10T07:00:00Z)
 - **The stop of the step:** the worker leaves the pull request of 2.10 ready and unmerged, for the owner's review.
 
@@ -213,11 +213,11 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Next:** after the reset, step 6a (I-30), then step 7, each gated: `harness flow next 4`. Step 7 schedules the pins with `sec.pinned-actions`, the issues of the findings and the guard against an empty pull request. To record as an issue: `update-branches.yml` leaves a bot's run in `action_required` and a pull request with no checks.
 
 ### 2026-11-08 13:55 — running
-- **Orchestrator:** the desktop session of the owner's second account nil10035@gmail.com ("Continue flow 4"; the claim ended with the "stop: usage" entry above) · **Mode:** seamless · **Steps:** 6a, 7
-- **Usage:** 5-hour 29% (resets 2026-11-08T12:00:00Z) · weekly 93% (resets 2026-11-08T21:00:00Z). The readings of the entries above are of the account andrey.larionov.me@gmail.com; from here they are of this account. The owner allows the weekly window up to 98% for this run (the setting stays 97%).
+- **Orchestrator:** the desktop session of the owner's second account account-2 ("Continue flow 4"; the claim ended with the "stop: usage" entry above) · **Mode:** seamless · **Steps:** 6a, 7
+- **Usage:** 5-hour 29% (resets 2026-11-08T12:00:00Z) · weekly 93% (resets 2026-11-08T21:00:00Z). The readings of the entries above are of the account account-1; from here they are of this account. The owner allows the weekly window up to 98% for this run (the setting stays 97%).
 
 ### 2026-11-08 13:55 — step 6a started
-- **Executor:** session · **Worker:** local_40d8e207-d990-4126-81c3-a52dc7fb13c4 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 0.5% · **Start:** cold (fresh: the previous worker's cache had expired and it ran on the other account)
+- **Executor:** session · **Worker:** local_40d8e207-d990-4126-81c3-a52dc7fb13c4 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 0.5% · **Start:** cold (fresh: the previous worker's cache had expired and it ran on the other account)
 - **Usage before:** 5-hour 29% (resets 2026-11-08T12:00:00Z) · weekly 93% (resets 2026-11-08T21:00:00Z)
 
 ### 2026-11-08 14:07 — step 6a ended: done
@@ -229,7 +229,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** continue, Sonnet 5.5 at high effort · **Decided by:** the orchestrator.
 
 ### 2026-11-08 14:07 — step 7 started
-- **Executor:** session · **Worker:** local_40d8e207-d990-4126-81c3-a52dc7fb13c4 (continued) · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 0.3% · **Start:** warm
+- **Executor:** session · **Worker:** local_40d8e207-d990-4126-81c3-a52dc7fb13c4 (continued) · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 0.3% · **Start:** warm
 - **Usage before:** 5-hour 3% (resets 2026-11-08T17:00:00Z) · weekly 94% (resets 2026-11-08T21:00:00Z)
 
 ### 2026-11-08 14:12 — step 7 ended: done
@@ -255,7 +255,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b) · **Decided by:** the orchestrator (seamless mode); for review later.
 
 ### 2026-11-08 14:16 — step 7a started
-- **Executor:** session · **Worker:** local_40d8e207-d990-4126-81c3-a52dc7fb13c4 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 0.5% · **Start:** warm (the worker of steps 6a and 7 continued; `dispatch` counts 1 of its 3 steps, because the entry of step 7 named it with "(continued)")
+- **Executor:** session · **Worker:** local_40d8e207-d990-4126-81c3-a52dc7fb13c4 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 0.5% · **Start:** warm (the worker of steps 6a and 7 continued; `dispatch` counts 1 of its 3 steps, because the entry of step 7 named it with "(continued)")
 - **Usage before:** 5-hour 7% (resets 2026-11-08T17:00:00Z) · weekly 94% (resets 2026-11-08T21:00:00Z)
 
 ### 2026-11-08 14:21 — step 7a ended: done
@@ -273,7 +273,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Done:** steps 6a (I-30, #241), 7 (the decision, recorded in #242) and 7a (I-37, #243 merging by auto-merge).
 - **Decided alone:** the three decisions of step 7 (two D2, one D3) and the D0 entry, for review later.
 - **For the owner:** whether to go on with step 7b (I-38) after the overrun of 7a; the decisions of step 7; the earlier items (the settings S-08, S-10, S-03, the private advisory for the 4 high findings).
-- **Usage:** 5-hour 15% (resets 2026-11-08T17:00:00Z) · weekly 95% (resets 2026-11-08T21:00:00Z), account nil10035@gmail.com.
+- **Usage:** 5-hour 15% (resets 2026-11-08T17:00:00Z) · weekly 95% (resets 2026-11-08T21:00:00Z), account account-2.
 - **Next:** check that #243 merged; then step 7b (I-38), gated: `harness flow next 4`; 7c stops for the owner's review of `sec.pinned-actions`.
 
 ### 2026-11-08 15:07 — decision D2: the flow goes on with step 7b after the overrun of 7a
@@ -283,11 +283,11 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a) · **Decided by:** the owner ("Continue with 7b").
 
 ### 2026-11-08 15:07 — running
-- **Orchestrator:** the desktop session of the account nil10035@gmail.com, as at 13:55 · **Mode:** seamless · **Steps:** 7b, then the stop of 7c
+- **Orchestrator:** the desktop session of the account account-2, as at 13:55 · **Mode:** seamless · **Steps:** 7b, then the stop of 7c
 - **Usage:** 5-hour 16% (resets 2026-11-08T17:00:00Z) · weekly 95% (resets 2026-11-08T21:00:00Z)
 
 ### 2026-11-08 15:09 — step 7b started
-- **Executor:** session · **Worker:** local_0b23cc8f-5309-4de2-92bd-3975a22d4dd8 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 0.5% · **Start:** cold (fresh: the flow stopped for the owner since the last worker's turn)
+- **Executor:** session · **Worker:** local_0b23cc8f-5309-4de2-92bd-3975a22d4dd8 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 0.5% · **Start:** cold (fresh: the flow stopped for the owner since the last worker's turn)
 - **Usage before:** 5-hour 16% (resets 2026-11-08T17:00:00Z) · weekly 95% (resets 2026-11-08T21:00:00Z)
 
 ### 2026-11-08 15:16 — step 7b ended: done
@@ -305,7 +305,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Done:** steps 6a (I-30, #241), 7 (#242), 7a (I-37, #243) and 7b (I-38, #245).
 - **Decided alone:** the three decisions of step 7 (two D2, one D3), the D1 above, and the D0 entries, for review later.
 - **For the owner:** the decisions of step 7; the review of `sec.pinned-actions` in step 7c; the earlier items (the settings S-08, S-10, S-03, the private advisory for the 4 high findings, and the local allow rule `Bash(node *)` that S4-002 reports).
-- **Usage:** 5-hour 19% (resets 2026-11-08T17:00:00Z) · weekly 96% (resets 2026-11-08T21:00:00Z), account nil10035@gmail.com.
+- **Usage:** 5-hour 19% (resets 2026-11-08T17:00:00Z) · weekly 96% (resets 2026-11-08T21:00:00Z), account account-2.
 - **Next:** after the weekly reset, step 7c (I-39), gated: `harness flow next 4`. Its worker leaves the pull request with the rule ready and unmerged for the owner's review.
 
 ### 2026-11-08 15:18 — decision D1: step 7c starts now, not after the weekly reset
@@ -315,11 +315,11 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b) · **Decided by:** the owner ("Start 7c now").
 
 ### 2026-11-08 15:18 — running
-- **Orchestrator:** the desktop session of the account nil10035@gmail.com, as at 13:55 · **Mode:** seamless · **Steps:** 7c, which stops for the owner's review
+- **Orchestrator:** the desktop session of the account account-2, as at 13:55 · **Mode:** seamless · **Steps:** 7c, which stops for the owner's review
 - **Usage:** 5-hour 20% (resets 2026-11-08T17:00:00Z) · weekly 96% (resets 2026-11-08T21:00:00Z)
 
 ### 2026-11-08 15:18 — step 7c started
-- **Executor:** session · **Worker:** local_169c4360-f42e-44e9-9f6d-52fa784e2fc3 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 0.8% · **Start:** cold (fresh: the flow stopped for usage since the last worker's turn)
+- **Executor:** session · **Worker:** local_169c4360-f42e-44e9-9f6d-52fa784e2fc3 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 0.8% · **Start:** cold (fresh: the flow stopped for usage since the last worker's turn)
 - **Usage before:** 5-hour 20% (resets 2026-11-08T17:00:00Z) · weekly 96% (resets 2026-11-08T21:00:00Z)
 - **The stop of the step:** the worker leaves the pull request of I-39 ready and unmerged with auto-merge off, for the owner's review of `sec.pinned-actions`; it stops at once at 98% of the week.
 
@@ -343,7 +343,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Done:** steps 6a (I-30, #241), 7 (#242), 7a (I-37, #243), 7b (I-38, #245); step 7c (I-39) is in #247, ready and unmerged.
 - **Decided alone:** the three decisions of step 7 (two D2, one D3), the two D2 of step 7c above, the D1 and the D0 entries, for review later.
 - **For the owner:** approve or drop `sec.pinned-actions` in #247, then merge it (auto-merge stays off); for step 7d (I-43), narrow `Bash(node *)` in the local settings or accept it in `security.allowedRules`. The earlier items stay: the settings S-08, S-10, S-03 and the private advisory for the 4 high findings.
-- **Usage:** 5-hour 25% (resets 2026-11-08T17:00:00Z) · weekly 97% (resets 2026-11-08T21:00:00Z), account nil10035@gmail.com, 1% under the owner's 98% for this run: no step starts before the weekly reset.
+- **Usage:** 5-hour 25% (resets 2026-11-08T17:00:00Z) · weekly 97% (resets 2026-11-08T21:00:00Z), account account-2, 1% under the owner's 98% for this run: no step starts before the weekly reset.
 - **Next:** with the owner's approval recorded in #247, merge it and set 7c to ✅; after the weekly reset, step 7d (I-43), which stops for the owner's decision on the local rule, then 7e cut `0.6.0-dev.1`: `harness flow next 4`.
 
 ### 2026-11-08 15:33 — decision D3: the rule `sec.pinned-actions` is approved
@@ -360,7 +360,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Done:** steps 6a, 7, 7a, 7b and 7c (I-30, I-37, I-38, I-39; #241, #242, #243, #245, #247).
 - **Decided alone:** the three decisions of step 7, the two D2 of step 7c, the D1 and the D0 entries, for review later.
 - **For the owner:** before step 7d (I-43), narrow `Bash(node *)` in the local settings or accept it in `security.allowedRules`; the settings S-08, S-10, S-03 and the private advisory for the 4 high findings.
-- **Usage:** 5-hour 27% (resets 2026-11-08T17:00:00Z) · weekly 97% (resets 2026-11-08T21:00:00Z), account nil10035@gmail.com, 1% under the owner's 98% for this run: no step starts before the weekly reset.
+- **Usage:** 5-hour 27% (resets 2026-11-08T17:00:00Z) · weekly 97% (resets 2026-11-08T21:00:00Z), account account-2, 1% under the owner's 98% for this run: no step starts before the weekly reset.
 - **Next:** after the weekly reset of 21:00Z, step 7d (I-43), which stops for the owner's decision on the local rule; then 7e cuts `0.6.0-dev.1`: `harness flow next 4`.
 
 ### 2026-11-08 15:34 — decision D3: the local rule `Bash(node *)` is accepted in the profile
@@ -375,11 +375,11 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** both · **Decided by:** the owner (the threshold); the orchestrator (the stop, seamless mode).
 
 ### 2026-11-08 15:36 — running
-- **Orchestrator:** the desktop session of the account nil10035@gmail.com, as at 13:55 · **Mode:** seamless · **Steps:** 7d, then 7e if the usage allows
+- **Orchestrator:** the desktop session of the account account-2, as at 13:55 · **Mode:** seamless · **Steps:** 7d, then 7e if the usage allows
 - **Usage:** 5-hour 29% (resets 2026-11-08T17:00:00Z) · weekly 97% (resets 2026-11-08T21:00:00Z)
 
 ### 2026-11-08 15:36 — step 7d started
-- **Executor:** session · **Worker:** local_aa2a8ad5-f822-4b44-a779-b93f38619a56 · **Account:** nil10035@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 0.5% · **Start:** cold (fresh: the flow stopped for the owner since the last worker's turn)
+- **Executor:** session · **Worker:** local_aa2a8ad5-f822-4b44-a779-b93f38619a56 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 0.5% · **Start:** cold (fresh: the flow stopped for the owner since the last worker's turn)
 - **Usage before:** 5-hour 29% (resets 2026-11-08T17:00:00Z) · weekly 97% (resets 2026-11-08T21:00:00Z)
 
 ### 2026-11-08 15:44 — step 7d ended: done
@@ -391,7 +391,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Done:** steps 6a, 7, 7a, 7b, 7c and 7d (I-30, I-37, I-38, I-39, I-43; #241, #242, #243, #245, #247, #251); the security gate is on in this repository.
 - **Decided alone:** the three decisions of step 7, the D2 entries of steps 7c and 7d, the D1 and the D0 entries, for review later.
 - **For the owner:** the settings S-08, S-10, S-03 and the private advisory for the 4 high findings.
-- **Usage:** 5-hour 33% (resets 2026-11-08T17:00:00Z) · weekly 98% (resets 2026-11-08T21:00:00Z), account nil10035@gmail.com. The gate would pass the cut (98% + 0.8% under 99%), but every step of this run measured at or over its estimate, so the cut would reach the owner's 99%: no step starts before the weekly reset.
+- **Usage:** 5-hour 33% (resets 2026-11-08T17:00:00Z) · weekly 98% (resets 2026-11-08T21:00:00Z), account account-2. The gate would pass the cut (98% + 0.8% under 99%), but every step of this run measured at or over its estimate, so the cut would reach the owner's 99%: no step starts before the weekly reset.
 - **Next:** after the weekly reset of 21:00Z, step 7e cuts `0.6.0-dev.1` (D1, decided by the flow): the orchestrator reads its migration note in full against its own list (what a project must do: run `harness sync` for the regenerated workflows, pinned and with the write grants on the job, and the three rules of the entry file; pin the actions of a hand-written workflow; optional: turn `checks.security` on, with `security.allowedRules`, and keep the pins current), then 7f, the consumer's take: `harness flow next 4`.
 
 ### 2026-11-08 15:55 — decision D2: I-44 joins `0.6.0` before the cut, and I-45 is filed unscheduled
@@ -408,11 +408,11 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Deviation:** the flow template says an inserted step takes a suffix id and never renumbers the others; the entries of 15:40 and 15:55 renamed the steps after 7c twice to keep one letter. None of them had started, and the entries say which old id is which.
 
 ### 2026-11-08 19:38 — running
-- **Orchestrator:** the desktop session b1d10f69-cd53-40a2-bc31-82766d7686ce of the account andrey.larionov.me@gmail.com · **Mode:** seamless · **Steps:** 7e, 7f, 7g, then 7h, which stops for the owner
+- **Orchestrator:** the desktop session b1d10f69-cd53-40a2-bc31-82766d7686ce of the account account-1 · **Mode:** seamless · **Steps:** 7e, 7f, 7g, then 7h, which stops for the owner
 - **Usage:** 5-hour 2% (resets 2026-11-08T22:30:00Z) · weekly 69% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 19:38 — step 7e started
-- **Executor:** session · **Worker:** local_f54f3cd8-bc98-4d89-8fe1-3a26bc67c84f · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 0.3% · **Start:** cold (fresh: another account, and the flow stopped for a usage reset since the last worker's turn)
+- **Executor:** session · **Worker:** local_f54f3cd8-bc98-4d89-8fe1-3a26bc67c84f · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 0.3% · **Start:** cold (fresh: another account, and the flow stopped for a usage reset since the last worker's turn)
 - **Usage before:** 5-hour 2% (resets 2026-11-08T22:30:00Z) · weekly 69% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 19:44 — step 7e ended: done
@@ -433,7 +433,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a) · **Decided by:** the orchestrator (seamless mode), for review at 7h.
 
 ### 2026-11-08 19:47 — step 7f started
-- **Executor:** session · **Worker:** local_f54f3cd8-bc98-4d89-8fe1-3a26bc67c84f (continued: the same repository, account, model and effort, context 11%, the first step's cache alive) · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 3.4%, weekly 0.7% · **Start:** warm
+- **Executor:** session · **Worker:** local_f54f3cd8-bc98-4d89-8fe1-3a26bc67c84f (continued: the same repository, account, model and effort, context 11%, the first step's cache alive) · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 3.4%, weekly 0.7% · **Start:** warm
 - **Usage before:** 5-hour 6% (resets 2026-11-08T22:30:00Z) · weekly 69% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 19:48 — decision D1: what the note of `0.6.0-dev.1` must say (own list, written before the note is read)
@@ -459,7 +459,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a) · **Decided by:** the orchestrator (seamless mode). **Done:** the annotated tag `0.6.0-dev.1` pushed from a local branch at `a253a8f` in a worktree of its own, through the pre-push gate (4 steps); the local branch and worktree removed; no remote branch touched. **Usage after the cut:** 5-hour 13% (resets 2026-11-08T22:30:00Z) · weekly 70% (resets 2026-11-10T07:00:00Z).
 
 ### 2026-11-08 19:56 — step 7g started
-- **Executor:** cli, the fallback of session: a step in another repository runs on the command line, since a session cannot be counted on to start there without the owner's message · **Worker:** 45d1bd10-8121-48b9-8f30-48af1c1b1d39 · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 5.2%, weekly 0.5% · **Start:** cold
+- **Executor:** cli, the fallback of session: a step in another repository runs on the command line, since a session cannot be counted on to start there without the owner's message · **Worker:** 45d1bd10-8121-48b9-8f30-48af1c1b1d39 · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 5.2%, weekly 0.5% · **Start:** cold
 - **Usage before:** 5-hour 13% (resets 2026-11-08T22:30:00Z) · weekly 70% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 20:03 — step 7g ended: partial
@@ -479,7 +479,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Done:** steps 7e (2.12, #255), 7f (the tag `0.6.0-dev.1` at `a253a8f`; #257 stays open for the final version) and 7g's take (AndLD/bot-rts#306, open).
 - **Decided alone, for review later:** the 7 days stay for the development version (19:46, D3); the cut (19:55, D1).
 - **For the owner:** the decision above; the 7 days of `SECURITY.md`; AndLD/bot-rts#306 and its probes; the earlier settings S-08, S-10, S-03 and the private advisory for the 4 high findings.
-- **Usage:** 5-hour 16% (resets 2026-11-08T22:30:00Z) · weekly 71% (resets 2026-11-10T07:00:00Z), account andrey.larionov.me@gmail.com.
+- **Usage:** 5-hour 16% (resets 2026-11-08T22:30:00Z) · weekly 71% (resets 2026-11-10T07:00:00Z), account account-1.
 - **Next:** on the owner's answer, the fix steps it names as suffix ids of 7h (a D2 record), then the cut of `0.6.0`.
 
 ### 2026-11-08 20:33 — decision D3: the way to the final cut is fix, then `0.6.0-dev.2`
@@ -500,7 +500,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** 7i starts · **Decided by:** the orchestrator.
 
 ### 2026-11-08 20:34 — running
-- **Orchestrator:** the desktop session b1d10f69-cd53-40a2-bc31-82766d7686ce of the account andrey.larionov.me@gmail.com · **Mode:** seamless · **Steps:** 7i, 7j, 7k, then 7l, which stops for the owner
+- **Orchestrator:** the desktop session b1d10f69-cd53-40a2-bc31-82766d7686ce of the account account-1 · **Mode:** seamless · **Steps:** 7i, 7j, 7k, then 7l, which stops for the owner
 - **Usage:** 5-hour 18% (resets 2026-11-08T22:30:00Z) · weekly 71% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 20:36 — decision D0: step 7i: the app refuses a session start on a turn that a background task's end began, so the cli executor runs it
@@ -510,7 +510,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a) · **Decided by:** the orchestrator.
 
 ### 2026-11-08 20:36 — step 7i started
-- **Executor:** cli, the fallback of session: the app refuses a session start on a turn that a background task's end began · **Worker:** f57c03fb-6f55-4364-b02d-affc28a83855, in a detached worktree of `origin/develop` · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 3.6%, weekly 0.5% · **Start:** cold
+- **Executor:** cli, the fallback of session: the app refuses a session start on a turn that a background task's end began · **Worker:** f57c03fb-6f55-4364-b02d-affc28a83855, in a detached worktree of `origin/develop` · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 3.6%, weekly 0.5% · **Start:** cold
 - **Usage before:** 5-hour 18% (resets 2026-11-08T22:30:00Z) · weekly 71% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 20:45 — step 7i ended: done
@@ -538,7 +538,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a) · **Decided by:** the orchestrator.
 
 ### 2026-11-08 20:48 — step 7j started
-- **Executor:** cli, the fallback of session: the app refuses a session start on a turn that a background task's end began · **Worker:** 3cf4cfa3-bd54-4892-81aa-83d885533a5e, in the worktree that held `release/0.6.0` · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 3.4%, weekly 0.7% · **Start:** cold
+- **Executor:** cli, the fallback of session: the app refuses a session start on a turn that a background task's end began · **Worker:** 3cf4cfa3-bd54-4892-81aa-83d885533a5e, in the worktree that held `release/0.6.0` · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 3.4%, weekly 0.7% · **Start:** cold
 - **Usage before:** 5-hour 23% (resets 2026-11-08T22:30:00Z) · weekly 72% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 20:51 — step 7j ended: done
@@ -557,7 +557,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Done:** 7h (the owner's choice), 7i (I-46, I-47; #261, #262), 7j (the tag `0.6.0-dev.2`).
 - **Decided alone, for review later:** the two choices of I-46 and I-47 (20:46, D1) and the cut (D1).
 - **For the owner:** the second take starts from `0.6.0-dev.1` in that repository's lock, since the note of `dev.2` is written against it, so AndLD/bot-rts#306 (green) has to merge first, and that merge is that repository's owner's. The earlier items stay: the 7 days of `SECURITY.md`, the settings S-08, S-10, S-03 and the private advisory for the 4 high findings.
-- **Usage:** 5-hour 26% (resets 2026-11-08T22:30:00Z) · weekly 72% (resets 2026-11-10T07:00:00Z), account andrey.larionov.me@gmail.com.
+- **Usage:** 5-hour 26% (resets 2026-11-08T22:30:00Z) · weekly 72% (resets 2026-11-10T07:00:00Z), account account-1.
 - **Next:** on the merge of #306, step 7k, the second take; then 7l stops for the owner's decision on the final cut.
 
 ### 2026-11-08 21:00 — decision D1: AndLD/bot-rts#306 is merged, and step 7k starts
@@ -566,7 +566,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** 7k starts · **Decided by:** the owner. Step 7g shows ✅ from the repository.
 
 ### 2026-11-08 21:00 — step 7k started
-- **Executor:** cli, the fallback of session: a step in another repository runs on the command line, since a session cannot be counted on to start there without the owner's message · **Worker:** c6798844-073a-4a7e-929c-9f1d3bf4fb33 · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 5.2%, weekly 0.5% · **Start:** cold
+- **Executor:** cli, the fallback of session: a step in another repository runs on the command line, since a session cannot be counted on to start there without the owner's message · **Worker:** c6798844-073a-4a7e-929c-9f1d3bf4fb33 · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 5.2%, weekly 0.5% · **Start:** cold
 - **Usage before:** 5-hour 28% (resets 2026-11-08T22:30:00Z) · weekly 72% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 21:03 — step 7k ended: done
@@ -585,7 +585,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Done:** 7j's tag, 7k's take (AndLD/bot-rts#307, open).
 - **Decided alone, for review later:** the cut of `0.6.0-dev.2` and the choices of I-46 and I-47 (D1).
 - **For the owner:** the decision above; the 7 days of `SECURITY.md`; AndLD/bot-rts#307 and its probes; the earlier settings S-08, S-10, S-03 and the private advisory for the 4 high findings.
-- **Usage:** 5-hour 31% (resets 2026-11-08T22:30:00Z) · weekly 73% (resets 2026-11-10T07:00:00Z), account andrey.larionov.me@gmail.com.
+- **Usage:** 5-hour 31% (resets 2026-11-08T22:30:00Z) · weekly 73% (resets 2026-11-10T07:00:00Z), account account-1.
 - **Next:** on the owner's answer, a cut step of `0.6.0`, whose merges and tag the orchestrator or the owner does by the procedure `release`.
 
 ### 2026-11-08 21:11 — decision D3: `0.6.0` is cut, and the 7 days of `SECURITY.md` stay
@@ -608,7 +608,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** no fixed deadline, in `SECURITY.md` and the scaffold's copy, on `release/0.6.0` before the merge; this replaces the entry of 21:11 on the 7 days · **Decided by:** the owner ("change it to no fixed deadline").
 
 ### 2026-11-08 21:12 — step 7m started
-- **Executor:** session · **Worker:** local_5d8e6118-77e3-486d-a139-67462610e19b · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 3.4%, weekly 0.7% · **Start:** cold
+- **Executor:** session · **Worker:** local_5d8e6118-77e3-486d-a139-67462610e19b · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 3.4%, weekly 0.7% · **Start:** cold
 - **Usage before:** 5-hour 32% (resets 2026-11-08T22:30:00Z) · weekly 73% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-08 21:16 — step 7m ended: done
@@ -628,5 +628,5 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Decided alone, for review later:** the entries D2 and D3 of steps 7 to 7d, the 7 days kept for `dev.1` (19:46, then replaced by the owner), the D1 entries of the cuts and of I-46 and I-47.
 - **For the owner:** the settings S-08, S-10 (private vulnerability reporting, which `SECURITY.md` now promises) and S-03, and the private advisory for the 4 high findings; the probes of the consumer's takes; closing Phase 2, whose tasks are all ✅.
 - **Calibration:** `harness flow calibrate` proposes pro.perSp.opus.tasks 2.47 and 0.33, sonnet.consumer-take 2.5 and 0.04, sonnet.cut 3 and 0.09, sonnet.tasks 2 and 0.25 (5-hour and weekly per SP), and says warm starts do not pay off (a median of 1.22 of a cold start, on 5 warm steps). Nothing is written; each is the owner's by a pull request.
-- **Usage:** 5-hour 40% (resets 2026-11-08T22:30:00Z) · weekly 74% (resets 2026-11-10T07:00:00Z), account andrey.larionov.me@gmail.com.
+- **Usage:** 5-hour 40% (resets 2026-11-08T22:30:00Z) · weekly 74% (resets 2026-11-10T07:00:00Z), account account-1.
 - **Next:** none in this flow; flow 5 (`0.6.1`) needs the owner's word.

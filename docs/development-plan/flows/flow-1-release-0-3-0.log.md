@@ -16,11 +16,11 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a), `"permissions": { "mode": "acceptEdits", "allow": ["Bash(git *)", "Bash(gh *)", "Bash(npm *)", "Bash(node *)"] }` · **Decided by:** the owner ("acceptEdits + git/gh"; the list also holds `npm` and `node` for the checks and the framework's own tools, as the option offered, and is narrowed by editing the setting). Flow 2 has no value yet; it is set before it runs.
 
 ### 2026-11-05 10:25 — running
-- **Orchestrator:** the desktop-app session of andrey.larionov.me@gmail.com, started by "Run flow 1" · **Mode:** brainstorm (askAt D2) · **Steps:** 1 to 3
+- **Orchestrator:** the desktop-app session of account-1, started by "Run flow 1" · **Mode:** brainstorm (askAt D2) · **Steps:** 1 to 3
 - **Usage:** 5-hour 68% (resets 2026-11-05T12:30:00Z) · weekly 13% (resets 2026-11-10T07:00:00Z) (Pro)
 
 ### 2026-11-05 10:30 — step 1 started
-- **Executor:** session · **Worker:** local_b5383ee4-3eb2-4cdd-881e-81222187117b · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, 0.6% (gate: 5-hour 4.8%, weekly 0.6% with the safety factor)
+- **Executor:** session · **Worker:** local_b5383ee4-3eb2-4cdd-881e-81222187117b · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, 0.6% (gate: 5-hour 4.8%, weekly 0.6% with the safety factor)
 - **Usage before:** 5-hour 68% (resets 2026-11-05T12:30:00Z) · weekly 13% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-05 10:50 — step 1 ended: done
@@ -48,7 +48,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **What happens to the work already done:** the release branch `release/0.3.0` (pull request #101, final versions and changelog prepared at commit `ea544d9`, the note of the I-11 story at `b002db3`) is the starting point of the new step 1: the worker takes the final preparation off the branch (the fragments and the `Unreleased` section back, the versions to a development version), writes `migrations/0.3.0-dev.1.md`, runs `harness release --dev`, and leaves #101 a draft. The final preparation comes back in step 1b. The entry of 10:50 ("step 1 ended: done") stands as what it was, the first preparation of the final cut, which this decision supersedes; the State of step 1 returns to ⬜.
 
 ### 2026-11-05 11:15 — step 1 started
-- **Executor:** session · **Worker:** local_bb4b1578-6bf1-45bd-8cd4-7e6ad621786f · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, 0.6% (gate: 5-hour 4.8%, weekly 0.6% with the safety factor); the scope is now the cut `0.3.0-dev.1` (see the decision of 11:05)
+- **Executor:** session · **Worker:** local_bb4b1578-6bf1-45bd-8cd4-7e6ad621786f · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, 0.6% (gate: 5-hour 4.8%, weekly 0.6% with the safety factor); the scope is now the cut `0.3.0-dev.1` (see the decision of 11:05)
 - **Usage before:** 5-hour 75% (resets 2026-11-05T12:29:59Z) · weekly 14% (resets 2026-11-10T06:59:59Z)
 - **Prompt:** the standard prompt of the step, with the orchestrator's additions: reuse `release/0.3.0` and PR #101, take off the final preparation by a revert commit, run `harness release --dev`, write `migrations/0.3.0-dev.1.md`, make #101 a draft.
 
@@ -67,11 +67,11 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Digest:** done: step 1, the cut of `0.3.0-dev.1` (tag `0.3.0-dev.1` on `003d02a`, release pull request #101 a draft); decided alone: the cut of the development version, D1 (entry of 11:40) and the insertion of steps 1a and 1b, D2, as a consequence of the owner's choice of the development version first (entries of 11:05); usage: 5-hour 77% (resets 2026-11-05T12:29:59Z), weekly 14%; step 1a (the consumer takes `0.3.0-dev.1`, estimated 12% of the 5-hour window with the safety factor) would pass the 85% threshold, so the gate says WAIT until the reset; next: after 12:30 UTC run "Continue flow 1": step 1a, `harness flow gate 1 1a` first, then the worker in the consumer's folder; then 1b, the final cut, which stops for the owner's review (D3).
 
 ### 2026-11-05 12:35 — running
-- **Orchestrator:** the desktop-app session of andrey.larionov.me@gmail.com, started by "Continue flow 1" (the claim of 10:25 ended with the "stop: usage" entry of 11:45) · **Mode:** brainstorm (askAt D2) · **Steps:** 1a to 3
+- **Orchestrator:** the desktop-app session of account-1, started by "Continue flow 1" (the claim of 10:25 ended with the "stop: usage" entry of 11:45) · **Mode:** brainstorm (askAt D2) · **Steps:** 1a to 3
 - **Usage:** 5-hour 0% (resets 2026-11-05T17:30:00Z) · weekly 15% (resets 2026-11-10T07:00:00Z) (Pro)
 
 ### 2026-11-05 12:35 — step 1a started
-- **Executor:** session, a fresh worker in the consumer's folder (the previous worker was in the home repository and its cache is long gone) · **Worker:** local_afe1c87f-6bb3-44ba-9538-5269505844d4 · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Estimate:** 2 SP, 1.6% (gate: 5-hour 14.4%, weekly 1.9% with the safety factor)
+- **Executor:** session, a fresh worker in the consumer's folder (the previous worker was in the home repository and its cache is long gone) · **Worker:** local_afe1c87f-6bb3-44ba-9538-5269505844d4 · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Estimate:** 2 SP, 1.6% (gate: 5-hour 14.4%, weekly 1.9% with the safety factor)
 - **Usage before:** 5-hour 0% (resets 2026-11-05T17:30:00Z) · weekly 15% (resets 2026-11-10T07:00:00Z)
 - **Prompt:** the standard prompt of the step, with the facts of the framework repository: the tag `0.3.0-dev.1` on `003d02a`, both notes, and the instruction to open the pull request as a draft that names the version and not to merge it.
 
@@ -99,7 +99,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a) · **Decided by:** orchestrator, as a consequence of the owner's choice above. The consumer's own choices (its table's rows, the probes, its pull request #297) stay that repository's owner's.
 
 ### 2026-11-05 13:55 — step 1b started
-- **Executor:** session, a fresh worker (the previous one was in the consumer's repository, 96 minutes ago) · **Worker:** local_94b719c0-2dbd-4b8d-8617-c8ca45c07047 · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at medium effort · **Estimate:** 5 SP, 8% of the weekly window (gate: 5-hour 72%, weekly 9.6% with the safety factor)
+- **Executor:** session, a fresh worker (the previous one was in the consumer's repository, 96 minutes ago) · **Worker:** local_94b719c0-2dbd-4b8d-8617-c8ca45c07047 · **Account:** account-1 · **Model:** Sonnet 5.5 at medium effort · **Estimate:** 5 SP, 8% of the weekly window (gate: 5-hour 72%, weekly 9.6% with the safety factor)
 - **Usage before:** 5-hour 7% (resets 2026-11-05T17:30:00Z) · weekly 15% (resets 2026-11-10T07:00:00Z)
 - **Prompt:** the standard prompt of the step, with the orchestrator's facts: start from `origin/develop`, the issue files, the consumer's pull request #297 as read-only data for the cases of I-12, a changelog fragment per issue, the note of `0.3.0` kept accurate; the fixes reach the release branch by the orchestrator's merge of `develop` in step 1c.
 
@@ -128,7 +128,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (c): nothing is recorded now; the next worker that hits a pre-push failure in a worktree reports what it saw (the hook's path and what it ran) and the claim is recorded then · **Decided by:** orchestrator (seamless); on the "review later" digest. The worker's argument holds if it is reproduced; it is not yet.
 
 ### 2026-11-05 15:20 — step 1c started
-- **Executor:** session, a fresh worker, started by the owner from a card: the app refuses an orchestrator to start a session on a turn that a worker's report began, so I proposed it and the owner started it · **Worker:** local_5ea9d274-600a-4683-8aa6-4aab5fb23d29 · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, 0.6% (gate: 5-hour 4.8%, weekly 0.6% with the safety factor)
+- **Executor:** session, a fresh worker, started by the owner from a card: the app refuses an orchestrator to start a session on a turn that a worker's report began, so I proposed it and the owner started it · **Worker:** local_5ea9d274-600a-4683-8aa6-4aab5fb23d29 · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, 0.6% (gate: 5-hour 4.8%, weekly 0.6% with the safety factor)
 - **Usage before:** 5-hour 15% (resets 2026-11-05T17:29:59Z) · weekly 16% (resets 2026-11-10T06:59:59Z)
 - **Prompt:** the standard prompt of the step with the orchestrator's additions: merge `develop` into `release/0.3.0` by a merge commit, write `migrations/0.3.0-dev.2.md` against `0.3.0-dev.1`, `harness release --dev`, retitle #101 and leave it a draft.
 
@@ -144,7 +144,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a): the annotated tag `0.3.0-dev.2` on `9639125`, pushed; no merge into `main` · **Decided by:** orchestrator.
 
 ### 2026-11-05 16:00 — step 1d started
-- **Executor:** session, on the command line (`claude -p`, the owner's usual way of starting a worker): the app refuses an orchestrator to start a session on a turn that a worker's report began, and cannot carry another folder on a proposal card, so the worker was started by the means `harness flow dispatch` prints for the command line, in the consumer's folder, in a worktree of its own (`--worktree flow-1-step-1d`), under the flow's `permissions` (`acceptEdits`, Git, `gh`, `npm`, `node`) · **Worker:** `claude -p` named `flow-1-step-1d` (its `session_id` is in the JSON of its result, which the next entry names) · **Account:** andrey.larionov.me@gmail.com (`claude auth status` and `CLAUDE_CODE_USER_EMAIL` agree) · **Model:** Sonnet 5.5 at high effort · **Estimate:** 2 SP, 1.6% (gate: 5-hour 12%, weekly 1.6% with the safety factor)
+- **Executor:** session, on the command line (`claude -p`, the owner's usual way of starting a worker): the app refuses an orchestrator to start a session on a turn that a worker's report began, and cannot carry another folder on a proposal card, so the worker was started by the means `harness flow dispatch` prints for the command line, in the consumer's folder, in a worktree of its own (`--worktree flow-1-step-1d`), under the flow's `permissions` (`acceptEdits`, Git, `gh`, `npm`, `node`) · **Worker:** `claude -p` named `flow-1-step-1d` (its `session_id` is in the JSON of its result, which the next entry names) · **Account:** account-1 (`claude auth status` and `CLAUDE_CODE_USER_EMAIL` agree) · **Model:** Sonnet 5.5 at high effort · **Estimate:** 2 SP, 1.6% (gate: 5-hour 12%, weekly 1.6% with the safety factor)
 - **Usage before:** 5-hour 19% (resets 2026-11-05T17:29:59Z) · weekly 17% (resets 2026-11-10T06:59:59Z)
 - **Prompt:** the standard prompt of the step with the orchestrator's additions: take it from the state before the first take (the lock at `0.2.0`), not on the draft pull request of the first take, compare the written table, layer and word "base" with that take's by-hand repairs, open a draft pull request naming the version, and merge nothing.
 
@@ -161,7 +161,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Permissions of the workers:** the setting is the owner's choice (the procedure `run-flow`, step 4); the refusals above show that a worker on the command line is stopped by `sed`, `ls` and compound commands, which cost it turns and left one line of its pull request body unfixed. I change nothing; the owner may widen the list by editing `permissions`.
 
 ### 2026-11-05 16:25 — step 1e started
-- **Executor:** session, on the command line (`claude -p`), in a worktree of its own (`--worktree flow-1-step-1e`), under the flow's `permissions` · **Worker:** `claude -p` named `flow-1-step-1e` (its `session_id` is in the JSON of its result) · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, 0.6% (gate: 5-hour 4.8%, weekly 0.6% with the safety factor)
+- **Executor:** session, on the command line (`claude -p`), in a worktree of its own (`--worktree flow-1-step-1e`), under the flow's `permissions` · **Worker:** `claude -p` named `flow-1-step-1e` (its `session_id` is in the JSON of its result) · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, 0.6% (gate: 5-hour 4.8%, weekly 0.6% with the safety factor)
 - **Usage before:** 5-hour 24% (resets 2026-11-05T17:29:59Z) · weekly 18% (resets 2026-11-10T06:59:59Z)
 - **Prompt:** the standard prompt of the step with the orchestrator's additions: merge `develop` into `release/0.3.0`, `harness release` for the final version, finish `migrations/0.3.0.md` (the I-12 and I-13 story, the review of the releases table, I-15 and I-16 as known limits), turn #101 into the final release pull request and mark it ready, never merge or tag it.
 - **The stop of this step** ("Stops for": owner review, D3): the worker only prepares the cut; the merge into `main` by merge commit, the tag `v0.3.0` and the merge of `main` back into `develop` wait for the owner. The consumer's draft pull request #298 (the take of `0.3.0-dev.2`) had its checks still running when I started the step; its result belongs to that review.
@@ -177,7 +177,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Digest:** done: step 1 (the cut of `0.3.0-dev.1`), 1a (the first take, draft #297 in AndLD/bot-rts), 1b (I-12 and I-13), 1c (the cut of `0.3.0-dev.2`), 1d (the second take, draft #298) and 1e (the preparation of the final cut: #101 ready for review); decided alone, the D2 to D4 decisions of this flow in seamless mode, for the owner's "review later": the insertion of the development version into the flow (11:05), the plan after the first take (13:40: issues I-12 and I-13, steps 1b to 1e, the row `0.3.0-dev.2`), I-14 recorded and left out of the releases (14:10), the two recommendations of step 1b not recorded (14:50), the decision to ship without a third development version, with I-15 and I-16 recorded and named in the note (16:15: the one to look at first); the D1 cuts of both development versions, tagged `0.3.0-dev.1` (on `003d02a`) and `0.3.0-dev.2` (on `9639125`); usage: 5-hour 28% (resets 17:30 UTC), weekly 18%, the steps used a fraction of what the provisional coefficients estimate; next: step 1e's stop for the owner's review: **the merge of #101 into `main` by merge commit, the tag `v0.3.0` on the merge commit, and the merge of `main` back into `develop` by a second pull request** (the final cut is D3; the hard limits stay: no auto-merge, no administrator's bypass), then step 2 (the consumer takes `0.3.0`) and step 3 (the close of Phase 5 and the `0.3.0` row).
 
 ### 2026-11-05 17:05 — running
-- **Orchestrator:** the desktop-app session of andrey.larionov.me@gmail.com, which asked the owner at the stop of 16:45 and carries on at the owner's answer (the stop entry of 16:45 ended the earlier claim) · **Mode:** seamless · **Steps:** 1e (re-scoped) to 3
+- **Orchestrator:** the desktop-app session of account-1, which asked the owner at the stop of 16:45 and carries on at the owner's answer (the stop entry of 16:45 ended the earlier claim) · **Mode:** seamless · **Steps:** 1e (re-scoped) to 3
 - **Usage:** 5-hour 30% (resets 2026-11-05T17:30:00Z) · weekly 19% (resets 2026-11-10T07:00:00Z) (Pro)
 
 ### 2026-11-05 17:05 — decision D2: ship `0.3.0` after the fix of I-15, in a third development version
@@ -193,7 +193,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a) · **Decided by:** orchestrator (seamless), as a consequence of the owner's choice. **What happens to the final preparation on `release/0.3.0`:** it is taken off by a revert commit in step 1f (a development version leaves the changelog and the fragments, as in step 1 and 1c), and put back by 1h. The release pull request #101 is the one pull request for all of it: step 1f turns it back into a draft titled for dev.3.
 
 ### 2026-11-05 17:05 — step 1e started
-- **Executor:** session, a fresh worker started by the app on the owner's message · **Worker:** local_a4f072bb-94fe-40a2-8a81-ea61ffdfb0b0 · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at medium effort · **Estimate:** 2 SP, 3.2% (gate: 5-hour 24%, weekly 3.2% with the safety factor)
+- **Executor:** session, a fresh worker started by the app on the owner's message · **Worker:** local_a4f072bb-94fe-40a2-8a81-ea61ffdfb0b0 · **Account:** account-1 · **Model:** Sonnet 5.5 at medium effort · **Estimate:** 2 SP, 3.2% (gate: 5-hour 24%, weekly 3.2% with the safety factor)
 - **Usage before:** 5-hour 30% (resets 2026-11-05T17:30:00Z) · weekly 19% (resets 2026-11-10T07:00:00Z)
 - **Prompt:** the standard prompt of the step (the scope: I-15) with the orchestrator's additions: start from `origin/develop`, the issue file I-15, the real data in the consumer's draft #298 (read only), a made-up test of the migration with a phase mentioned in words beside ids, a changelog fragment, the note of `0.3.0` is not touched (the final cut rewrites it).
 
@@ -202,7 +202,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Report:** `readableTasks` of `tools/lib/releases-migration.mjs` takes ids only from the start of a cell that lists tasks (ids, `,` `;` `+`, "then", "and", bracketed notes with no id); a phase mentioned later in words is no longer taken; the whole cell still goes to "Notes"; `closeSentence` turns the colon that ended the sentence before the old table into a full stop; a test with made-up data of the same shape, the earlier test adjusted (`5.1` instead of `5.1, Phase 5, 5.2` for a cell that mentions a phase in words), a changelog fragment; I-15 archived with its log. Docs check, Prettier, lint and the tests (742) passed. The worker first left #119 BEHIND `develop` (the log PR merged after it branched) and I asked it to bring `develop` in and merge it. Deviations: none, no report filed. Its one open decision, a cell that opens with words ("taken by task 17.18") now yields no id and the project adds it by hand: **D1, kept**, as it is a choice inside the task and safer than the old behaviour. Its recommendations: the `0.3.0` note's action text for the new rule is the cut step's work (it is in the scope of step 1h, where the note is finished, and of 1f for the dev note); check `MERGED` before merging `develop` into `release/0.3.0` (done above).
 
 ### 2026-11-05 17:35 — step 1f started
-- **Executor:** session, on the command line (`claude -p`, in a worktree of its own `flow-1-step-1f`, under the flow's `permissions`): the app refuses an orchestrator to start a session on a turn that a worker's report began · **Worker:** `claude -p` named `flow-1-step-1f` (its `session_id` is in the JSON of its result) · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, 0.6% (gate: 5-hour 4.8%, weekly 0.6% with the safety factor)
+- **Executor:** session, on the command line (`claude -p`, in a worktree of its own `flow-1-step-1f`, under the flow's `permissions`): the app refuses an orchestrator to start a session on a turn that a worker's report began · **Worker:** `claude -p` named `flow-1-step-1f` (its `session_id` is in the JSON of its result) · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, 0.6% (gate: 5-hour 4.8%, weekly 0.6% with the safety factor)
 - **Usage before:** 5-hour 34% (resets 2026-11-05T17:30:00Z) · weekly 19% (resets 2026-11-10T07:00:00Z)
 - **Prompt:** the standard prompt of the step with the orchestrator's additions: revert `chore(release): 0.3.0` of `release/0.3.0` by a new commit, keep the note, merge `develop`, `harness release --dev`, write `migrations/0.3.0-dev.3.md` against `dev.2`, retitle #101 for dev.3 and make it a draft again, and cut in a scratch clone if other worktrees hold the branch name.
 
@@ -219,7 +219,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a): the annotated tag `0.3.0-dev.3` on `d6b6f83`, pushed; no merge into `main` · **Decided by:** orchestrator.
 
 ### 2026-11-05 18:00 — step 1g started
-- **Executor:** session, on the command line (`claude -p`, in a worktree of its own `flow-1-step-1g`, under the flow's `permissions`) · **Worker:** `claude -p` named `flow-1-step-1g` (its `session_id` is in the JSON of its result) · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Estimate:** 2 SP, 1.6% (gate: 5-hour 12%, weekly 1.6% with the safety factor)
+- **Executor:** session, on the command line (`claude -p`, in a worktree of its own `flow-1-step-1g`, under the flow's `permissions`) · **Worker:** `claude -p` named `flow-1-step-1g` (its `session_id` is in the JSON of its result) · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Estimate:** 2 SP, 1.6% (gate: 5-hour 12%, weekly 1.6% with the safety factor)
 - **Usage before:** 5-hour 37% (resets 2026-11-05T17:30:00Z) · weekly 19% (resets 2026-11-10T07:00:00Z)
 - **Prompt:** the standard prompt of the step with the orchestrator's additions: take `0.3.0-dev.3` from the state before the first take, not on #297 or #298, compare the fixed script's table with those two takes, list what is still by hand, open a draft pull request naming the version, merge nothing.
 
@@ -236,7 +236,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Not mine:** the consumer's decision to leave #299 a draft, and the changes to its `AGENTS.md`.
 
 ### 2026-11-05 18:45 — step 1h started
-- **Executor:** session, on the command line (`claude -p`, in a worktree of its own `flow-1-step-1h`, under the flow's `permissions`) · **Worker:** `claude -p` named `flow-1-step-1h` (its `session_id` is in the transcript of its run) · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, 0.6% (gate: 5-hour 4.8%, weekly 0.6% with the safety factor)
+- **Executor:** session, on the command line (`claude -p`, in a worktree of its own `flow-1-step-1h`, under the flow's `permissions`) · **Worker:** `claude -p` named `flow-1-step-1h` (its `session_id` is in the transcript of its run) · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, 0.6% (gate: 5-hour 4.8%, weekly 0.6% with the safety factor)
 - **Usage before:** 5-hour 46% (resets 2026-11-05T17:30:00Z) · weekly 21% (resets 2026-11-10T07:00:00Z)
 - **Prompt:** the standard prompt of the step with the orchestrator's additions: merge `develop` into `release/0.3.0` once #122 is merged, `harness release` for the final version, finish `migrations/0.3.0.md` (the I-15 rule as part of the version, the row without ids, the known limits of I-16, the line on the deleted tests, checked against `migrations/0.2.0.md`), turn #101 into the final release pull request and mark it ready, never merge or tag it.
 - **The stop of this step** ("Stops for": owner review, D3): the worker only prepares the cut; the merge into `main`, the tag `v0.3.0` and the merge of `main` back into `develop` wait for the owner.
@@ -261,7 +261,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Usage after:** the sample of 19:10 stands · **Pull requests merged:** #101 (`0de995f` on `main`), and the merge back, #124, once its checks are green · **Ids done:** none; the tag `v0.3.0` exists, so `harness flow status` reads steps 1h as ✅.
 
 ### 2026-11-05 19:50 — step 2 started
-- **Executor:** session, on the command line (`claude -p`, in the consumer's folder, in a worktree of its own `flow-1-step-2`, under the flow's `permissions`) · **Worker:** `claude -p` named `flow-1-step-2` (its `session_id` is in the transcript of its run) · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Estimate:** 2 SP, 1.6% (gate: 5-hour 14.4%, weekly 1.9% with the safety factor)
+- **Executor:** session, on the command line (`claude -p`, in the consumer's folder, in a worktree of its own `flow-1-step-2`, under the flow's `permissions`) · **Worker:** `claude -p` named `flow-1-step-2` (its `session_id` is in the transcript of its run) · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Estimate:** 2 SP, 1.6% (gate: 5-hour 14.4%, weekly 1.9% with the safety factor)
 - **Usage before:** 5-hour 55% (resets 2026-11-05T17:30:00Z) · weekly 22% (resets 2026-11-10T07:00:00Z)
 - **Prompt:** the standard prompt of the step with the orchestrator's additions: take the final `0.3.0` (tag `v0.3.0`) from the state before the first take, not on the three development drafts, open the pull request with auto-merge off and do not merge it; what happens to #297 to #299 is that repository's owner's; do the required actions of `migrations/0.3.0.md` with their checks and list what it missed; end the run on the report, so that its result holds it.
 
@@ -271,7 +271,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Decision D2** (point 3 and 4 of the notes): not recorded as new issues: point 4 is a consumer's text, and point 3 is one sentence of the same family as I-16; I add both to I-16 as points 8 and 9 (below), D2, decided by me, on the "review later" digest.
 
 ### 2026-11-05 20:35 — step 3 started
-- **Executor:** session, on the command line (`claude -p`, in a worktree of its own `flow-1-step-3`, under the flow's `permissions`) · **Worker:** `claude -p` named `flow-1-step-3` (its `session_id` is in the transcript of its run) · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, 1.6% (gate: GO)
+- **Executor:** session, on the command line (`claude -p`, in a worktree of its own `flow-1-step-3`, under the flow's `permissions`) · **Worker:** `claude -p` named `flow-1-step-3` (its `session_id` is in the transcript of its run) · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Estimate:** 1 SP, 1.6% (gate: GO)
 - **Usage before:** 5-hour 61% (resets 2026-11-05T17:30:00Z) · weekly 23% (resets 2026-11-10T07:00:00Z)
 - **Prompt:** the `custom` text of the step (the procedure `finish-phase` for Phase 5) with the orchestrator's additions: what is true now (the tag, the consumer's open pull request #300, the three drafts), that a criterion which needs the consumer's lock to name `0.3.0` is a decision for the owner and not a reason to close the phase, auto-merge for the plan-related pull request, and that the flow's own files stay with the orchestrator.
 

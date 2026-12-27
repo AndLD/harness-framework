@@ -128,6 +128,25 @@ test('sync alone brings the managed files to the new version: the new version’
   assert.equal((await harness(root, ['check', 'vendored'])).code, 0)
 })
 
+test('a sync and a migration leave the `custom` object of the profile file as it was (task 4.9)', async () => {
+  const { first, second } = versions()
+  const root = await projectAt(first)
+  const path = join(root, 'harness-profile.json')
+  const profile = JSON.parse(readFileSync(path, 'utf8'))
+  profile.custom = { team: 'platform', limits: { retries: 3, regions: ['eu', 'us'] } }
+  writeFileSync(path, `${JSON.stringify(profile, null, 2)}\n`)
+  git(root, 'commit', '-qam', 'the project defines its own settings')
+  const before = readFileSync(path, 'utf8')
+
+  const result = await harness(root, ['sync', '--from', second])
+  assert.equal(result.code, 0, result.output)
+  assert.equal(readFileSync(path, 'utf8'), before, 'the profile file is as it was')
+  assert.equal((await harness(root, ['check', 'profile'])).code, 0)
+  assert.equal(projectCommand(root, 'migrate').code, 0)
+  assert.deepEqual(JSON.parse(readFileSync(path, 'utf8')).custom, profile.custom)
+  assert.equal(projectCommand(root, 'profile', 'get', 'custom.team').output, 'platform\n')
+})
+
 test('a sync that cannot start the migration leaves the managed files stale, and `harness migrate` brings them in', async () => {
   const { first, second } = versions()
   const root = await projectAt(first)

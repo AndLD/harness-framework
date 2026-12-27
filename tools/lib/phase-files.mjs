@@ -11,6 +11,7 @@ import {
   recordProblems,
   workLogProblems
 } from './phase-structure.mjs'
+import { readTouches } from './touches.mjs'
 
 export const TASKS_START = '<!-- phase-tasks:start -->'
 export const TASKS_END = '<!-- phase-tasks:end -->'
@@ -36,6 +37,7 @@ export function parseTaskFile(file, text) {
   const agent = field(text, 'Agent')?.match(/C\d+/)?.[0] ?? null
   const size = field(text, 'Size')?.match(/^(\d+) SP$/)
   const needs = field(text, 'Needs')
+  const touches = readTouches(field(text, 'Touches'))
   const log = /\*\*Log:\*\*\s*\[[^\]]*\]\(([^)]+)\)/.exec(text)?.[1] ?? null
   const id = heading?.[1] ?? null
   const problems = []
@@ -50,6 +52,7 @@ export function parseTaskFile(file, text) {
   if (!size) {
     problems.push(`${file}: the status line must hold "**Size:** <n> SP"`)
   }
+  if (touches.problem) problems.push(`${file}: ${touches.problem}`)
   return {
     id,
     title: heading?.[2] ?? null,
@@ -57,6 +60,7 @@ export function parseTaskFile(file, text) {
     agent,
     points: size ? Number(size[1]) : null,
     needs: needs && needs !== '—' ? needs : null,
+    touches: touches.areas,
     log,
     file,
     problems

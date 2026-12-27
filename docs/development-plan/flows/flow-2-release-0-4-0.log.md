@@ -71,7 +71,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b) · **Decided by:** the owner ("Go", to the renumbering).
 
 ### 2026-11-06 00:20 — running
-- **Orchestrator:** the desktop-app session of andrey.larionov.me@gmail.com, started by "Run flow 2" (no earlier claim) · **Mode:** seamless · **Steps:** 1 to 7
+- **Orchestrator:** the desktop-app session of account-1, started by "Run flow 2" (no earlier claim) · **Mode:** seamless · **Steps:** 1 to 7
 - **Usage:** 5-hour 42% (resets 2026-11-05T22:39:59Z) · weekly 31% (resets 2026-11-10T06:59:59Z) (Pro)
 
 ### 2026-11-06 00:25 — decision D2: split step 1 (task 2.7, 5 SP of Opus), which the gate stops
@@ -88,12 +88,12 @@ Entries are written from the entry templates of the [flow-log template](../../..
 
 ### 2026-11-06 00:42 — decision D0: step 1 runs on the command line, the fallback of a session
 - **Options:** (a) a session of the desktop app (the default); (b) a worker on the command line, for this step only; (c) `manual`.
-- **Own analysis:** (a) was tried first and refused: the app does not let the orchestrator start a session on a turn that a background event began (here the end of the wait for the usage reset and for #145), the same limit that flow 1 met at step 1c. (b) is the fallback of the executor order the owner confirmed on 2026-11-05 (the entry of 22:40): one step at a time, logged with its reason, not carried to the next step by habit. The account of the command line is the orchestrator's (`claude auth status`: andrey.larionov.me@gmail.com). The worker's prompt names this refusal as a data point for task 2.7.
+- **Own analysis:** (a) was tried first and refused: the app does not let the orchestrator start a session on a turn that a background event began (here the end of the wait for the usage reset and for #145), the same limit that flow 1 met at step 1c. (b) is the fallback of the executor order the owner confirmed on 2026-11-05 (the entry of 22:40): one step at a time, logged with its reason, not carried to the next step by habit. The account of the command line is the orchestrator's (`claude auth status`: account-1). The worker's prompt names this refusal as a data point for task 2.7.
 - **Worker's recommendation:** none (the worker had not started).
 - **Choice:** (b), in the worktree `.claude/worktrees/flow-2-step-1` cut from `origin/develop` (0eae4df) · **Decided by:** the orchestrator (seamless mode).
 
 ### 2026-11-06 00:42 — step 1 started
-- **Executor:** cli, the fallback of session: the app refused the start on a turn that a background event began (the entry above) · **Worker:** `claude -p --name flow-2-step-1` (its `session_id` is in the step-ended entry) · **Account:** andrey.larionov.me@gmail.com · **Model:** Opus 5.5 at high effort · **Estimate:** 3 SP, 5-hour 60%, weekly 8.1%
+- **Executor:** cli, the fallback of session: the app refused the start on a turn that a background event began (the entry above) · **Worker:** `claude -p --name flow-2-step-1` (its `session_id` is in the step-ended entry) · **Account:** account-1 · **Model:** Opus 5.5 at high effort · **Estimate:** 3 SP, 5-hour 60%, weekly 8.1%
 - **Usage before:** 5-hour 0% (resets 2026-11-06T03:40:00Z) · weekly 31% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-06 00:58 — step 1 ended: done
@@ -113,7 +113,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b), in the worktree `.claude/worktrees/flow-2-step-1a` cut from `origin/develop` (8db6f6a) · **Decided by:** the orchestrator.
 
 ### 2026-11-06 01:05 — step 1a started
-- **Executor:** cli, the fallback of session: the app refused the start on a turn that a background event began (the entry above) · **Worker:** `claude -p --name flow-2-step-1a` (its `session_id` is in the step-ended entry) · **Account:** andrey.larionov.me@gmail.com · **Model:** Opus 5.5 at high effort · **Estimate:** 2 SP, 5-hour 40%, weekly 5.4%
+- **Executor:** cli, the fallback of session: the app refused the start on a turn that a background event began (the entry above) · **Worker:** `claude -p --name flow-2-step-1a` (its `session_id` is in the step-ended entry) · **Account:** account-1 · **Model:** Opus 5.5 at high effort · **Estimate:** 2 SP, 5-hour 40%, weekly 5.4%
 - **Usage before:** 5-hour 17% (resets 2026-11-06T03:40:00Z) · weekly 33% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-06 01:20 — step 1a ended: done
@@ -151,12 +151,12 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Next step:** at "Continue flow 2": step 2 (task 2.6, 3 SP, Sonnet); read the usage and run the gate first.
 
 ### 2026-11-07 00:10 — running
-- **Orchestrator:** the desktop-app session of andrey.larionov.me@gmail.com, started by "Continue flow 2" (the stop entry of 2026-11-06 23:55 ended the earlier claim) · **Mode:** seamless · **Steps:** 2 to 7
+- **Orchestrator:** the desktop-app session of account-1, started by "Continue flow 2" (the stop entry of 2026-11-06 23:55 ended the earlier claim) · **Mode:** seamless · **Steps:** 2 to 7
 - **Usage:** 5-hour 18% (resets 2026-11-06T22:39:59Z) · weekly 41% (resets 2026-11-10T06:59:59Z) (Pro)
 - **Permissions:** the owner added the flow's `allow` tools and the read-only tools (`grep`, `cat`, `head`, `tail`, `wc`, `npx prettier`) to the ignored `.claude/settings.local.json` (the orchestrator was refused writing it, as an agent's change of its own permissions), so a session started in `acceptEdits` gets them.
 
 ### 2026-11-07 00:15 — step 2 started
-- **Executor:** session · **Worker:** local_c7c56016-5645-47e3-8128-41cc660f5441 · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** acceptEdits · **Estimate:** 3 SP, 5-hour 36%, weekly 4.8%
+- **Executor:** session · **Worker:** local_c7c56016-5645-47e3-8128-41cc660f5441 · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Permissions:** acceptEdits · **Estimate:** 3 SP, 5-hour 36%, weekly 4.8%
 - **Usage before:** 5-hour 18% (resets 2026-11-06T22:39:59Z) · weekly 41% (resets 2026-11-10T06:59:59Z)
 - **Note:** the app cut the worker's worktree from `main`, 32 commits behind `develop`; the orchestrator told the worker by message to branch from `origin/develop` and read the plan and the tools there.
 
@@ -173,7 +173,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b), `"mode": "auto"`; the `allow` list stays · **Decided by:** the owner ("yes", to the question whether the flow's mode should be `auto`).
 
 ### 2026-11-07 11:20 — running
-- **Orchestrator:** the desktop-app session of andrey.larionov.me@gmail.com, started by "Continue flow 2" (the stop entry of 10:35 ended the earlier claim) · **Mode:** seamless · **Steps:** 2 (its end) to 7
+- **Orchestrator:** the desktop-app session of account-1, started by "Continue flow 2" (the stop entry of 10:35 ended the earlier claim) · **Mode:** seamless · **Steps:** 2 (its end) to 7
 - **Usage:** 5-hour 27% (resets 2026-11-07T13:30:00Z) · weekly 45% (resets 2026-11-10T07:00:00Z) (Pro)
 
 ### 2026-11-07 11:20 — step 2 ended: partial
@@ -205,7 +205,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b), in the worktree `.claude/worktrees/flow-2-step-3` cut from `origin/develop` (54b63af), in the flow's mode `auto` · **Decided by:** the orchestrator.
 
 ### 2026-11-07 11:30 — step 3 started
-- **Executor:** cli, the fallback of session: the app refused the start on a turn that a background event began (the entry above) · **Worker:** `claude -p --name flow-2-step-3` (its `session_id` is in the step-ended entry) · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 36%, weekly 4.8%
+- **Executor:** cli, the fallback of session: the app refused the start on a turn that a background event began (the entry above) · **Worker:** `claude -p --name flow-2-step-3` (its `session_id` is in the step-ended entry) · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 36%, weekly 4.8%
 - **Usage before:** 5-hour 29% (resets 2026-11-07T13:30:00Z) · weekly 45% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-07 11:50 — step 3 ended: done
@@ -225,7 +225,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b), in the worktree `.claude/worktrees/flow-2-step-4` cut from `origin/develop` (79c80cf), in the mode `auto` · **Decided by:** the orchestrator.
 
 ### 2026-11-07 11:35 — step 4 started
-- **Executor:** cli, the fallback of session: the app refused the start on a turn that a background event began (the entry above) · **Worker:** `claude -p --name flow-2-step-4` (its `session_id` is in the step-ended entry) · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 36%, weekly 4.8%
+- **Executor:** cli, the fallback of session: the app refused the start on a turn that a background event began (the entry above) · **Worker:** `claude -p --name flow-2-step-4` (its `session_id` is in the step-ended entry) · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 3 SP, 5-hour 36%, weekly 4.8%
 - **Usage before:** 5-hour 38% (resets 2026-11-07T13:30:00Z) · weekly 46% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-07 11:50 — step 4 ended: done
@@ -250,7 +250,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b) · **Decided by:** the owner ("Step 5 will not take so many usage, it is false assumption I guess. Make sure to continue").
 
 ### 2026-11-07 12:45 — step 5 started
-- **Executor:** session · **Worker:** local_005a7405-e755-4514-b443-8c03bddae292 · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at medium effort · **Permissions:** auto · **Estimate:** 5 SP, 5-hour 60%, weekly 8%
+- **Executor:** session · **Worker:** local_005a7405-e755-4514-b443-8c03bddae292 · **Account:** account-1 · **Model:** Sonnet 5.5 at medium effort · **Permissions:** auto · **Estimate:** 5 SP, 5-hour 60%, weekly 8%
 - **Usage before:** 5-hour 47% (resets 2026-11-07T13:30:00Z) · weekly 47% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-07 13:05 — step 5 ended: done
@@ -265,7 +265,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b) · **Decided by:** the orchestrator (seamless mode), on the reason of the owner's decision of 12:45; for the owner's review later.
 
 ### 2026-11-07 13:10 — step 6 started
-- **Executor:** session · **Worker:** local_d2f4b48a-ad3a-41d7-b62e-bc045fa5e4c9 · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at medium effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 48%, weekly 6.4%
+- **Executor:** session · **Worker:** local_d2f4b48a-ad3a-41d7-b62e-bc045fa5e4c9 · **Account:** account-1 · **Model:** Sonnet 5.5 at medium effort · **Permissions:** auto · **Estimate:** 4 SP, 5-hour 48%, weekly 6.4%
 - **Usage before:** 5-hour 53% (resets 2026-11-07T13:30:00Z) · weekly 48% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-07 13:25 — step 6 ended: done
@@ -279,7 +279,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (b) · **Decided by:** the orchestrator.
 
 ### 2026-11-07 13:40 — step 7 started
-- **Executor:** subagent, the fallback of session: a short step of analysis that changes no file, on a turn where the app refuses a session start (the entry above) · **Worker:** a subagent of the orchestrator's session · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 · **Estimate:** 1 SP, weekly 0.3%
+- **Executor:** subagent, the fallback of session: a short step of analysis that changes no file, on a turn where the app refuses a session start (the entry above) · **Worker:** a subagent of the orchestrator's session · **Account:** account-1 · **Model:** Sonnet 5.5 · **Estimate:** 1 SP, weekly 0.3%
 
 ### 2026-11-07 13:45 — step 7 ended: done
 - **Usage after:** not read separately (a subagent shares the orchestrator's session) · **Pull requests merged:** none (a decision) · **Ids done:** none · **Worker:** a subagent, 12 tool calls, 95k tokens
@@ -310,12 +310,12 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a): issue I-22 recorded, step 6a (I-22) inserted with Needs 6, step 7a now needs 6a; the row `0.4.0` of the releases file names I-22 · **Decided by:** the orchestrator, on the owner's decision of the content ("Bootstrap should create the off-plan folder").
 
 ### 2026-11-07 13:50 — running
-- **Orchestrator:** the desktop-app session of andrey.larionov.me@gmail.com, at the owner's "Continue flow 2" in the same session (the stop entry of 13:50 ended the earlier claim; the owner chose not to open a new one) · **Mode:** seamless · **Steps:** 6a to 7d
+- **Orchestrator:** the desktop-app session of account-1, at the owner's "Continue flow 2" in the same session (the stop entry of 13:50 ended the earlier claim; the owner chose not to open a new one) · **Mode:** seamless · **Steps:** 6a to 7d
 - **Usage:** 5-hour 72% (resets 2026-11-07T13:30:00Z) · weekly 51% (resets 2026-11-10T07:00:00Z) (Pro)
 - **Note:** `harness flow status 2` says the flow "waits for flow 1, which is not finished": flow 1's consumer takes stay 🟡 until bot-rts merges them, which is that repository's owner's call; the orchestrator goes on, as since the start of this flow.
 
 ### 2026-11-07 13:50 — step 6a started
-- **Executor:** session · **Worker:** local_1a4c8d96-dfa4-4aeb-9dd0-faa80d6cddcd · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at medium effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 1.8%, weekly 0.25%
+- **Executor:** session · **Worker:** local_1a4c8d96-dfa4-4aeb-9dd0-faa80d6cddcd · **Account:** account-1 · **Model:** Sonnet 5.5 at medium effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 1.8%, weekly 0.25%
 - **Usage before:** 5-hour 72% (resets 2026-11-07T13:30:00Z) · weekly 51% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-07 14:10 — step 6a ended: done
@@ -323,7 +323,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Report:** `profile/starter.json` sets `paths.offPlan` for a new project; the scaffold template `core/templates/scaffold/off-plan-readme.md`, listed in `scaffold.json`, becomes the folder's `README.md`, so `check off-plan` runs from the start; a test covers the starter's role, the written README and a profile without the role; the changelog fragment says how an adopted project turns it on. 796 tests, lint and `docs:check` passed. No open decision, no contract changed. Its recommendation to run `harness init` once in a scratch folder belongs to the cut's checks (the migration tests bootstrap a project from the tree).
 
 ### 2026-11-07 14:12 — step 7a started
-- **Executor:** session · **Worker:** local_956435ac-cdeb-4899-a8b1-74d223bb9f47 · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 3.4%, weekly 0.7%
+- **Executor:** session · **Worker:** local_956435ac-cdeb-4899-a8b1-74d223bb9f47 · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 3.4%, weekly 0.7%
 - **Usage before:** 5-hour 76% (resets 2026-11-07T13:30:00Z) · weekly 51% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-07 14:25 — step 7a ended: done
@@ -345,11 +345,11 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Next step:** after the reset at 15:30, step 7b: bot-rts takes `0.4.0-dev.1` (its lock names `0.3.0` now, so the take reads one final note), started on `cli` in the consumer's folder, logged as the fallback of a session.
 
 ### 2026-11-07 15:30 — running
-- **Orchestrator:** the desktop-app session of andrey.larionov.me@gmail.com, after the reset that the stop of 14:30 waited for (the owner's "Continue flow 2") · **Mode:** seamless · **Steps:** 7b to 7d
+- **Orchestrator:** the desktop-app session of account-1, after the reset that the stop of 14:30 waited for (the owner's "Continue flow 2") · **Mode:** seamless · **Steps:** 7b to 7d
 - **Usage:** 5-hour 2% (resets 2026-11-07T18:30:00Z) · weekly 52% (resets 2026-11-10T07:00:00Z) (Pro); `harness flow gate 2 7b`: GO (2% + 6.2%, 52% + 0.6%)
 
 ### 2026-11-07 15:31 — step 7b started
-- **Executor:** cli, the fallback of session: a step in another repository runs on the command line, since a session cannot be counted on to start there without the owner's message · **Worker:** c1d92dd2-7a6e-4f57-b446-4ca4a71527ad · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 0.5%
+- **Executor:** cli, the fallback of session: a step in another repository runs on the command line, since a session cannot be counted on to start there without the owner's message · **Worker:** c1d92dd2-7a6e-4f57-b446-4ca4a71527ad · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 0.5%
 - **Usage before:** 5-hour 2% (resets 2026-11-07T18:30:00Z) · weekly 52% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-07 15:40 — step 7b ended: done
@@ -368,7 +368,7 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Choice:** (a) · **Decided by:** the orchestrator.
 
 ### 2026-11-07 15:47 — step 7d started
-- **Executor:** cli, the fallback of session: the app refuses a session start on a turn that a background task's end began · **Worker:** d697c4ef-d81a-4fe4-bf14-9fedc7e22c86 · **Account:** andrey.larionov.me@gmail.com · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 3.4%, weekly 0.7%
+- **Executor:** cli, the fallback of session: the app refuses a session start on a turn that a background task's end began · **Worker:** d697c4ef-d81a-4fe4-bf14-9fedc7e22c86 · **Account:** account-1 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 3.4%, weekly 0.7%
 - **Usage before:** 5-hour 6% (resets 2026-11-07T18:30:00Z) · weekly 53% (resets 2026-11-10T07:00:00Z)
 
 ### 2026-11-07 15:53 — step 7d ended: done
