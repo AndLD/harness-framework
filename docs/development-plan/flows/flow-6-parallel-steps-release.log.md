@@ -395,3 +395,30 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Not proven:** a gain in time by waves; the edited CI job on the host of a project that takes the version (step 16 is the first); that a pull request the update workflow brings up to date is no longer held (I-58).
 - **Usage:** 5-hour 6% · weekly 60%, as read at the end of step 13b.
 - **Next:** the owner's answer, then step 15 with a fresh worker, then step 16.
+
+### 2026-12-27 03:27 — running
+- **Session:** local_eea400c0-f7fc-487e-b3f4-e15cf750e620, the same orchestrator, context 23% · **Mode:** seamless · **Steps:** 15 and 16 · **Account:** account-2
+
+### 2026-12-27 03:27 — decision D3: step 14, the owner releases `0.7.0` and keeps 3 workers
+- **Owner's words:** "Release, keep 3".
+- **Choice:** option (b) of the entry of 2026-12-26 18:47: cut `0.7.0` with a default of 3 workers by waves; the flow template goes from 2 back to 3, so that one number stands everywhere, and keeps what the trial measured as advice. This is not the orchestrator's pick (2). · **Decided by:** the owner.
+
+### 2026-12-27 03:30 — step 15 started
+- **Executor:** session · **Worker:** local_562249a9-02f6-478c-b0cd-dbe7a23a1c4a · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 1 SP, 5-hour 3.4%, weekly 0.7% · **Start:** cold
+- **Usage before:** 5-hour 23% (resets 2026-12-27T01:30:00Z) · weekly 66% (resets 2026-12-27T21:00:00Z); the 5-hour window resets as the step starts, so its sample for that window counts for nothing.
+
+### 2026-12-27 03:36 — step 15 ended: done
+- **Usage after:** 5-hour 2% (resets 2026-12-27T06:30:00Z) · weekly 66% (resets 2026-12-27T21:00:00Z) · **Measured:** weekly +0%; the 5-hour window reset in between and counts for nothing; estimated 5-hour 3.4%, weekly 0.7% · **Pull requests:** #342 (the template's default of 3), #340 (the release) · **Worker:** local_562249a9-02f6-478c-b0cd-dbe7a23a1c4a, context 12% after the step
+- **Deviation:** the worker rewrote the changelog fragment of 7.3, which the brief said should stay; as it stood it would have said "2 instead of 3" in the final changelog. Accepted.
+
+### 2026-12-27 03:38 — decision D3: the cut of `0.7.0`
+- **What the version changes** (the orchestrator's own list, from the changelog, before it read the note): the CI job `documentation` is copied by hand; a Model cell with two models; the rows of old development versions; a project's own tools for waves; open branches of tasks without a `Plan:` line; `custom`, `flows.run`, `flows.waves` and the two new roles go before a rollback; the account's label in a flow's log; 3 workers by default.
+- **Options:** (a) merge #340 and tag; (b) send the note back.
+- **Own analysis:** (a). The note covers the list, names no consumer and no address, says that no gain in time is proved and what was not tried; its CI job equals the template.
+- **Worker's recommendation:** none against it; it notes that the plan index reads "No release is being developed" before the tag, which held for a few minutes.
+- **Choice:** (a) · **Decided by:** the owner ("Release, keep 3"), the note by the orchestrator. **Done:** #340 merged by merge commit (`a3b331f`) on five green checks at `6268c6a`, the annotated tag `v0.7.0` on it, the GitHub release published by the workflow, #343 merged by merge commit into `develop`.
+
+### 2026-12-27 03:46 — step 16 started
+- **Executor:** cli, the fallback of session: a step in another repository runs on the command line, since a session cannot be counted on to start there without the owner's message · **Worker:** 3cc4a8ff-c8df-4fc0-b0ec-0f9590fab2b3 · **Account:** account-2 · **Model:** Sonnet 5.5 at high effort · **Permissions:** auto · **Estimate:** 2 SP, 5-hour 5.2%, weekly 0.5% · **Start:** cold
+- **Usage before:** 5-hour 3% (resets 2026-12-27T06:30:00Z) · weekly 67% (resets 2026-12-27T21:00:00Z)
+- **Before the start:** no worker of that project's own flow was running, its flow waits for the owner and it had no open pull request. The worker has a working copy of its own and leaves its pull request to the owner.
