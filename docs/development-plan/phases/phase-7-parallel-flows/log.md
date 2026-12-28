@@ -42,3 +42,12 @@ pauses. Newest entry at the bottom.
 - **Problems / blockers / findings:** none.
 - **Next step:** the worker of 7.1 reworks #318 by the changed task.
 - **Verify with:** `npm run docs:check`
+
+### 2026-12-28 — the phase is closed
+- **Tasks:** 7.1 to 7.5, done in steps 11 to 13 of flow 6 (7.1 in #318, 7.3 in #331), then I-59 to I-63, the defects that the trial found (step 13a); released in `0.7.0`.
+- **Branch:** `docs/close-flow-6` — done.
+- **Decisions / deviations from the plan:** the owner approved the new text of method section 7 on 2026-12-26 ("Approve and merge") and kept 3 workers as the default on 2026-12-27 ("Release, keep 3"), where the trial recommended 2 for units that need each other; the flow template gives that as advice.
+- **The exit criteria:** by steps nothing changed (flow 6 itself ran so to its end); by waves the ready units start up to the limit, tasks of one step included, and two that share an area never run together; the map is generated; the gate counts the running units; `status`, `next` and `waves` read several running; the limit and the mode changed in the middle of both trial flows, both ways, with the two defects of that switch fixed (I-59, I-60); 26 working copies were cleared without a loss; the trial is recorded with the limit it recommends.
+- **Problems / blockers / findings:** no gain in time is proved: the two runs differ in mode, workers and shape, and the third run that would separate them was not made. No project has run waves with these tools yet but the trial. The first take by a project found five gaps, filed as I-64 to I-68; I-66 (a hold by the State column alone is lost by waves) is the one to fix before a project with such holds switches to waves. I-58 stays open.
+- **Next step:** none in this phase.
+- **Verify with:** `npm run docs:check`, `node --test`

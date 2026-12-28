@@ -24,4 +24,5 @@ the `Source:` line of the item that holds it. A defect found in use is an issue 
 | [B-11](./B-11.md) | An outage mode: a flow goes on while the host's CI is down | procedures | 2 | Proposed | report [#270](https://github.com/AndLD/harness-framework/issues/270) |
 | [B-12](./B-12.md) | Delivery: environments, the sync and check of their values, and deployment workflows | host adapters | 3 | Proposed | report [#272](https://github.com/AndLD/harness-framework/issues/272) |
 | [B-17](./B-17.md) | Mutation testing: measure whether the tests notice wrong code | stack adapters | 5 | Proposed | report [#283](https://github.com/AndLD/harness-framework/issues/283) |
+| [B-19](./B-19.md) | `AndLD/quaerentor-flow` takes `0.7.0`, or the version that is newest by then | bootstrap and sync | 2 | Proposed | owner |
 <!-- backlog:end -->

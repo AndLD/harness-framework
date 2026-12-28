@@ -441,3 +441,24 @@ Entries are written from the entry templates of the [flow-log template](../../..
 - **Decided alone, for review later:** nothing beyond the entries above.
 - **Usage:** 5-hour 28% · weekly 70%.
 - **Next:** when that project's running version is released and none of its workers runs, and with the owner's yes to correct the records: continue the worker 3cc4a8ff-c8df-4fc0-b0ec-0f9590fab2b3 (or a fresh one) to bring its branch up to date with `develop`, regenerate the map, correct the records, push and open the pull request for the owner. Then close Phase 7 and the flow.
+
+### 2026-12-28 10:10 — decision D2: the take of `0.7.0` leaves the flow (step 16)
+- **Options:** (a) keep step 16 at ⏸ and the flow open until the owner asks for the take; (b) take it out of the flow, keep it as a backlog item and close the flow.
+- **Own analysis:** (b). The releases of the flow are out, and a flow that waits with no date says at every session start that something waits. The row cannot be deleted, because the log and the samples name it, so it becomes the decision that was made. What the take needs is in the backlog item, since the worker's notes are in a temporary folder.
+- **Worker's recommendation:** none on this question. Of its earlier recommendations, the gaps of the migration note are filed as I-64 to I-68 (three of them confirmed in the code or by a run: I-64, I-65, I-67; I-66 read in the code). I-65 is wider than it reported: `by marker` fails for every step scoped by a version, not only a finished one.
+- **Choice:** (b), as the backlog item B-19; it also answers the decision of 2026-12-27 04:14, whose correction of the old records waits for that take · **Decided by:** the owner ("No need to update quaerentor-flow harness-framework version right now, we will do it later", then "Yes, close flow 6").
+
+### 2026-12-28 10:12 — decision D2: the calibration says again to set `reuse` to `never` in the next flows
+- **Options:** (a) set it in the flow template and the next flows; (b) keep `auto`.
+- **Own analysis:** (b). On Sonnet a warm start now costs the same as a cold one (6 warm steps, 19 cold); the 1.6 still comes from 2 Opus steps. So reuse saves no usage, but it costs none, and it lets a flow go on when the app starts no new session without the owner's message, which stopped this flow several times. To look at again when there are more warm Opus steps.
+- **Worker's recommendation:** none (no worker is involved).
+- **Choice:** (b) · **Decided by:** the orchestrator (seamless mode).
+
+### 2026-12-28 10:15 — stop: finished
+- **Digest:** done: `0.7.0` is released (`v0.7.0` on `a3b331f` of `main`, #340) and merged back (#343); steps 1 to 15 delivered I-49 to I-57, 4.9, 8.1 to 8.3, 7.1 to 7.5 and I-59 to I-63; Phases 7 and 8 are closed. The take by the consumer left the flow (B-19).
+- **Decided alone, for review later:** D2: `reuse` stays `auto`. The earlier ones are in the digests of the stops above.
+- **For the owner:** I-64 to I-68, which wait in the queue with I-48 and I-58 and have no release yet; the prepared branch in the consumer's repository, which stays until the take.
+- **Not verified:** a gain in time by waves; the new CI job on the host of a real project; a pull request updated by the workflow with the secret `AUTO_MERGE_TOKEN` (I-58).
+- **Calibration:** `harness flow calibrate` proposes pro.perSp.opus.tasks 2.47 and 0.33, sonnet.consumer-take 3.42 and 0.45, sonnet.cut 3 and 0.09, sonnet.tasks 2 and 0.33. Nothing is written. The consumer-take figure should not be accepted: its newest sample, step 16, holds six workers of another flow.
+- **Usage:** the weekly window was reset since the flow started, so the flow has no total; now 5-hour 1% (resets 2026-12-28T12:50:00Z) · weekly 20% (resets 2027-01-03T21:00:00Z), account account-2.
+- **Next:** nothing in this flow.
